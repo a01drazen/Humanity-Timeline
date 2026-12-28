@@ -1,0 +1,1957 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Atlas predaja — prijedlog novog dizajna: troslojna kronologija, ego-mreža, offline karta predaja i nalaza te katalog izvora.">
+  <title>Atlas predaja · Redizajn (Gemini prijedlog)</title>
+  <style>
+:root {
+  --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --bg: #f3ede2;
+  --bg-elevated: #fcf9f2;
+  --bg-soft: #ebe3d3;
+  --bg-sunken: #e4dac6;
+  --ink: #1d2220;
+  --ink-muted: #5d5950;
+  --rule: #d5cab5;
+  --rule-strong: #b9ab92;
+
+  --accent: #8f3929;
+  --accent-soft: rgba(143, 57, 41, 0.11);
+  --accent-ink: #fffaf4;
+
+  --s-1: #2a5f8a;
+  --s-2: #b55d24;
+  --s-3: #3e6b48;
+  --s-4: #a63d63;
+  --s-5: #644b8f;
+  --s-6: #186e68;
+
+  --shadow: 0 12px 32px rgba(34, 26, 15, 0.10);
+  --radius: 10px;
+  color-scheme: light;
+}
+html[data-night] {
+  --bg: #111514;
+  --bg-elevated: #181e1c;
+  --bg-soft: #212826;
+  --bg-sunken: #0c0f0e;
+  --ink: #ebe4d5;
+  --ink-muted: #a6a095;
+  --rule: #2d3633;
+  --rule-strong: #424f4b;
+
+  --accent: #df775d;
+  --accent-soft: rgba(223, 119, 93, 0.14);
+  --accent-ink: #18100d;
+
+  --s-1: #7cb3e3;
+  --s-2: #f09e65;
+  --s-3: #83c48a;
+  --s-4: #ee82a6;
+  --s-5: #b49be8;
+  --s-6: #5ec4b8;
+
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14.5px/1.55 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.02em; }
+p { margin: 0; }
+button, select, input {
+  font-family: inherit;
+  font-size: 13.5px;
+  color: inherit;
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule-strong);
+  border-radius: 7px;
+  padding: 6px 11px;
+  min-width: 0;
+  max-width: 100%;
+}
+button { cursor: pointer; font-weight: 500; transition: border-color .15s, background .15s; }
+button:enabled:hover, select:hover { border-color: var(--accent); background: var(--bg-soft); }
+button[aria-pressed="true"], .pill-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+button:disabled { opacity: .42; cursor: default; }
+:focus-visible { outline: 2.5px solid var(--s-2); outline-offset: 2px; }
+
+/* Masthead */
+.mast {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.shell { max-width: 1440px; margin-inline: auto; padding-inline: clamp(12px, 2.2vw, 28px); }
+.mast-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 11px 8px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { font-size: clamp(21px, 2.2vw, 27px); color: var(--ink); line-height: 1.1; }
+.brand-sub {
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.mast-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ghost-btn { background: transparent; border-color: transparent; color: var(--ink-muted); }
+.ghost-btn:enabled:hover { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  border-top: 1px solid var(--rule);
+}
+.nav-tabs button {
+  background: transparent;
+  border: 0;
+  border-bottom: 2.5px solid transparent;
+  border-radius: 0;
+  padding: 9px 2px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.nav-tabs button[aria-pressed="true"] {
+  background: transparent;
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.nav-tabs button:enabled:hover { color: var(--ink); background: transparent; }
+
+/* Main split workbench */
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: 18px;
+  align-items: start;
+  padding-block: 18px 28px;
+}
+.workbench.no-drawer { grid-template-columns: minmax(0, 1fr); }
+.stage {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: clamp(14px, 2vw, 22px);
+  min-width: 0;
+}
+.dossier {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 16px;
+  position: sticky;
+  top: 106px;
+  max-height: calc(100vh - 124px);
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+.dossier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 12px;
+}
+.dossier-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+}
+.dossier h2 { font-size: 21px; line-height: 1.2; margin-top: 2px; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+.badge i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.chrono-stack {
+  display: grid;
+  gap: 7px;
+  padding: 10px 11px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.chrono-tier { display: grid; gap: 2px; border-left: 3px solid var(--rule-strong); padding-left: 9px; }
+.chrono-tier.t-act { border-left-color: var(--s-2); }
+.chrono-tier.t-txt { border-left-color: var(--s-1); }
+.chrono-tier.t-wit { border-left-color: var(--s-3); }
+.chrono-tier.t-geo { border-left-color: var(--s-6); }
+.chrono-label { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+.chrono-val { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chrono-note { font-size: 12px; color: var(--ink-muted); }
+
+.dossier-sec { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--rule); }
+.dossier-sec h3 { font-size: 14px; font-family: var(--font-sans); font-weight: 600; margin-bottom: 6px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 11.5px; }
+.edge-list { display: grid; gap: 7px; }
+.edge-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  display: grid;
+  gap: 3px;
+}
+.edge-item:hover { border-color: var(--accent); background: var(--bg-soft); }
+.edge-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; }
+.edge-type { font-family: var(--font-mono); font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); text-transform: uppercase; }
+.edge-type.t-nesigurno { background: var(--bg-soft); color: var(--ink-muted); border: 1px dashed var(--rule-strong); }
+.edge-why { font-size: 12px; color: var(--ink-muted); font-weight: 400; }
+
+.btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.url-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.url-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* Stage header & controls */
+.stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 14px;
+}
+.stage-head h2 { font-size: clamp(20px, 2.2vw, 26px); }
+.lead { font-size: 13.5px; color: var(--ink-muted); margin-top: 3px; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.field { display: grid; gap: 3px; font-size: 12px; font-weight: 500; color: var(--ink-muted); flex: 1 1 170px; }
+.field select, .field input[type="search"] { width: 100%; min-height: 35px; color: var(--ink); }
+.check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  cursor: pointer;
+}
+.check-pill input { accent-color: var(--accent); margin: 0; width: 15px; height: 15px; }
+
+.zoom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.mono-num { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; min-width: 44px; text-align: center; }
+
+.svg-frame {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+.svg-frame svg { display: block; width: 100%; user-select: none; -webkit-user-select: none; }
+.svg-frame text { font-family: var(--font-sans); fill: var(--ink); font-size: 11.5px; pointer-events: none; }
+.svg-frame .lbl-halo { stroke: var(--bg-elevated); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+.svg-frame .lbl-bold { font-weight: 600; }
+.svg-frame .hit { cursor: pointer; }
+.svg-frame.grab { cursor: grab; }
+.svg-frame.grab.moving { cursor: grabbing; }
+
+.legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+.legend-strip span { display: inline-flex; align-items: center; gap: 5px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.sq { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.dia { width: 8px; height: 8px; border-radius: 1.5px; display: inline-block; transform: rotate(45deg); }
+
+/* Tables & cards */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+.data-table th, .data-table td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.data-table th { font-size: 11.5px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
+.data-table tr:hover td { background: var(--bg); }
+.num-col { text-align: right !important; font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+.king-bar { display: flex; gap: 3px; height: 22px; margin-block: 10px 6px; border-radius: 5px; overflow: hidden; }
+.king-bar div { cursor: pointer; transition: opacity .15s; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; margin-top: 12px; }
+.mini-card {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 11px 12px;
+  display: grid;
+  gap: 4px;
+}
+.mini-card strong { font-size: 13.5px; }
+.mini-card .meta { font-size: 11.5px; color: var(--accent); font-family: var(--font-mono); }
+.mini-card p { font-size: 12.5px; color: var(--ink-muted); }
+
+/* Catalog */
+.cat-item {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.cat-title { font-size: 15px; font-weight: 600; color: var(--accent); text-align: left; padding: 0; border: 0; background: transparent; }
+.cat-title:hover { text-decoration: underline; background: transparent; }
+.cat-meta { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+
+/* Methodology modal/panel */
+.info-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px 18px;
+  font-size: 13px;
+}
+.info-box h3 { font-size: 14px; font-family: var(--font-sans); font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+
+.foot {
+  border-top: 1px solid var(--rule);
+  padding-block: 16px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* Tooltip */
+.tip {
+  position: fixed;
+  z-index: 50;
+  max-width: min(320px, 85vw);
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 8px 11px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  font-size: 12.5px;
+}
+.tip strong { display: block; font-size: 13px; margin-bottom: 2px; }
+
+@media (max-width: 980px) {
+  .workbench { grid-template-columns: minmax(0, 1fr); }
+  .dossier { position: static; max-height: none; }
+}
+@media (max-width: 640px) {
+  .cat-item { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .mast-top { padding-block: 9px 6px; }
+  .nav-tabs { gap: 2px 12px; }
+  .nav-tabs button { font-size: 13px; padding: 7px 0; }
+}
+  </style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="shell">
+    <div class="mast-top">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" stroke="var(--accent)" stroke-width="1.4"/>
+          <circle cx="20" cy="20" r="11" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="3 3"/>
+          <path d="M7 23 L15 13 L23 24 L31 12" stroke="var(--s-1)" stroke-width="1.6"/>
+          <circle cx="15" cy="13" r="3" fill="var(--s-2)"/>
+          <rect x="20" y="21" width="6" height="6" rx="1" fill="var(--s-1)"/>
+          <rect x="29" y="10" width="5" height="5" transform="rotate(45 31.5 12.5)" fill="var(--s-6)"/>
+        </svg>
+        <div>
+          <h1>Atlas predaja</h1>
+          <div class="brand-sub">Koncept redizajna · Gemini prijedlog (offline)</div>
+        </div>
+      </div>
+      <div class="mast-actions">
+        <button type="button" class="ghost-btn" id="btn-method" aria-expanded="false">Metodologija</button>
+        <button type="button" id="btn-theme">Tamna tema</button>
+      </div>
+    </div>
+    <nav class="nav-tabs" aria-label="Glavni prikazi atlasa">
+      <button type="button" data-tab="timeline" aria-pressed="true">Vremenski presjek</button>
+      <button type="button" data-tab="network" aria-pressed="false">Ego-mreža &amp; Graf</button>
+      <button type="button" data-tab="map" aria-pressed="false">Karta predaja i nalaza</button>
+      <button type="button" data-tab="catalog" aria-pressed="false">Katalog &amp; Izvori</button>
+    </nav>
+    <div id="method-box" class="info-box" hidden>
+      <div>
+        <h3>Tri sloja vremena</h3>
+        <p>Za svaki zapis razdvajamo: (1) vrijeme radnje prema predaji ili kasnijem računu, (2) vrijeme oblikovanja teksta i (3) starost najstarijeg sačuvanog rukopisa ili pločice kad je taj podatak zabilježen.</p>
+      </div>
+      <div>
+        <h3>Ego-mreža i tipovi veza</h3>
+        <p>Umjesto da svih 72 čvora i 104 segmenta budu prikazani odjednom, ego-mreža izdvaja odabrani čvor i njegove susjede na 1 ili 2 koraka, a svaka veza nosi svoj tip (motiv, prijenos, suprotnost, nalaz, nesigurno).</p>
+      </div>
+      <div>
+        <h3>Karta bez interneta</h3>
+        <p>Vektorska karta razlikuje mjesto radnje predaje, mjesto pronalaska predmeta/rukopisa (npr. Nipur za CBS 10673) i područje prirodne pojave (npr. Šurupak, Tera, Storegga). Neodređene lokacije označene su isprekidano.</p>
+      </div>
+      <div>
+        <h3>Ograničenja usporedbe</h3>
+        <p id="method-dynamic">Vremenska blizina i podudarni motivi služe istraživanju i ne dokazuju isti događaj niti izravno posuđivanje.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="workbench" id="workbench">
+    <section class="stage" id="stage">
+
+      <!-- TAB 1: VREMENSKI PRESJEK -->
+      <div id="view-timeline" data-view="timeline">
+        <div class="stage-head">
+          <div>
+            <h2>Vremenski presjek · Radnja, tekst i materijalni tragovi</h2>
+            <p class="lead" id="tl-summary"></p>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="tl-mode-dual" aria-pressed="true">Troslojna crta</button>
+            <button type="button" id="tl-mode-sumer" aria-pressed="false">Sumer prije potopa (WB 444)</button>
+          </div>
+        </div>
+
+        <div id="tl-dual-pane">
+          <div class="toolbar">
+            <label class="field">Skupina predaja (usporedi i bez-godinske)
+              <select id="tl-group"></select>
+            </label>
+            <label class="field">Dopušteni razmak: <span id="tl-eps-lbl" class="mono-num">150 god.</span>
+              <input type="range" id="tl-eps" min="0" max="500" step="25" value="150">
+            </label>
+            <label class="check-pill"><input type="checkbox" id="tl-same"> Samo ista šira regija</label>
+            <label class="check-pill"><input type="checkbox" id="tl-show-undated"> Prikaži zapise bez godine</label>
+          </div>
+
+          <div class="zoom-bar">
+            <button type="button" id="tl-out" title="Smanji">−</button>
+            <span class="mono-num" id="tl-zoom-lbl">1×</span>
+            <button type="button" id="tl-in" title="Povećaj">+</button>
+            <button type="button" id="tl-left" title="Ranije">←</button>
+            <button type="button" id="tl-right" title="Kasnije">→</button>
+            <button type="button" id="tl-reset">Cijela crta</button>
+            <button type="button" id="tl-peak">Najviše podudarnosti</button>
+            <button type="button" id="tl-surupak">Primjer: Šurupak</button>
+          </div>
+
+          <div class="svg-frame grab" id="tl-frame">
+            <svg id="tl-svg" role="img" aria-label="Troslojna vremenska crta"></svg>
+          </div>
+
+          <div class="legend-strip">
+            <span><i class="dia" style="background:var(--s-6)"></i> Prirodna pojava / nanos</span>
+            <span><i class="dot" style="background:var(--s-2)"></i> Radnja (predaja / proračun)</span>
+            <span><i class="dot" style="border:2px solid var(--s-2);background:var(--bg-elevated)"></i> Širi okvir priče</span>
+            <span><i class="dot" style="background:var(--s-3)"></i> Povijesno svjedočanstvo</span>
+            <span><i class="sq" style="background:var(--s-1)"></i> Oblikovanje teksta</span>
+            <span><i class="sq" style="border:2px solid var(--s-3);background:var(--bg-elevated)"></i> Sačuvani rukopis / pločica</span>
+          </div>
+
+          <div id="tl-matches"></div>
+        </div>
+
+        <div id="tl-sumer-pane" hidden>
+          <h3>Sumerski popis kraljeva (WB 444) · 8 vladara u 5 gradova</h3>
+          <p class="lead">Ukupno 241 200 godina vladavine u ovoj verziji prizme (~1800. pr. Kr.). Klikni na dio trake ili kralja za pojedinosti u dosjeu.</p>
+          <div class="king-bar" id="sum-bar"></div>
+          <div class="legend-strip"><span>Silazak kraljevske vlasti (Eridu)</span><span>→</span><span>Potop (Šurupak · 241 200 god.)</span></div>
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Kralj</th><th>Grad</th><th class="num-col">Godina</th><th class="num-col">Raspon u popisu</th></tr></thead>
+            <tbody id="sum-rows"></tbody>
+          </table>
+          <h3 style="margin-top:16px">Slijed prizora i usporedba sa Šurupakom</h3>
+          <div class="btn-group" id="sum-stories" style="margin-top:8px"></div>
+          <div class="mini-card" style="margin-top:12px">
+            <span class="meta">ŠURUPAK · NANOS I PREDMETI</span>
+            <strong>~2850. pr. Kr.</strong> nanos u Šurupaku → <strong>~1800. pr. Kr.</strong> prizma WB 444 (1050 god. poslije) → <strong>~1650. pr. Kr.</strong> nipurska pločica CBS 10673 (1200 god. poslije).
+            <p>Starost predmeta pokazuje koliko su zapisi mlađi od sloja gline, dok kalendarska godina potopa iz pjesme ostaje otvorena.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: EGO-MREŽA & GRAF -->
+      <div id="view-network" data-view="network" hidden>
+        <div class="stage-head">
+          <div>
+            <h2>Ego-mreža &amp; Tematski graf</h2>
+            <p class="lead" id="net-summary"></p>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="net-mode-ego" aria-pressed="true">Ego-mreža (fokus)</button>
+            <button type="button" id="net-mode-full" aria-pressed="false">Cijela vremenska mreža</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="field" id="net-node-wrap">Središnji čvor ego-mreže
+            <select id="net-node-sel"></select>
+          </label>
+          <label class="field" id="net-hops-wrap">Dubina veza
+            <select id="net-hops">
+              <option value="1" selected>1 korak (izravne veze)</option>
+              <option value="2">2 koraka (prošireni kontekst)</option>
+            </select>
+          </label>
+          <label class="field" id="net-theme-wrap" hidden>Tema (25 mreža)
+            <select id="net-theme-sel"></select>
+          </label>
+        </div>
+
+        <div id="net-full-zoom" class="zoom-bar" hidden>
+          <button type="button" id="net-out">−</button>
+          <span class="mono-num" id="net-zoom-lbl">1×</span>
+          <button type="button" id="net-in">+</button>
+          <button type="button" id="net-left">←</button>
+          <button type="button" id="net-right">→</button>
+          <button type="button" id="net-reset">Cijela crta</button>
+        </div>
+
+        <div class="svg-frame grab" id="net-frame">
+          <svg id="net-svg" role="img" aria-label="Prikaz povezanih predaja"></svg>
+        </div>
+
+        <div class="legend-strip" id="net-legend"></div>
+        <div id="net-details"></div>
+      </div>
+
+      <!-- TAB 3: KARTA PREDAJA I NALAZA -->
+      <div id="view-map" data-view="map" hidden>
+        <div class="stage-head">
+          <div>
+            <h2>Planetarni atlas · Vrijeme, lokacije, događaji i ljudi</h2>
+            <p class="lead">Povlači kartu i koristi kotačić za kretanje po planetu. Pomiči vremenski klizač ili odaberi temu za prostorno-vremenske kros-reference.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="map-reg active" data-reg="world">Cijeli planet</button>
+            <button type="button" class="map-reg" data-reg="near">Mediteran &amp; Bliski istok</button>
+            <button type="button" class="map-reg" data-reg="north">Sjeverna Europa</button>
+            <button type="button" class="map-reg" data-reg="east">Indija &amp; Kina</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="field">Vremenski filtar na karti
+            <select id="map-era">
+              <option value="all">Sve epohe (−14 550. – 2010.)</option>
+              <option value="-14550,-5000">Rani holocen (−14 550. – −5000.)</option>
+              <option value="-3200,-2000">3. tisućljeće pr. Kr. (Sumer, Piramide)</option>
+              <option value="-2000,-1000">2. tisućljeće pr. Kr. (Pločice, Tera, Jishi)</option>
+              <option value="-1000,-1">1. tisućljeće pr. Kr. (Heziod, Postanak, Kina)</option>
+              <option value="1,1600">1.–16. st. po. Kr. (Rim, Edde, Srednja Amerika)</option>
+              <option value="window">Klizni prozor vremena (±400 god.)</option>
+            </select>
+          </label>
+          <label class="field" id="map-time-wrap" hidden>Godina prozora: <span id="map-year-lbl" class="mono-num">1800. pr. Kr.</span>
+            <input type="range" id="map-slider" min="0" max="100" step="1" value="38">
+          </label>
+          <label class="field">Os vremena na karti
+            <select id="map-time-basis">
+              <option value="record">Vrijeme zapisa / pojave</option>
+              <option value="story">Vrijeme radnje (ako postoji)</option>
+            </select>
+          </label>
+          <label class="field">Tematske rute preko planeta
+            <select id="map-theme"><option value="">Bez rute (svi čvorovi)</option></select>
+          </label>
+        </div>
+
+        <div class="zoom-bar">
+          <button type="button" id="map-out" title="Udalji">−</button>
+          <span class="mono-num" id="map-zoom-lbl">1×</span>
+          <button type="button" id="map-in" title="Približi">+</button>
+          <button type="button" id="map-play" hidden>▶ Animiraj epohe</button>
+          <label class="check-pill"><input type="checkbox" id="map-l-story" checked> <i class="dot" style="background:var(--s-2)"></i> Radnja / ljudi</label>
+          <label class="check-pill"><input type="checkbox" id="map-l-find" checked> <i class="sq" style="background:var(--s-1)"></i> Nalaz zapisa</label>
+          <label class="check-pill"><input type="checkbox" id="map-l-geo" checked> <i class="dia" style="background:var(--s-6)"></i> Prirodna pojava</label>
+          <div class="btn-group" style="margin-left:auto">
+            <button type="button" id="map-case-surupak">Šurupak &amp; Nipur</button>
+            <button type="button" id="map-case-thera">Tera &amp; Grčka</button>
+            <button type="button" id="map-case-jishi">Klanac Jishi &amp; Yu</button>
+          </div>
+        </div>
+
+        <div class="svg-frame grab" id="map-frame">
+          <svg id="map-svg" role="img" aria-label="Interaktivni planetarni atlas predaja, ljudi i nalaza"></svg>
+        </div>
+
+        <div class="legend-strip" id="map-status"></div>
+      </div>
+
+      <!-- TAB 4: KATALOG & IZVORI -->
+      <div id="view-catalog" data-view="catalog" hidden>
+        <div class="stage-head">
+          <div>
+            <h2>Katalog čvorova i provjerljivih izvora</h2>
+            <p class="lead">Pretraga bez kvačica po svim nazivima, izvorima, temama i opisima.</p>
+          </div>
+          <button type="button" id="btn-export-json">Preuzmi JSON podatke</button>
+        </div>
+
+        <div class="toolbar">
+          <label class="field">Pretraga (npr. surupak, nipur, plinije)
+            <input type="search" id="cat-q" placeholder="Upiši pojam, izvor ili mjesto...">
+          </label>
+          <label class="field">Vrsta
+            <select id="cat-kind">
+              <option value="">Sve vrste</option>
+              <option value="text">Zapis</option>
+              <option value="geo">Prirodna pojava</option>
+              <option value="idea">Hipoteza</option>
+            </select>
+          </label>
+          <label class="field">Skupina
+            <select id="cat-section"><option value="">Sve skupine</option></select>
+          </label>
+          <label class="field">Tema
+            <select id="cat-theme"><option value="">Sve teme</option></select>
+          </label>
+          <label class="field">Kronologija radnje
+            <select id="cat-chrono">
+              <option value="">Sve</option>
+              <option value="dated">Ima datiranu radnju</option>
+              <option value="undated">Samo slijed bez godine</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="cat-status" class="lead" role="status" style="margin-bottom:8px"></div>
+        <div id="cat-list"></div>
+      </div>
+
+    </section>
+
+    <!-- PERSISTENT ARCHIVAL DOSSIER -->
+    <aside class="dossier" id="dossier" aria-live="polite">
+      <div class="dossier-head">
+        <div>
+          <div class="dossier-kicker" id="dos-kicker">Arhivski dosje</div>
+          <h2 id="dos-title">Odaberi čvor ili vezu</h2>
+        </div>
+        <button type="button" class="ghost-btn" id="dos-clear" title="Poništi odabir" hidden>×</button>
+      </div>
+      <div id="dos-body"></div>
+    </aside>
+  </div>
+</main>
+
+<footer class="shell foot">
+  <span id="foot-stats"></span>
+  <span>Prijedlog dizajna (Gemini) · Kod: AGPL-3.0 · Prijedlog za podatke/tekstove: CC BY-SA 4.0</span>
+</footer>
+
+<div class="tip" id="tip" hidden></div>
+
+<script type="application/json" id="atlas-data">{"dogadaji":[{"id":"ice","label":"Otapanje leda","row":0,"year":-10400,"group":6,"when":"oko 14 550.–6250. pr. Kr.","source":"Lambeck i sur., PNAS 2014.","description":"Glavna faza deglacijacije trajala je tisućljećima. Kako su se ledeni pokrovi smanjivali, more je u više navrata raslo različitim brzinama.","kind":"geo","range":[-14550,-6250],"section":"Prirodne pojave","geoLocations":{"geo":[-15.0,58.0,"Sjeverni Atlantik i globalno otapanje",true]}},{"id":"gulf","label":"Perzijski zaljev","row":1,"year":-8000,"group":6,"when":"oko 12 000.–4000. pr. Kr.","source":"K. Lambeck, Earth and Planetary Science Letters 142, 1996.","description":"Kroz Hormuški tjesnac more ulazi u bazen. Središnji se dio počinje puniti oko 10 550., a zapadni oko 9550. pr. Kr. Obala se stoljećima pomiče. Veza s određenom pričom o potopu nije utvrđena.","kind":"geo","range":[-12000,-4000],"section":"Prirodne pojave","shortLabel":"Zaljev","geoLocations":{"geo":[51.5,26.5,"Perzijski zaljev",false]}},{"id":"black","label":"Crno more","row":2,"year":-7500,"group":6,"when":"rani holocen, okvirno 8. tisućljeće pr. Kr.","source":"Woods Hole Oceanographic Institution, Danube Delta Holds Answers to Noah’s Flood Debate","description":"Nakon ponovnog povezivanja sa Sredozemljem mijenjaju se obale Crnog mora. O brzini, razmjeru i mogućem odjeku u pripovijestima još se raspravlja.","kind":"geo","section":"Prirodne pojave","geoLocations":{"geo":[33.5,43.2,"Crno more i Bospor",false]}},{"id":"dog","label":"Doggerland","row":3,"year":-5600,"group":6,"when":"oko 6200.–5000. pr. Kr.","source":"British Geological Survey · Sveučilište Warwick, istraživanje sedimenata Doggerlanda","description":"Cunami Storegga pogađa obale Sjevernog mora. Dio kopna između Britanije i kontinenta ostaje vidljiv još stoljećima unatoč dugotrajnom porastu mora.","kind":"geo","range":[-6200,-5000],"section":"Prirodne pojave","geoLocations":{"geo":[2.5,54.5,"Doggerland (Sjeverno more)",false]}},{"id":"kish","label":"Poplave u Kišu","row":4,"year":-2900,"group":6,"when":"oko 2900. pr. Kr.","source":"R. L. Raikes, Iraq 28, 1966.","description":"Arheolozi su našli nanose nekoliko različitih poplava. Ni za jednu se ne može utvrditi da je baš ona opisana u mezopotamskim epovima.","kind":"geo","section":"Prirodne pojave","shortLabel":"Kiš","geoLocations":{"geo":[44.6,32.54,"Kiš (nanosi oko 2900. pr. Kr.)",false]},"urls":[{"label":"Raikes, Iraq 1966","url":"https://www.cambridge.org/core/journals/iraq/article/abs/physical-evidence-for-noahs-flood/226A2701813C09C5CD25BCA17C8E5074"}]},{"id":"anun","label":"Anunaki","row":8,"year":-2150,"group":5,"when":"oko 2150. pr. Kr.","source":"Gudeini natpisi iz Lagaša · ORACC, Anunna","description":"Među najranijim spomenima imena Anuna za skupinu mezopotamskih bogova. U mnogo kasnijem prijepisu Gilgameša podižu baklje dok nadolazi oluja.","kind":"text","section":"Ostale mezopotamske predaje","shortLabel":"Anunaki","geoLocations":{"find":[46.41,31.41,"Lagaš (Gudeini natpisi)",false],"story":[46.0,31.5,"Sumer",true]}},{"id":"jishi","label":"Žuta rijeka","row":0,"year":-1920,"group":6,"when":"predloženo oko 1920. pr. Kr.","source":"Wu i sur., Science 2016. · rasprava u časopisu Science 2017.","description":"U klancu Jishi istražuju se tragovi goleme poplave nakon pucanja prirodne brane. Datum i povezivanje s junakom Yuom ostaju sporni.","kind":"geo","section":"Prirodne pojave","shortLabel":"Jishi","geoLocations":{"geo":[102.7,35.8,"Klanac Jishi, Žuta rijeka",true]},"urls":[{"label":"Wu i sur., Science 2016","url":"https://pubmed.ncbi.nlm.nih.gov/27493183/"},{"label":"Kritika iz 2017.","url":"https://pubmed.ncbi.nlm.nih.gov/28360292/"}]},{"id":"king","label":"Popis kraljeva","row":1,"year":-1800,"group":1,"when":"prizma oko 1800. pr. Kr.","source":"Sumerski popis kraljeva · Ashmolean Museum AN1923.444 · ETCSL 2.1.1","description":"Kraljevska vlast silazi s neba u Eridu. Osam kraljeva vlada u pet gradova ukupno 241 200 godina prema ovoj verziji teksta. Nakon potopa vlast se ponovno spušta s neba, ovaj put u Kiš.","kind":"text","section":"Sumer prije potopa","shortLabel":"Kraljevi","witness":{"year":-1800,"when":"izvorni predmet · prizma AN1923.444 (~1800. pr. Kr.)","note":"Glinena prizma u muzeju Ashmolean."},"geoLocations":{"find":[45.85,31.29,"Larsa (vjerojatna provenijencija WB 444)",true],"story":[45.99,30.82,"Eridu → Šurupak (pet gradova)",false]},"urls":[{"label":"Ashmolean · WB 444","url":"https://ashmolean.org/sumerian-king-list"},{"label":"ETCSL 2.1.1","url":"https://etcsl.orinst.ox.ac.uk/section2/tr211.htm"}],"cluster":"sumer"},{"id":"atra","label":"Atrahasis","row":2,"year":-1635,"group":1,"when":"17. st. pr. Kr.","source":"Babilonski ep o Atrahasisu III","description":"Bog Enki otkriva junaku opasnost i upućuje ga da podigne brod. Preživjeli nakon potopa prinosi žrtvu.","kind":"text","section":"Ostale mezopotamske predaje","geoLocations":{"find":[44.7,32.7,"Sippar / Babilonija (starobabilonski prijepisi)",true],"story":[45.5,31.8,"Donja Mezopotamija",true]}},{"id":"ziu","label":"Ziusudra","row":3,"year":-1650,"group":1,"when":"pločica oko 1650. pr. Kr.","source":"Sumerska priča o potopu · ETCSL 1.7.4 · Penn Museum CBS 10673","description":"Sedam dana i noći vjetar i valovi ljuljaju veliki brod. Kad zasja Utu, Ziusudra otvara prozor i prinosi žrtvu. An i Enlil daju mu život poput božanskoga i nastanjuju ga u Dilmunu.","kind":"text","work":"Sumerska priča o potopu","section":"Sumer prije potopa","witness":{"year":-1650,"when":"izvorni predmet · pločica CBS 10673 (~1650. pr. Kr.)","note":"Starobabilonska pločica iz Nipura."},"geoLocations":{"find":[45.23,32.13,"Nipur (CBS 10673)",false],"story":[45.51,31.78,"Šurupak → Dilmun",true]},"urls":[{"label":"ETCSL 1.7.4","url":"https://etcsl.orinst.ox.ac.uk/section1/tr174.htm"},{"label":"Penn Museum CBS 10673","url":"https://collections.penn.museum/collections/object/97591"}],"cluster":"sumer"},{"id":"ra","label":"Ra i Hator","row":5,"year":-1330,"group":3,"when":"primjerak iz 14. st. pr. Kr.","source":"Egipat · Knjiga nebeske krave, Tutankamonovo svetište","description":"Ra šalje božicu protiv ljudi, zatim zaustavlja pokolj pivom obojenim crveno. Tekućina ovdje spašava ljude.","kind":"text","section":"Egipat i piramide","geoLocations":{"find":[32.6,25.74,"Dolina kraljeva (Tutankamonovo svetište)",false],"story":[31.2,29.0,"Egipat (mitsko doba Raa)",true]}},{"id":"manu","label":"Manu i riba","row":2,"year":-800,"group":1,"when":"kasno vedsko razdoblje, približno 1. tisućljeće pr. Kr.","source":"Šatapatha Brahmana 1.8.1","description":"Malena riba koju Manu odgoji upozorava ga na potop. Nakon što veže brod za njezin rog, ona ga vodi do sjeverne planine. Ovdje riba još nije izrijekom nazvana Višnuom.","kind":"text","section":"Indija","geoLocations":{"find":[77.5,28.5,"Sjeverna Indija (vedska predaja)",true],"story":[78.5,30.5,"Sjeverne planine (Himalaja)",true]}},{"id":"zeus","label":"Zeus i Titani","row":11,"year":-700,"group":5,"when":"oko 700. pr. Kr.","source":"Heziod, Teogonija 617–735","description":"Zeus se protiv Titana služi gromovima i munjama. Pobjeda nad prethodnim naraštajem bogova mijenja vlast nad svijetom.","kind":"text","section":"Grčka","witness":{"year":1000,"when":"srednjovjekovni rukopisi Teogonije (10.–13. st.)","note":"Heziod oko 700. pr. Kr."},"geoLocations":{"find":[23.09,38.33,"Askra, Beotija (Heziod)",true],"story":[22.35,40.08,"Olimp / Otris",true]}},{"id":"fire","label":"Prometej","row":10,"year":-700,"group":2,"when":"oko 700. pr. Kr.","source":"Heziod, Poslovi i dani 42–58 · Teogonija 507–616","description":"Zeus uskraćuje ljudima vatru. Prometej je krade u šupljoj stabljici i vraća ljudima. Zeus ga kažnjava okovima i orlom koji mu izjeda jetru. U drugoj priči Prometej savjetuje sina kako preživjeti potop.","kind":"text","work":"Poslovi i dani","more":"vatra ljudima · Prometheus","section":"Grčka","shortLabel":"Prometej","witness":{"year":1000,"when":"srednjovjekovni rukopisi (10.–13. st.), uz antičke papiruse","note":"Pjesma je iz oko 700. pr. Kr., dok cjeloviti rukopisi potječu iz bizantskoga razdoblja."},"geoLocations":{"find":[23.09,38.33,"Askra, Beotija (Heziod)",true],"story":[22.5,38.5,"Srednja Grčka / Kavkaz",true]},"urls":[{"label":"Heziod · Poslovi i dani","url":"https://www.theoi.com/Text/HesiodWorksDays.html"}]},{"id":"pan","label":"Pandora","row":9,"year":-700,"group":2,"when":"oko 700. pr. Kr.","source":"Heziod, Poslovi i dani 59–105","description":"Kao odgovor na krađu vatre Zeus šalje Pandoru Epimeteju. Iz velike posude izlaze ljudske nevolje. Nada ostaje unutra. Poznata „Pandorina kutija” u Heziodovu je grčkom tekstu pithos, velika posuda.","kind":"text","work":"Poslovi i dani","more":"Pandorina kutija · Epimetej","section":"Grčka","shortLabel":"Pandora","witness":{"year":1000,"when":"srednjovjekovni rukopisi (10.–13. st.), uz antičke papiruse","note":"Sastavljeno oko 700. pr. Kr.; cjelovita predaja kroz bizantske prijepise."},"geoLocations":{"find":[23.09,38.33,"Askra, Beotija (Heziod)",true],"story":[22.5,38.5,"Grčka predaja",true]},"urls":[{"label":"Heziod · Poslovi i dani","url":"https://www.theoi.com/Text/HesiodWorksDays.html"}]},{"id":"gil","label":"Gilgameš","row":4,"year":-650,"group":1,"when":"ninivska pločica iz 7. st. pr. Kr.","source":"Ep o Gilgamešu XI · British Museum K.3375","description":"Utnapištim pripovijeda Gilgamešu kako je preživio potop. Anunaki podižu baklje, brod staje na planini, a junak pušta golubicu, lastavicu i gavrana. Sam ep ima starije obrade.","kind":"text","more":"Utnapištim","section":"Ostale mezopotamske predaje","witness":{"year":-650,"when":"ninivska pločica K.3375, 7. st. pr. Kr.","note":"Ep ima starije starobabilonske obrade (~18.–17. st. pr. Kr.), a glavni prijepis potopa čuva K.3375 iz Ninive."},"geoLocations":{"find":[43.15,36.36,"Niniva (pločica K.3375)",false],"story":[45.64,31.32,"Uruk / put k Utnapištimu",true]},"urls":[{"label":"ETANA · Gilgameš XI","url":"https://etana.library.vanderbilt.edu/node/566"}]},{"id":"eden","label":"Eden","row":8,"year":-500,"group":2,"when":"važne obrade u 6.–5. st. pr. Kr.","source":"Postanak 2–3","description":"Adam i Eva jedu plod sa stabla spoznaje i napuštaju vrt. S Pandorom ih povezuje pitanje kako ljudski život postaje težak. Radnja pripada početku svijeta u priči.","kind":"text","range":[-600,-400],"work":"Knjiga Postanka","more":"Adam i Eva","section":"Postanak i židovski spisi","witness":{"year":-150,"when":"kumranski ulomci Postanka, 2.–1. st. pr. Kr.","note":"Redakcija teksta u 6.–5. st. pr. Kr.; sačuvani prijepisi stoljećima mlađi."},"geoLocations":{"find":[35.23,31.78,"Judeja / Levantski spisi",true],"story":[42.0,34.0,"Književni opis istoka / rijeka",true]}},{"id":"nef","label":"Nefili","row":6,"year":-500,"group":5,"when":"važne obrade u 6.–5. st. pr. Kr.","source":"Postanak 6,1–4","description":"Prije potopa spominju se sinovi Božji, ljudske kćeri i Nefili. Knjiga Stražara kasnije razvija priču o palim anđelima i divovima.","kind":"text","range":[-600,-400],"work":"Knjiga Postanka","section":"Postanak i židovski spisi","witness":{"year":-150,"when":"kumranski ulomci Postanka, 2.–1. st. pr. Kr.","note":"Sačuvano u rukopisima helenističkog razdoblja."},"geoLocations":{"find":[35.23,31.78,"Judeja (Postanak)",true],"story":[35.5,32.5,"Zemlja prije potopa",true]}},{"id":"noa","label":"Noa","row":5,"year":-500,"group":1,"when":"važne obrade u 6.–5. st. pr. Kr.","source":"Postanak 6–9","description":"Arka pristaje na gorju Ararat. Noa pušta gavrana, potom u tri navrata golubicu. Ona drugi put donosi list masline. Nakon izlaska iz arke duga postaje znak saveza.","kind":"text","range":[-600,-400],"work":"Knjiga Postanka","more":"potop i arka","section":"Postanak i židovski spisi","witness":{"year":-150,"when":"najstariji svici s Mrtvog mora (npr. 4QGen), 2.–1. st. pr. Kr.","note":"Tekst oblikovan u 6.–5. st. pr. Kr.; najstariji sačuvani rukopisni ulomci potječu iz kumranske zbirke."},"geoLocations":{"find":[35.23,31.78,"Judeja (Kumran 4QGen kasniji svici)",true],"story":[44.3,39.7,"Gorje Ararat u predaji",true]}},{"id":"lot","label":"Sodoma i Gomora","row":7,"year":-500,"group":4,"when":"važne obrade u 6.–5. st. pr. Kr.","source":"Postanak 19","description":"Glasnici izvode Lota i dio obitelji prije nego što gradove zahvate oganj i sumpor. U biblijskom slijedu to je više naraštaja nakon Noe. Identifikacija nalazišta ostaje nesigurna.","kind":"text","range":[-600,-400],"work":"Knjiga Postanka","more":"Lot","section":"Postanak i židovski spisi","shortLabel":"Sodoma","witness":{"year":-150,"when":"kumranski ulomci Postanka, 2.–1. st. pr. Kr.","note":"Sačuvano u rukopisima helenističkog razdoblja."},"geoLocations":{"find":[35.23,31.78,"Judeja (Postanak 19)",true],"story":[35.45,31.18,"Dolina Mrtvoga mora (nesigurno)",true]}},{"id":"atl","label":"Atlantida","row":3,"year":-360,"group":4,"when":"oko 360. pr. Kr.","source":"Platon, Timej 23e–25d i Kritija 108e","description":"U dijalozima je rat smješten oko devet tisuća godina prije Solona. Poslije rata nestaje otok. Na osi je Platonovo vrijeme. Za potonuće Atlantide nema utvrđenog povijesnog datuma.","kind":"text","section":"Grčka","geoLocations":{"find":[23.72,37.97,"Atena (Platonovi dijalozi)",false],"story":[-9.5,35.8,"Izvan Heraklovih stupova (književni okvir)",true]}},{"id":"yu","label":"Veliki Yu","row":0,"year":-320,"group":1,"when":"4. st. pr. Kr.","source":"Kina · Mencije 3A.4 i 3B.9","description":"Prema kineskoj priči Yu spašava ljude otvarajući riječna korita i vodeći vodu prema moru. Njegova je zadaća obuzdati vodu kako bi se zemlja mogla obrađivati.","kind":"text","section":"Kina","geoLocations":{"find":[116.9,35.6,"Shandong / središnja Kina (Mencije)",true],"story":[110.5,35.0,"Porječje Žute rijeke",true]},"urls":[{"label":"J. Suzuki · China & India","url":"https://www.cambridge.org/core/books/abs/mathematics-in-historical-context/china-and-india/FA7E210151BABA48F733D154440DF131"}]},{"id":"beros","label":"Beros","row":4.9,"year":-280,"group":1,"when":"rano 3. st. pr. Kr.","source":"Babilonska povijest, FGrH 680 F 4b","description":"Xisouthros tri puta pušta ptice. Drugi se put vraćaju blatnih nogu, a treći se put ne vraćaju. Tekst se očuvao u kasnijim navodima.","kind":"text","section":"Ostale mezopotamske predaje","geoLocations":{"find":[44.42,32.54,"Babilon (kasniji navodi)",true],"story":[45.51,31.78,"Sumer / Sippar u predaji",true]}},{"id":"enok","label":"Enok","row":6.15,"year":-250,"group":5,"when":"oko 3. st. pr. Kr.","source":"1 Enok, Knjiga Stražara 6–16","description":"Radnja prethodi Noinu potopu. Stražari silaze među ljude, prenose im opasna znanja i postaju očevi divova. Rukopis 4Q201 iz Kumrana mlađi je od nastanka ovoga dijela knjige.","kind":"text","section":"Postanak i židovski spisi","witness":{"year":-150,"when":"aramejski ulomak 4Q201 iz Kumrana (2.–1. st. pr. Kr.)","note":"Kako ističe opis, kumranski primjerak mlađi je od nastanka jezgre Knjige Stražara."},"geoLocations":{"find":[35.46,31.74,"Kumran (ulomak 4Q201)",false],"story":[35.68,33.41,"Planina Hermon u 1 Enoku",true]}},{"id":"sui","label":"Suiren","row":10,"year":-240,"group":2,"when":"3. st. pr. Kr.","source":"Kina · Han Feizi 49, Pet štetočina","description":"Mudrac bušenjem drveta dobiva vatru i omogućuje kuhanje. Usporedi to s Prometejem koji vatru odnosi od bogova. Različiti odgovori na pitanje kako je čovjek ovladao vatrom.","kind":"text","more":"paljenje vatre","section":"Kina","geoLocations":{"find":[113.6,34.7,"Središnja Kina (Han Feizi)",true],"story":[114.0,34.5,"Drevna Kina",true]}},{"id":"nuwa","label":"Nüwa","row":1,"year":-139,"group":3,"when":"139. pr. Kr.","source":"Kina · Huainanzi 6, Lanming xun","description":"Nakon sloma nebeskih oslonaca i poplava Nüwa topi kamenje pet boja da popravi nebo. Nogama goleme kornjače učvršćuje svijet i zaustavlja vode.","kind":"text","work":"Huainanzi","more":"obnova neba","section":"Kina","geoLocations":{"find":[116.8,32.6,"Huainan, Anhui (Huainanzi)",false],"story":[110.0,34.5,"Središnja Kina / nebo",true]}},{"id":"yi","label":"Hou Yi","row":9,"year":-139,"group":2,"when":"139. pr. Kr.","source":"Kina · Huainanzi 8, Benjing xun","description":"Deset sunaca prži zemlju. Junak Yi gađa sunca da spasi život. U poznatoj verziji obara devet i jedno ostavlja na nebu.","kind":"text","work":"Huainanzi","more":"deset sunaca","section":"Kina","geoLocations":{"find":[116.8,32.6,"Huainan, Anhui (Huainanzi)",false],"story":[113.0,35.0,"Drevna Kina",true]}},{"id":"fish","label":"Manu i Brahma","row":2,"year":1,"group":1,"when":"oko 400. pr. Kr. – 400. po. Kr.","source":"Mahabharata III, pripovijest o ribi","description":"U umetnutoj priči o davnom potopu Manu u lađu prima sedam mudraca i sjemenje. Riba koja ih spašava otkriva da je Brahma.","kind":"text","range":[-400,400],"work":"Mahabharata","section":"Indija","shortLabel":"Brahma","geoLocations":{"find":[77.2,28.6,"Sjeverna Indija (Mahabharata)",true],"story":[78.5,30.5,"Sjeverne planine",true]}},{"id":"war","label":"Krišna i Arđuna","row":11,"year":1,"group":5,"when":"oko 400. pr. Kr. – 400. po. Kr.","source":"Mahabharata VI, Bhagavadgita","description":"Prije bitke na Kurukšetri Arđuna se dvoumi treba li se boriti protiv rođaka. Krišna, njegov vozar, govori o djelovanju i dužnosti. Tekst se oblikovao stoljećima. Godina bitke nije poznata.","kind":"text","range":[-400,400],"work":"Mahabharata","more":"Kurukšetra","section":"Indija","shortLabel":"Krišna","geoLocations":{"find":[76.83,29.97,"Sjeverna Indija (Mahabharata VI)",true],"story":[76.83,29.97,"Polje Kurukšetra",false]}},{"id":"arms","label":"Božanska oružja","row":10.95,"year":1,"group":4,"when":"oko 400. pr. Kr. – 400. po. Kr.","source":"Mahabharata X, 14–15","description":"Arđuna i Ašvataman posežu za razornim oružjima. Mudraci Vjasa i Narada interveniraju. Arđuna svoje oružje povlači. Opis je pjesnički.","kind":"text","range":[-400,400],"work":"Mahabharata","more":"Ašvataman","section":"Indija","shortLabel":"Oružja","geoLocations":{"find":[76.83,29.97,"Sjeverna Indija (Mahabharata X)",true],"story":[76.83,29.97,"Kurukšetra",false]}},{"id":"dva","label":"Dvaraka","row":3,"year":1,"group":4,"when":"oko 400. pr. Kr. – 400. po. Kr.","source":"Mahabharata XVI, Mausala parva","description":"Nakon rata i Krišnina odlaska Arđuna izvodi preživjele. More prodire u napušteni grad. Manuov potop pripada drugoj priči u istom epu.","kind":"text","range":[-400,400],"work":"Mahabharata","section":"Indija","geoLocations":{"find":[72.0,24.0,"Indija (Mahabharata XVI)",true],"story":[68.97,22.24,"Dvaraka (Gujarat)",false]}},{"id":"lk","label":"Luka","row":5,"year":85,"group":4,"when":"oko 80.–90. po. Kr.","source":"Luka 17,26–30","description":"Evanđelje u istom govoru izravno uspoređuje Noin potop i Lotov bijeg iz Sodome. Povezuje ih iznenadnost katastrofe.","kind":"text","range":[80,90],"section":"Kršćanstvo i islam","geoLocations":{"find":[24.0,38.0,"Istočno Sredozemlje (grčki tekst)",true],"story":[35.23,31.78,"Palestina / govor",true]}},{"id":"joseph","label":"Josip Flavije","row":4,"year":94,"group":1,"when":"93./94. po. Kr.","source":"Židovske starine I, 91–93","description":"Flavije pripovijeda kako se golubica vraća blatna i donosi maslinovu grančicu. Zatim spominje Berosa u vezi s ostacima lađe. Ne kaže da je od njega preuzeo priču o blatu.","kind":"text","section":"Postanak i židovski spisi","shortLabel":"Flavije","geoLocations":{"find":[12.48,41.89,"Rim (Židovske starine, 93./94.)",false],"story":[44.3,39.7,"Ararat / Armenija",true]}},{"id":"peter","label":"2 Petrova","row":6,"year":125,"group":5,"when":"vjerojatno prva polovica 2. st.","source":"2 Petrova 2,4–8","description":"Autor povezuje kažnjene anđele, Nou i potop, pa propast Sodome i Gomore i spašavanje Lota. Datiranje je sporno.","kind":"text","range":[100,150],"section":"Kršćanstvo i islam","geoLocations":{"find":[26.0,39.0,"Rimsko Carstvo (2 Petrova)",true],"story":[35.4,31.5,"Osvrt na starije predaje",true]}},{"id":"deu","label":"Deukalion i Pira","row":7,"year":125,"group":1,"when":"približno 1.–2. st. po. Kr.","source":"Pseudo-Apolodor, Biblioteka 1.7.1–2","description":"Prometej je Deukalionov otac. Pandora i Epimetej Pirini su roditelji. Po Prometejevu savjetu par se spašava od potopa u drvenoj škrinji i pristaje na Parnasu. Od bačenog kamenja nastaju ljudi.","kind":"text","range":[1,200],"more":"grčki potop","section":"Grčka","shortLabel":"Deukalion","geoLocations":{"find":[23.72,37.97,"Atena / grčki svijet (Biblioteka)",true],"story":[22.62,38.53,"Planina Parnas",false]},"urls":[{"label":"Pseudo-Apolodor 1.7.2","url":"https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0548.tlg001.perseus-eng2/section%3A1.7.2/"}]},{"id":"pangu","label":"Pangu","row":8,"year":250,"group":3,"when":"3. st. po. Kr.","source":"Kina · Xu Zheng, Sanwu liji i predaja Wuyun linianji","description":"U početnom kaosu nalik jajetu Pangu razdvaja nebo i zemlju. U drugoj verziji dijelovi njegova tijela postaju krajolik. Sličan motiv ima nordijski Ymir.","kind":"text","section":"Kina","geoLocations":{"find":[118.8,32.0,"Južna Kina / Wu (Xu Zheng)",true],"story":[114.0,31.0,"Kozmički okvir",true]}},{"id":"nuh","label":"Nuh","row":4.5,"year":622,"group":1,"when":"610.–632. prema islamskoj predaji","source":"Kur’an, Hud 11,36–48","description":"Nuh je upozoren na potop. Njegov sin vjeruje da će ga spasiti planina. Lađa se na kraju zaustavlja na Džudiju.","kind":"text","range":[610,632],"work":"Kur’an","section":"Kršćanstvo i islam","geoLocations":{"find":[39.82,21.42,"Meka / Medina (Kur’an)",false],"story":[42.4,37.3,"Brdo Džudi u predaji",true]}},{"id":"lut","label":"Lut","row":6.8,"year":622,"group":4,"when":"610.–632. prema islamskoj predaji","source":"Kur’an, Hud 11,77–83","description":"Glasnici kažu Lutu da noću povede svoju obitelj. Predaja o propasti njegova naroda nalazi se u istoj suri kao Nuhova priča.","kind":"text","range":[610,632],"work":"Kur’an","section":"Kršćanstvo i islam","geoLocations":{"find":[39.82,21.42,"Meka / Medina (Kur’an)",false],"story":[35.45,31.18,"Naselje Lutova naroda",true]}},{"id":"matsya","label":"Višnu · Matsya","row":0,"year":850,"group":1,"when":"8.–10. st.","source":"Bhagavata Purana 8.24","description":"Višnu se pojavljuje u liku rogate ribe. Spašava Satjavratu, budućeg Manua, sa sedam mudraca. To je kasnija indijska obrada priče o spasonosnoj ribi.","kind":"text","range":[700,1000],"section":"Indija","shortLabel":"Matsya","geoLocations":{"find":[78.0,15.0,"Indija (Bhagavata Purana)",true],"story":[79.0,12.0,"Južna Indija (Dravida u purani)",true]}},{"id":"ymir","label":"Ymir i Odin","row":8,"year":1220,"group":3,"when":"oko 1220.","source":"Prozna Edda · Gylfaginning 7–9","description":"Odin, Vili i Ve ubijaju Ymira. Od njegova tijela grade svijet. U poplavi krvi preživljavaju div Bergelmir i njegova žena. Poslije bogovi stvaraju prvi ljudski par, Aska i Emblu.","kind":"text","work":"Snorri, Prozna Edda","more":"Bergelmir · Vili i Ve","section":"Nordijske predaje","shortLabel":"Ymir","witness":{"year":1300,"when":"Codex Upsaliensis (~1300. po. Kr.)","note":"Snorri sastavlja oko 1220., najstariji sačuvani rukopis je ~80 godina mlađi."},"geoLocations":{"find":[-21.9,64.1,"Island (Snorri Sturluson)",true],"story":[-19.0,64.5,"Nordijski mit",true]}},{"id":"birds","label":"Odinovi gavrani","row":4,"year":1220,"group":1,"when":"oko 1220.","source":"Prozna Edda · Gylfaginning 38","description":"Huginn i Muninn svakog jutra obilaze svijet i Odinu donose vijesti. Kao u pričama o potopu ptice izviđaju prostor. Ovdje ih Odin šalje svakodnevno, bez poplave.","kind":"text","work":"Snorri, Prozna Edda","more":"Huginn i Muninn","section":"Nordijske predaje","shortLabel":"Gavrani","witness":{"year":1300,"when":"Codex Upsaliensis (~1300. po. Kr.)","note":"Sačuvani rukopis Prozne Edde iz ~1300."},"geoLocations":{"find":[-21.9,64.1,"Island (Prozna Edda)",true],"story":[10.0,60.0,"Skandinavski / nordijski krug",true]}},{"id":"loki","label":"Loki i Baldr","row":7,"year":1220,"group":5,"when":"oko 1220.","source":"Prozna Edda · Gylfaginning 49–50","description":"Frigg traži obećanje da ništa neće nauditi Baldru, no izuzima imelu. Loki vodi ruku slijepog Höda. Hitac imelom ubija Baldra. Bogovi zatim kažnjavaju Lokija.","kind":"text","work":"Snorri, Prozna Edda","more":"Frigg · Höd","section":"Nordijske predaje","witness":{"year":1300,"when":"Codex Upsaliensis (~1300. po. Kr.)","note":"Sačuvani rukopis Prozne Edde iz ~1300."},"geoLocations":{"find":[-21.9,64.1,"Island (Prozna Edda)",true],"story":[10.0,60.0,"Nordijski mit",true]}},{"id":"rag","label":"Ragnarök","row":5.5,"year":1220,"group":4,"when":"oko 1220.","source":"Prozna Edda · Gylfaginning 51–53","description":"U proročanstvu Fenrir proždire Odina. Thor ubija svjetsku zmiju Jörmunganda, a zatim umire od otrova. Nakon Surtova ognja i potonuća zemlja ponovno izranja iz mora.","kind":"text","work":"Snorri, Prozna Edda","more":"Fenrir · Thor · Surt","section":"Nordijske predaje","witness":{"year":1300,"when":"Codex Upsaliensis (~1300. po. Kr.)","note":"Sačuvani rukopis Prozne Edde iz ~1300."},"geoLocations":{"find":[-21.9,64.1,"Island (Prozna Edda / Völuspá)",true],"story":[-19.0,64.5,"Island / nordijski svijet",true]}},{"id":"odin","label":"Odin i rune","row":10,"year":1270,"group":5,"when":"rukopis oko 1270.","source":"Pjesnička Edda · Hávamál 138–141 i Völuspá 28","description":"Odin visi devet noći na stablu, ranjen kopljem, i stječe rune. U drugoj pjesmi spominje se njegovo oko ostavljeno u Mimirovu zdencu. Datum pripada sačuvanom rukopisu.","kind":"text","work":"Pjesnička Edda · Codex Regius","more":"Mimir · devet noći","section":"Nordijske predaje","geoLocations":{"find":[-21.9,64.1,"Island (Codex Regius ~1270.)",false],"story":[10.0,60.0,"Nordijska predaja",true]}},{"id":"thor","label":"Thor i Freyja","row":11,"year":1270,"group":5,"when":"rukopis oko 1270.","source":"Pjesnička Edda · Þrymskviða","description":"Div Thrym ukrade čekić Mjölnir i traži Freyju za ženu. Thor prerušen u mladenku s Lokijem odlazi na svadbu i vraća čekić.","kind":"text","work":"Pjesnička Edda · Codex Regius","more":"Loki · Mjölnir","section":"Nordijske predaje","geoLocations":{"find":[-21.9,64.1,"Island (Codex Regius ~1270.)",false],"story":[10.0,60.0,"Nordijska predaja",true]}},{"id":"maya","label":"Popol Vuh","row":2,"year":1556,"group":3,"when":"zapis oko 1554.–1558.","source":"K’iche’ Maje · Popol Vuh","description":"Drveni ljudi ne pamte svoje tvorce. Nakon potopa i propasti toga naraštaja slijedi stvaranje ljudi od kukuruza. Ximénezov je prijepis s početka 18. stoljeća.","kind":"text","more":"Maje","section":"Srednja Amerika","witness":{"year":1702,"when":"prijepis F. Ximéneza, početak 18. st.","note":"K’iche’ predaja zapisana sredinom 16. st. sačuvana je u Ximénezovu prijepisu iz 1701.–1703."},"geoLocations":{"find":[-91.11,14.94,"Chichicastenango, Gvatemala (Popol Vuh)",false],"story":[-91.2,15.0,"Visoravni K’iche’ Maja",false]}},{"id":"azt","label":"Četvrto sunce","row":1,"year":1558,"group":3,"when":"1558.","source":"Nahua · Leyenda de los Soles","description":"Potop završava četvrto doba. Tata i Nene sklanjaju se u izdubljeno deblo, a ljudi koje poplava odnosi pretvaraju se u ribe.","kind":"text","more":"Azteci · Tata i Nene","section":"Srednja Amerika","geoLocations":{"find":[-99.13,19.43,"Meksiko / Tenochtitlan (Leyenda de los Soles)",false],"story":[-99.1,19.4,"Središnji Meksiko",false]}},{"id":"donn","label":"Donnelly","row":3,"year":1882,"group":6,"when":"1882.","source":"Ignatius Donnelly, Atlantis: The Antediluvian World","description":"Autor je pretpostavio da civilizacije imaju zajedničko podrijetlo na Atlantidi. Arheologija tu pretpostavku nije potvrdila.","kind":"idea","section":"Naknadne hipoteze","geoLocations":{"find":[-93.1,44.95,"Minnesota / SAD (I. Donnelly, 1882.)",false],"story":[-30.0,35.0,"Srednji Atlantik (hipoteza)",true]}},{"id":"rose","label":"Oaza u Zaljevu","row":0,"year":2010,"group":6,"when":"objava 2010.","source":"J. Rose, Current Anthropology 51","description":"Rad iznosi hipotezu o nekadašnjem ljudskom utočištu na sada potopljenom kopnu Perzijskog zaljeva. Opseg naseljenosti ostaje nepoznat.","kind":"idea","section":"Naknadne hipoteze","shortLabel":"Oaza","geoLocations":{"find":[-80.2,25.8,"Objava 2010. (J. Rose)",true],"story":[51.5,26.5,"Perzijski zaljev (hipoteza oaze)",true]}},{"id":"cities","label":"Pet gradova","row":0,"year":-1650,"group":3,"when":"pločica oko 1650. pr. Kr.","source":"ETCSL 1.7.4 · Sumerska priča o potopu, prizor prije oluje","description":"Ljudi polažu opeke i uređuju kanale. Eridu, Bad-tibira, Larak, Sipar i Šurupak dodjeljuju se božanstvima. Istim se redom gradovi pojavljuju u Popisu kraljeva.","kind":"text","work":"Sumerska priča o potopu","section":"Sumer prije potopa","witness":{"year":-1650,"when":"izvorni predmet · pločica CBS 10673 (~1650. pr. Kr.)","note":"Starobabilonska pločica iz Nipura."},"geoLocations":{"find":[45.23,32.13,"Nipur (CBS 10673)",false],"story":[45.99,30.82,"Eridu, Bad-tibira, Larak, Sipar, Šurupak",false]},"urls":[{"label":"ETCSL 1.7.4","url":"https://etcsl.orinst.ox.ac.uk/section1/tr174.htm"}],"cluster":"sumer"},{"id":"wall","label":"Glas uz zid","row":4,"year":-1650,"group":1,"when":"pločica oko 1650. pr. Kr.","source":"ETCSL 1.7.4 · Penn Museum CBS 10673","description":"Ziusudra stoji uz zid i čuje upozorenje da je donesena odluka o potopu. Prema tumačenju muzeja Penn, upozorava ga bog Enki. Dio pločice nedostaje, a u nastavku je veliki brod već na vodi.","kind":"text","work":"Sumerska priča o potopu","section":"Sumer prije potopa","witness":{"year":-1650,"when":"izvorni predmet · pločica CBS 10673 (~1650. pr. Kr.)","note":"Starobabilonska pločica iz Nipura."},"geoLocations":{"find":[45.23,32.13,"Nipur (CBS 10673)",false],"story":[45.51,31.78,"Šurupak (Ziusudra uz zid)",false]},"urls":[{"label":"ETCSL 1.7.4","url":"https://etcsl.orinst.ox.ac.uk/section1/tr174.htm"},{"label":"Penn Museum CBS 10673","url":"https://collections.penn.museum/collections/object/97591"}],"cluster":"sumer"},{"id":"reed","label":"Utnapištim i zid","row":3,"year":-650,"group":1,"when":"ninivska pločica, 7. st. pr. Kr.","source":"Akadski Ep o Gilgamešu XI, 19–31 · ETANA, Vanderbilt","description":"Bog Ea obraća se zidu od trske i nalaže čovjeku iz Šurupaka da sagradi brod. Utnapištima naziva sinom Ubara-Tutua. U sumerskim Poukama Ubara-Tutu je Ziusudrin djed. Dvije verzije tako čuvaju različita rodoslovlja.","kind":"text","work":"Ep o Gilgamešu XI · British Museum K.3375","section":"Ostale mezopotamske predaje","witness":{"year":-650,"when":"ninivska pločica K.3375, 7. st. pr. Kr.","note":"Asurbanipalova knjižnica u Ninivi."},"geoLocations":{"find":[43.15,36.36,"Niniva (Asurbanipalova knjižnica)",false],"story":[45.51,31.78,"Šurupak (zid od trske)",false]},"urls":[{"label":"ETANA · Gilgameš XI","url":"https://etana.library.vanderbilt.edu/node/566"}],"cluster":"sumer"},{"id":"abu","label":"Abu Salabih","row":2,"year":-2550,"group":3,"when":"26. st. pr. Kr.","source":"W. Sallaberger, The Instructions of Šuruppak, 2018. · rana verzija","description":"U Abu Salabihu sačuvana je vrlo rana verzija očevih uputa sinu. Kasniji prijepisi proširuju tekst. Neke pojedinosti iz tih prijepisa teško je razabrati u najstarijoj verziji.","kind":"text","range":[-2600,-2501],"section":"Sumer prije potopa","witness":{"year":-2550,"when":"izvorni predmet · rana pločica iz Abu Salabiha (26. st. pr. Kr.)","note":"Najstariji sačuvani svjedok Pouka Šurupaka."},"geoLocations":{"find":[45.06,32.25,"Abu Salabih (rana pločica)",false],"story":[45.51,31.78,"Šurupak (okvir pouka)",true]},"urls":[{"label":"Sallaberger 2018 (PDF)","url":"https://www.assyriologie.uni-muenchen.de/personen/professoren/sallaberger/publ_sallaberger/wasa_2018_instruction_suruppak.pdf"}],"cluster":"sumer"},{"id":"teach","label":"Pouke Šurupaka","row":6,"year":-1800,"group":3,"when":"19.–18. st. pr. Kr.","source":"Pouke Šurupaka · ETCSL 5.6.1, redci 1–13 i 35–41 · Sallaberger 2018.","description":"Mudri Šurupak, sin Ubara-Tutua, savjetuje svojega sina Ziusudru. Upozorava ga na svađe, hvalisanje i dijeljenje ukradene hrane. U drugom spisu Ziusudra preživljava potop.","kind":"text","range":[-1900,-1701],"section":"Sumer prije potopa","geoLocations":{"find":[45.23,32.13,"Nipur / mezopotamski prijepisi",true],"story":[45.51,31.78,"Šurupak",false]},"urls":[{"label":"ETCSL 5.6.1","url":"https://etcsl.orinst.ox.ac.uk/section5/tr561.htm"},{"label":"Sallaberger 2018 (PDF)","url":"https://www.assyriologie.uni-muenchen.de/personen/professoren/sallaberger/publ_sallaberger/wasa_2018_instruction_suruppak.pdf"}],"cluster":"sumer"},{"id":"post","label":"Kiš nakon potopa","row":5,"year":-1800,"group":1,"when":"prizma oko 1800. pr. Kr.","source":"Sumerski popis kraljeva · ETCSL 2.1.1 · WB 444","description":"Nakon potopa vlast ponovno stiže s neba. U Kišu prvi vlada Gušur, kojemu tekst pripisuje 1200 godina vladavine. Time počinje drugi dio popisa.","kind":"text","work":"Sumerski popis kraljeva · Ashmolean Museum AN1923.444 · ETCSL 2.1.1","section":"Sumer prije potopa","witness":{"year":-1800,"when":"izvorni predmet · prizma AN1923.444 (~1800. pr. Kr.)","note":"Drugi dio iste prizme."},"geoLocations":{"find":[45.85,31.29,"Larsa (prizma WB 444)",true],"story":[44.6,32.54,"Kiš nakon potopa",false]},"urls":[{"label":"ETCSL 2.1.1","url":"https://etcsl.orinst.ox.ac.uk/section2/tr211.htm"}],"cluster":"sumer"},{"id":"unas","label":"Unas i Oziris","row":3,"year":-2350,"group":3,"when":"Unasova piramida, oko 2375.–2345. pr. Kr.","source":"Sakara · Tekstovi piramida, PT 213 · J. P. Allen, The Ancient Egyptian Pyramid Texts","description":"Svećenik se obraća umrlom Unasu kao živom kralju. Poziva ga da sjedne na Ozirisovo prijestolje i preuzme vlast. Na zidovima Unasove grobne odaje nalaze se najstariji zasad poznati Tekstovi piramida.","kind":"text","range":[-2375,-2345],"work":"Unasova piramida","section":"Egipat i piramide","witness":{"year":-2350,"when":"izvorni spomenik · zidovi Unasove piramide (~2375.–2345. pr. Kr.)","note":"Kraljevski natpis in situ u Sakari."},"geoLocations":{"find":[31.22,29.87,"Sakara, Unasova piramida",false],"story":[31.22,29.87,"Sakara / obredni prelazak",false]},"urls":[{"label":"Unasova piramida","url":"https://egymonuments.gov.eg/en/monuments/pyramid-of-unas"},{"label":"J. P. Allen · PT (PDF)","url":"https://www.sbl-site.org/wp-content/uploads/2024/11/AncientEgyptianPyramid_Allen_SBL.pdf"}],"cluster":"egypt"},{"id":"star","label":"Unas i zvijezde","row":5,"year":-2350,"group":3,"when":"Unasova piramida, oko 2375.–2345. pr. Kr.","source":"Sakara · Tekstovi piramida, PT 269 · J. P. Allen, str. 53","description":"U obrednom govoru kralj opisuje kako ga otac Atum prima za ruku i uvodi među mudra božanstva, neprolazne zvijezde. Kraljevo podrijetlo tako se povezuje s nebom i božanskim precima.","kind":"text","range":[-2375,-2345],"work":"Unasova piramida","section":"Egipat i piramide","witness":{"year":-2350,"when":"izvorni spomenik · zidovi Unasove piramide (~2375.–2345. pr. Kr.)","note":"Kraljevski natpis in situ u Sakari."},"geoLocations":{"find":[31.22,29.87,"Sakara, Unasova piramida",false],"story":[31.22,29.87,"Sakara / nebo",false]},"urls":[{"label":"J. P. Allen · PT (PDF)","url":"https://www.sbl-site.org/wp-content/uploads/2024/11/AncientEgyptianPyramid_Allen_SBL.pdf"}],"cluster":"egypt"},{"id":"atum","label":"Atum i praiskon","row":8,"year":-2250,"group":3,"when":"6. dinastija, približno 23.–22. st. pr. Kr.","source":"Tekstovi piramida, PT 600 · piramide Merenrea i Pepija II. · J. B. Pritchard, ANET","description":"Atum se uzdiže na prvotnom brežuljku i iz njega nastaju Šu i Tefnut. Zaziv spominje devet heliopolskih božanstava, među kojima su Geb, Nut, Oziris i Izida. Od njih se traži zaštita kralja i piramide.","kind":"text","range":[-2300,-2101],"section":"Egipat i piramide","geoLocations":{"find":[31.22,29.87,"Sakara (piramide Merenrea i Pepija II.)",false],"story":[31.31,30.13,"Heliopolis (stvaranje)",true]},"urls":[{"label":"J. P. Allen · PT (PDF)","url":"https://www.sbl-site.org/wp-content/uploads/2024/11/AncientEgyptianPyramid_Allen_SBL.pdf"}],"cluster":"egypt"},{"id":"turin","label":"Torinski popis","row":8,"year":-1250,"group":5,"when":"13. st. pr. Kr., doba Ramzesa II.","source":"Museo Egizio, Torino · Kraljevski papirus, Cat. 1874","description":"Na početku oštećenog papirusa ispred ljudskih dinastija nalaze se božanski i drugi prastari vladari. Usporedi to sa sumerskim slijedom kraljeva. Papirus je mnogo mlađi od natpisa u Unasovoj piramidi.","kind":"text","range":[-1300,-1201],"section":"Egipat i piramide","witness":{"year":-1250,"when":"izvorni predmet · Kraljevski papirus Cat. 1874 (13. st. pr. Kr.)","note":"Doba Ramzesa II."},"geoLocations":{"find":[32.64,25.72,"Teba (područje Luksora, danas Torino)",true],"story":[31.2,29.8,"Egipat (prastare dinastije)",true]},"urls":[{"label":"Museo Egizio · Cat. 1874","url":"https://collezioni.museoegizio.it/en-GB/material/Cat_1874"}],"cluster":"egypt"},{"id":"west","label":"Keops i čarobnjaci","row":7,"year":-1650,"group":3,"when":"papirus iz 18.–16. st. pr. Kr.","source":"Westcar, Berlin P. 3033 · Bibliotheca Alexandrina","description":"Keopsovi sinovi pripovijedaju o čudima s dvora svojih prethodnika. U jednoj priči pod Snefruom čarobnjak preklapa vodu jezera kako bi pronašao izgubljeni privjesak u obliku ribe. Zatim vodu vraća na mjesto.","kind":"text","range":[-1800,-1501],"section":"Egipat i piramide","witness":{"year":-1650,"when":"izvorni predmet · papirus Berlin P. 3033 (18.–16. st. pr. Kr.)","note":"Hiksosko / kasno Srednje kraljevstvo."},"geoLocations":{"find":[31.2,30.0,"Egipat (papirus Berlin P. 3033, točno mjesto nepoznato)",true],"story":[31.13,29.98,"Giza / Keopsov dvor",false]},"urls":[{"label":"Bibliotheca Alexandrina · Westcar","url":"https://inscriptionslibrary.bibalex.org/Presentation/Monument.aspx?INS_ID=13&Lang=en&MON_ID=2857"}],"cluster":"egypt"},{"id":"famine","label":"Džoser i glad","row":6,"year":-170,"group":4,"when":"ptolemejsko doba, 4.–1. st. pr. Kr.","source":"Stela gladi, otok Sehel · M. Lichtheim, Ancient Egyptian Literature III","description":"Stela pripisuje Džoseru priču o sedam godina oskudnih poplava Nila i gladi. Bog Hnum u snu obećava da će voda ponovno dolaziti. Tekst je uklesan više od dva tisućljeća nakon Džosera.","kind":"text","range":[-305,-30],"section":"Egipat i piramide","witness":{"year":-170,"when":"izvorni natpis · Stela gladi na Sehelu (4.–1. st. pr. Kr.)","note":"Ptolemejski natpis koji radnju pripisuje 3. dinastiji (~2667.–2648. pr. Kr.)."},"geoLocations":{"find":[32.87,24.06,"Otok Sehel kod Asuana (Stela gladi)",false],"story":[31.22,29.87,"Memfis / Prvi katarakt (Džoserovo doba)",true]},"urls":[{"label":"Stela gladi · prijevod","url":"https://www.attalus.org/egypt/famine_stele.html"}],"cluster":"egypt"},{"id":"paros","label":"Paroski mramor","row":9,"year":-264,"group":1,"when":"oko 264./263. pr. Kr.","source":"Paroski mramor, zapis 4 · FGrHist 239 · Digital Marmor Parium","description":"Kronika na mramoru smješta Deukalionov potop u vrijeme atenskoga kralja Kranaosa. Njezin se račun prevodi u 1528./1527. pr. Kr. Potpuniju priču o paru i škrinji čuva kasnija Biblioteka.","kind":"text","section":"Grčka","witness":{"year":-264,"when":"izvorni natpis · mramorna stela iz 264./263. pr. Kr.","note":"Uklesano više od 1200 godina nakon godine u koju kronika stavlja potop."},"geoLocations":{"find":[25.15,37.08,"Otok Paros (mramorna kronika)",false],"story":[22.62,38.53,"Parnas / Atena (Kranaos)",true]},"urls":[{"label":"Digital Marmor Parium (PDF)","url":"https://www.propylaeum.de/fileadmin/media/DigEdBerti.pdf#page=43"}]},{"id":"store","label":"Cunami Storegga","row":6,"year":-6200,"group":6,"when":"oko 6200. pr. Kr.","source":"British Geological Survey · Storegga Slide","description":"Odron pod morem uz norvešku obalu pokrenuo je veliki cunami. Na obalama Škotske ostali su prepoznatljivi nanosi pijeska. More je u tom razdoblju već dugo prekrivalo dijelove Doggerlanda.","kind":"geo","section":"Prirodne pojave","geoLocations":{"geo":[4.5,63.5,"Odron Storegga i obale Škotske",false]},"urls":[{"label":"British Geological Survey","url":"https://www.quakes.bgs.ac.uk/research/events/tohoku/BritishTsunami.html"}]},{"id":"shur","label":"Šurupak · nanos","row":6,"year":-2850,"group":6,"when":"oko 2850. pr. Kr. prema jednoj procjeni","source":"R. L. Raikes, Iraq 28, 1966. · Fara / Šurupak","description":"U Šurupaku je zabilježen nanos gline i pijeska između slojeva naselja. Grad je ujedno posljednje sjedište pretpotopnih kraljeva na prizmi. Nanos ne određuje godinu potopa iz priče.","kind":"geo","section":"Prirodne pojave","geoLocations":{"geo":[45.51,31.78,"Šurupak / Fara (poplavni nanos)",false]},"urls":[{"label":"Raikes, Iraq 1966","url":"https://www.cambridge.org/core/journals/iraq/article/abs/physical-evidence-for-noahs-flood/226A2701813C09C5CD25BCA17C8E5074"}],"cluster":"sumer"},{"id":"kish2","label":"Kiš · kasniji sloj","row":10,"year":-2600,"group":6,"when":"oko 2600. pr. Kr.","source":"R. L. Raikes, Iraq 28, 1966. · Kiš","description":"U Kišu je opisan i mlađi, osobito izražen nanos vode u ulicama. Različiti slojevi u istom gradu pokazuju koliko je teško odabrati jednu poplavu za cijelu predaju.","kind":"geo","section":"Prirodne pojave","geoLocations":{"geo":[44.6,32.54,"Kiš (kasniji sloj oko 2600. pr. Kr.)",false]},"urls":[{"label":"Raikes, Iraq 1966","url":"https://www.cambridge.org/core/journals/iraq/article/abs/physical-evidence-for-noahs-flood/226A2701813C09C5CD25BCA17C8E5074"}]},{"id":"nile","label":"Slabije poplave Nila","row":10,"year":-2200,"group":6,"when":"oko 2200. pr. Kr.","source":"Welc i Marks, Quaternary International, 2014. · Sakara","description":"U Egiptu se vide tragovi sušnih uvjeta i slabijih poplava Nila krajem Staroga kraljevstva. Polja su ovisila o redovitim poplavama. Taj je klimatski problem stoljećima mlađi od Džoserove vladavine.","kind":"geo","section":"Prirodne pojave","geoLocations":{"geo":[31.22,29.87,"Dolina Nila / Sakara",false]},"urls":[{"label":"Welc & Marks 2014","url":"https://www.sciencedirect.com/science/article/pii/S1040618213004345"}]},{"id":"thera","label":"Tera i cunami","row":10,"year":-1584,"group":6,"when":"1609.–1560. pr. Kr. prema jednom modelu","source":"S. W. Manning, PLOS ONE, 2022. · Malia, Scientific Reports, 2021.","description":"Erupcija Tere na Santoriniju pokrenula je valove koji su ostavili nanose na Kreti. Datacija je predmet rasprave. Čak i najmlađi rub prikazanog modela prethodi godini Deukalionova potopa s Parosa.","kind":"geo","range":[-1609,-1560],"section":"Prirodne pojave","geoLocations":{"geo":[25.4,36.4,"Tera (Santorini) i Malia na Kreti",false]},"urls":[{"label":"Manning 2022 · Tera","url":"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0274835"},{"label":"Cunami na Kreti 2021","url":"https://www.nature.com/articles/s41598-021-94859-1"}]},{"id":"ves","label":"Erupcija Vezuva","row":8,"year":79,"group":6,"when":"79. po. Kr.","source":"Arheološki park Pompeji · Plinije Mlađi, Pisma VI.16 i VI.20","description":"Erupcija je zatrpala Pompeje i Herkulanej pepelom i drugim vulkanskim materijalom. Plinije Mlađi promatrao je događaj iz Mizena i preživio. Njegov je ujak poginuo.","kind":"geo","section":"Prirodne pojave","geoLocations":{"geo":[14.43,40.82,"Vezuv, Pompeji i Herkulanej",false]},"urls":[{"label":"Dickinson · Plinije VI.16","url":"https://dcc.dickinson.edu/pliny-letters/6-16"}]},{"id":"plin","label":"Plinije Mlađi","row":11,"year":106,"group":4,"when":"oko 106./107. po. Kr.","source":"Plinije Mlađi, Pisma VI.16 i VI.20 · Dickinson College Commentaries","description":"Na Tacitovu molbu Plinije opisuje neobičan oblak poput krošnje bora i posljednji put svojega ujaka. Između erupcije Vezuva i pisma prošlo je oko 27 godina.","kind":"text","section":"Povijesni zapisi","geoLocations":{"find":[12.48,41.89,"Rim / sjeverna Italija (Plinijeva pisma)",true],"story":[14.08,40.78,"Mizeno i Napuljski zaljev",false]},"urls":[{"label":"Dickinson · Plinije VI.16","url":"https://dcc.dickinson.edu/pliny-letters/6-16"}]},{"id":"dust","label":"Zamračenje 536.","row":10,"year":536,"group":6,"when":"536. po. Kr.","source":"Helama i sur., Scientific Reports, 2018. · vulkanske prašine i godovi drveća","description":"Vulkanske čestice smanjile su količinu Sunčeva zračenja koja je stizala do tla. Promjene bilježe godovi drveća, a tragovi vulkanskih erupcija sačuvani su i u ledu.","kind":"geo","section":"Prirodne pojave","geoLocations":{"geo":[22.0,48.0,"Sjeverna polutka (godovi i led)",true]}},{"id":"proc","label":"Prokopije","row":8,"year":550,"group":4,"when":"oko 550./551. po. Kr.","source":"Prokopije, Ratovi IV.14 · prvih sedam knjiga","description":"Prokopije piše da je Sunce velik dio godine sjalo poput Mjeseca, s malo pravoga sjaja. Opis se vremenski podudara s prirodnim pokazateljima zamračenja u 536. godini.","kind":"text","section":"Povijesni zapisi","geoLocations":{"find":[28.98,41.01,"Konstantinopol (Prokopije)",false],"story":[28.98,41.01,"Sredozemlje / Bizant",true]}},{"id":"eld","label":"Eldgjá","row":8,"year":939,"group":6,"when":"939.–940. po. Kr.","source":"Oppenheimer i sur., Climatic Change, 2018.","description":"Na Islandu se otvorila golema vulkanska pukotina. Led s Grenlanda i godovi drveća pomažu datirati posljedice erupcije. Predloženo je da je prizor utjecao na pjesmu Völuspá. To nije datum Ragnaröka.","kind":"geo","range":[939,940],"section":"Prirodne pojave","geoLocations":{"geo":[-18.61,63.96,"Eldgjá, Island",false]},"urls":[{"label":"Oppenheimer i sur. 2018","url":"https://link.springer.com/article/10.1007/s10584-018-2171-9"}]}],"teme":[{"title":"Ptice nakon potopa","short":"Ptice","period":"Primjeri od 7. st. pr. Kr. do 93./94. po. Kr.","dates":[-650,-500,-280,94],"rows":[[["Gilgameš XI","7. st. pr. Kr.","Utnapištim najprije pušta golubicu, potom lastavicu pa gavrana. Prve dvije ptice vraćaju se, gavran ostaje vani."],["Postanak 8","6.–5. st. pr. Kr.","Noa pušta gavrana, zatim u tri navrata golubicu. Drugi put golubica donosi svjež maslinov list, a treći se put ne vraća."],["Beros","3. st. pr. Kr.","Xisouthros šalje ptice triput. Drugi put imaju blatne noge. Treći se put više ne vraćaju. Vrsta ptice nije navedena."]],[["Ptice","Traže kopno","Ptice daju odgovor na isto pitanje u sva četiri teksta. Može li se već izaći iz broda?"],["Maslina","List ili grančica","U Postanku je riječ o svježem listu, a kod Josipa Flavija o maslinovoj grančici."],["Blato","Trag kopna","Beros opisuje blato na nogama ptica, a Josip Flavije blatnu golubicu."]],[["Josip Flavije","Židovske starine · 93./94.","Flavijeva golubica vraća se blatna i donosi maslinovu grančicu. Odmah potom autor imenuje Berosa kao izvor o ostacima lađe."]]],"links":[[0,3],[1,3],[1,4],[2,3],[2,5],[3,6],[4,6],[5,6]],"summary":"Kod Josipa Flavija susreću se dva detalja iz starijih priča. Golubica nosi maslinovu grančicu i na sebi ima blato.","source":"Gilgameš XI · Post 8,6–12 · Beros, fr. 4b · Židovske starine I, 91–93","near":[3,2,1],"legend":"Motiv je prisutan u tekstu","uncertain":"Predložena veza","color":1,"routes":["gil noa joseph","gil beros joseph"],"edgeDetails":[{"a":"gil","b":"noa","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Ptice nakon potopa”."},{"a":"noa","b":"joseph","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Ptice nakon potopa”."},{"a":"gil","b":"beros","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Ptice nakon potopa”."},{"a":"beros","b":"joseph","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Ptice nakon potopa”."}]},{"title":"Otapanje i Perzijski zaljev","short":"Led i more","period":"Prirodne promjene i mnogo kasniji zapisi · godine pr. Kr.","dates":null,"rows":[[["Otapanje leda","14 550–6250","Glavna faza otapanja nakon posljednjeg ledenog maksimuma traje tisućljećima. Razina svjetskog mora raste promjenjivom brzinom."]],[["Perzijski zaljev","12 000–4000","More prolazi Hormuškim tjesnacem, ulazi u središnju pa u zapadnu udubinu. Obale se pomiču kroz mnogo naraštaja."],["Doggerland","Sjeverno more","Nekadašnje kopno između Britanije i današnjeg kontinenta postupno nestaje. Neki otoci vjerojatno su preživjeli cunami Storegga."],["Crno more","Rani holocen","Voda iz Sredozemlja ponovno ulazi kroz Bospor. Brzina, razmjeri i moguća uloga u predajama o potopu ostaju predmet rasprave."]],[["Priče o potopu","Mezopotamija · oko 1800.–1600.","Sumerski popis kraljeva, Atrahasis i Ziusudra pripadaju znatno kasnijim zapisima. Između povlačenja obale i teksta nedostaje potvrđen slijed prijenosa."],["Potopljeno kopno","Arheološki tragovi","Nekadašnja kopna ostavila su tragove u morskim sedimentima. Moguće naseljavanje u Perzijskom zaljevu istražuje se zasebno."]]],"links":[[0,1],[0,2],[0,3],[1,4,1],[3,4,1],[1,5],[2,5]],"summary":"U Perzijskom zaljevu obala se pomicala tisućljećima. Do zapisa o Atrahasisu prošla su još približno 2400 godina od dolaska mora blizu današnje obale.","source":"Lambeck 1996. i sur. 2014. · Rose 2010. · WHOI · Sveučilište Warwick","near":[8,10,3],"legend":"Geološka veza","uncertain":"Mogući odjek u predaji","color":6,"routes":["ice gulf","ice dog","ice black","?gulf king","?black atra","king atra ziu"],"edgeDetails":[{"a":"ice","b":"gulf","uncertain":false,"type":"geologija","rationale":"Povezani fizički procesi ili zajednička istraživanja prirodnih slojeva."},{"a":"ice","b":"dog","uncertain":false,"type":"geologija","rationale":"Povezani fizički procesi ili zajednička istraživanja prirodnih slojeva."},{"a":"ice","b":"black","uncertain":false,"type":"geologija","rationale":"Povezani fizički procesi ili zajednička istraživanja prirodnih slojeva."},{"a":"gulf","b":"king","uncertain":true,"type":"nesigurno","rationale":"Predložena ili osporavana poveznica bez potvrđenog izravnog slijeda."},{"a":"black","b":"atra","uncertain":true,"type":"nesigurno","rationale":"Predložena ili osporavana poveznica bez potvrđenog izravnog slijeda."},{"a":"king","b":"atra","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Otapanje i Perzijski zaljev”."},{"a":"atra","b":"ziu","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Otapanje i Perzijski zaljev”."}]},{"title":"Sodoma, Gomora i potop","short":"Noa i Lot","period":"Od Postanka do kur’anskih objava · 6.–5. st. pr. Kr. do 7. st. po. Kr.","dates":[-500,85,125,622],"rows":[[["Noa","Post 6–9","Noa dobiva uputu kako izbjeći potop i spašava ljude i životinje u arci."],["Lot","Post 19","Lot i dio njegove obitelji izlaze iz Sodome prije nego što vatra i sumpor padaju na gradove."]],[["Voda","Potop","U Novom zavjetu govori se o danima prije ulaska u arku. U suri Hud lađa se zaustavlja na Džudiju."],["Upozorenje","Spašena obitelj","Oba junaka dobivaju upozorenje. Sudbine članova obitelji razlikuju se među verzijama."],["Razorenje","Sodoma i Gomora","Postanak govori o ognju i sumporu, Kur’an o kamenju na Lutov narod. Mjesta nisu pouzdano identificirana."]],[["Luka 17","oko 80.–90.","Usporedba dviju katastrofa nalazi se u samom tekstu. Luka ističe svakodnevni život ljudi prije iznenadne propasti."],["2 Petrova 2","oko 100.–150.","Autor u istom odlomku navodi grijeh anđela, Noin potop te propast Sodome i Gomore, iz koje se spašava Lot."],["Kur’an · Hud","7. st.","Sura Hud donosi i Nuhovu priču i priču o Lutu. Njihovi se događaji pripovijedaju odvojeno."]]],"links":[[0,2],[0,3],[1,3],[1,4],[2,5],[4,5],[3,6],[2,6],[4,6],[2,7],[4,7]],"summary":"Luka izravno uspoređuje Nou i Lota. Druga Petrova poslanica uz njih spominje i kažnjene anđele. U Postanku te događaje razdvajaju naraštaji.","source":"Post 6–9 i 19 · Lk 17,26–30 · 2 Pt 2,4–8 · Hud 11,36–48 i 77–83","near":[12,7,8],"legend":"Motiv je prisutan u tekstu","uncertain":"Predložena veza","color":4,"routes":["noa lk lot","noa peter lot","lk nuh lut","lot lut"],"edgeDetails":[{"a":"noa","b":"lk","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Sodoma, Gomora i potop”."},{"a":"lk","b":"lot","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Sodoma, Gomora i potop”."},{"a":"noa","b":"peter","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Sodoma, Gomora i potop”."},{"a":"peter","b":"lot","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Sodoma, Gomora i potop”."},{"a":"lk","b":"nuh","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Sodoma, Gomora i potop”."},{"a":"nuh","b":"lut","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Sodoma, Gomora i potop”."},{"a":"lot","b":"lut","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Sodoma, Gomora i potop”."}]},{"title":"Brod i planina","short":"Brod i planina","period":"Zapisi od 17. st. pr. Kr. do 7. st. po. Kr.","dates":[-1635,-800,-650,-500,150,622],"rows":[[["Atrahasis","17. st. pr. Kr.","Enki upozorava junaka i navodi ga da sagradi brod. Dio babilonskog teksta sačuvan je samo u ulomcima."],["Utnapištim","Gilgameš XI","Utnapištimov se brod zadržava na planini Nimuš. Tu počinje kušnja s pticama."],["Noa","Post 6–8","Arka pristaje na gorju Ararat. Noa tek kasnije šalje ptice."]],[["Plovilo","Zaklon od vode","Usporedba obuhvaća različite oblike plovila, od velike lađe do drvene škrinje."],["Visoko tlo","Gorje ili vrh","Priče dijele motiv uzvisine. Imena i područja planina razlikuju se."]],[["Manu","Sjeverna gora","U Šatapatha Brahmani Manu veže lađu za rog ribe, a kad stigne na planinu, veže je za stablo."],["Deukalion","Parnas","U grčkoj verziji Deukalion i Pira pristaju na Parnasu. Nakon njihova bacanja kamenja nastaju ljudi."],["Nuh","Džudi","U Kur’anu se Nuhova lađa zaustavlja na Džudiju. Sin koji se htio skloniti na planinu ne preživljava."]]],"links":[[0,3],[1,3],[1,4],[2,3],[2,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7]],"summary":"Plovilo rješava prvi problem, kako preživjeti. Uzvisina zatim postaje mjesto povratka na kopno. Imena planina mijenjaju se od priče do priče.","source":"Atrahasis III · Gilgameš XI · Post 8,4 · Šatapatha Brahmana 1.8.1 · Biblioteka 1.7.2 · Hud 11,44","near":[0,4,9],"legend":"Motiv je prisutan u tekstu","uncertain":"Predložena veza","color":1,"routes":["atra gil noa nuh","atra ziu","manu deu nuh","noa deu"],"edgeDetails":[{"a":"atra","b":"gil","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Brod i planina”."},{"a":"gil","b":"noa","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Brod i planina”."},{"a":"noa","b":"nuh","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Brod i planina”."},{"a":"atra","b":"ziu","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Brod i planina”."},{"a":"manu","b":"deu","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Brod i planina”."},{"a":"deu","b":"nuh","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Brod i planina”."},{"a":"noa","b":"deu","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Brod i planina”."}]},{"title":"Indija · riba i Manu","short":"Manu i riba","period":"Od kasnog vedskog razdoblja do 8.–10. st. po. Kr.","dates":[-800,1,850],"rows":[[["Šatapatha Brahmana","Kasni vedski tekst","Manu uzgaja malu ribu. Zauzvrat ga ona upozorava na potop i odvodi do planine. U tom odlomku ne naziva se Višnuom."]],[["Riba","Upozorenje","Riba predviđa dolazak vode i upućuje junaka kako da preživi."],["Rog i uže","Vođenje lađe","Kad se voda podigne, spas ovisi o tome da se lađa priveže za rog ribe."]],[["Mahabharata III","Brahma","Riba se predstavlja kao Brahma. Manu ukrcava sedam mudraca i sjemenje za novi početak."],["Bhagavata Purana","Višnu kao Matsya","U 8. pjevanju riba je Višnu. Kralj Satjavrata, budući Manu, spašava se s mudracima."]]],"links":[[0,1],[0,2],[1,3],[1,4],[2,3],[2,4]],"summary":"Motiv rogate ribe ostaje, a njezin se identitet mijenja. U Mahabharati to je Brahma. U Bhagavata Purani Višnu poprima lik Matsye.","source":"Šatapatha Brahmana 1.8.1 · Mahabharata III, priča o ribi · Bhagavata Purana 8.24","near":[5,3,8],"legend":"Motiv je prisutan u tekstu","uncertain":"Predložena veza","color":1,"routes":["manu fish matsya"],"edgeDetails":[{"a":"manu","b":"fish","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Indija · riba i Manu”."},{"a":"fish","b":"matsya","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Indija · riba i Manu”."}]},{"title":"Mahabharata · rat i more","short":"Rat i more","period":"Sanskrtski ep · okvirno 400. pr. Kr. – 400. po. Kr.","dates":null,"rows":[[["Manu i riba","Knjiga III","U pripovijesti unutar epa mudrac Markandeja govori o davnom potopu. Braća Pandave tu priču slušaju prije svojeg rata."],["Krišna i Arđuna","Knjiga VI","Prije sukoba na Kurukšetri Krišna kao Arđunin vozar s njim raspravlja o dužnosti i posljedicama borbe. Taj razgovor čini Bhagavadgitu."],["Ašvataman","Knjiga X","Nakon glavne bitke Ašvataman i Arđuna koriste moćna oružja. Mudraci Vjasa i Narada interveniraju."]],[["Drevni potop","Priča u priči","Manu spašava sjeme života. Potop u ovoj epizodi nije posljedica rata između Pandava i Kaurava."],["Kurukšetra","Rat dviju grana obitelji","Prema epu bitka traje osamnaest dana. U sukob ljudi uključuju se božanski likovi. Povijesna godina rata nije potvrđena."]],[["Dvaraka","Knjiga XVI · morska poplava","Poslije rata i Krišnina odlaska more guta grad. To je odvojena priča od Manuova potopa."]]],"links":[[0,3],[1,4],[2,4],[3,5,1],[4,5]],"summary":"Ep sadrži tri različite radnje. Manuov potop već je davna predaja kada počinje rat. Nestanak Dvarake dolazi poslije rata i Krišnina odlaska.","source":"Mahabharata III, VI, X i XVI · S. Brodbeck, Oxford Bibliographies · Oxford Centre for Hindu Studies","near":[12,8,4],"legend":"Radnja istog epa","uncertain":"Zajednički motiv vode","color":4,"routes":["fish war arms dva"],"edgeDetails":[{"a":"fish","b":"war","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Mahabharata · rat i more”."},{"a":"war","b":"arms","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Mahabharata · rat i more”."},{"a":"arms","b":"dva","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Mahabharata · rat i more”."}]},{"title":"Ratovi bogova i ljudi","short":"Ratovi bogova","period":"Usporedba od Hezioda do Snorrija · oko 700. pr. Kr. – 1220.","dates":[-700,1,1220],"rows":[[["Teogonija","Grčka · oko 700. pr. Kr.","Zeus i njegovi saveznici ratuju s Titanima. Zeus se služi munjama."],["Mahabharata","Indija · 400. pr. Kr. – 400.","U ratu Pandava i Kaurava Krišna savjetuje Arđunu. U desetoj knjizi opisana je prijetnja razornim oružjem."],["Prozna Edda","Island · oko 1220.","U proročanstvu o Ragnaröku božanstva i njihovi protivnici ulaze u završni sukob. Surtov oganj zahvaća svijet."]],[["Nadljudska sila","Moć u borbi","Munje, božanska oružja i oganj imaju sličnu ulogu u prizorima sukoba. Poetski opis ne potvrđuje postojanje određene tehnologije."],["Promjena poretka","Što dolazi poslije?","Usporedba ishoda pokazuje razliku između pobjede bogova, dinastičkog raspleta i obnove cijelog svijeta."]],[["Zeus","Vladavina bogova","Nakon pobjede nad Titanima Zeus učvršćuje vlast."],["Pandave","Kraljevstvo","Pobjeda ostavlja preživjele pred pitanjem kako pravedno vladati nakon katastrofalnih gubitaka."],["Ragnarök","Zemlja iz mora","Nakon požara i potonuća Zemlja izranja zelena, a život se obnavlja."]]],"links":[[0,3],[1,3],[2,3],[0,4],[1,4],[2,4],[4,5],[4,6],[4,7]],"summary":"Heziod opisuje borbu božanskih naraštaja, indijski ep obiteljski rat uz Krišninu pomoć, a Edda buduću propast i obnovu svijeta.","source":"Heziod, Teogonija 617–735 · Mahabharata VI i X · Gylfaginning 51–53","near":[5,7,9],"legend":"Motiv je prisutan u tekstu","uncertain":"Predložena veza","color":5,"routes":["zeus war rag","war arms"],"edgeDetails":[{"a":"zeus","b":"war","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Ratovi bogova i ljudi”."},{"a":"war","b":"rag","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Ratovi bogova i ljudi”."},{"a":"war","b":"arms","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Ratovi bogova i ljudi”."}]},{"title":"Anunaki, Stražari i divovi","short":"Divovi i bogovi","period":"Mezopotamija, Judeja i Island · usporedba likova iz različitih predaja","dates":[-650,-500,-250,1220],"rows":[[["Anunaki","Gilgameš XI","Skupina mezopotamskih bogova pojavljuje se u prizoru oluje s bakljama. Ime Anuna mnogo je starije od sačuvanog primjerka epa."],["Nefili","Post 6,1–4","Postanak neposredno prije izvještaja o potopu spominje sinove Božje, ljudske kćeri i Nefile. Značenje te kratke epizode predmet je rasprave."],["Ymir","Prozna Edda","U nordijskoj kozmogoniji iz ubijenoga prabića poteče krv. U toj poplavi stradavaju mrazni divovi."]],[["Nebeska bića","Uloge u priči","Mezopotamski bogovi i sinovi Božji pripadaju različitim religijskim sustavima. Sličnost uloga ne potvrđuje zajednički identitet."],["Divovi i poplava","Blizina motiva","U jednim pričama divovi se javljaju uoči potopa. U drugoj poplava pogađa upravo njih."]],[["Stražari","1 Enok 6–16","Židovska predaja razvija priču o silasku anđela i njihovu divovskom potomstvu. To je zaseban tekst u odnosu na Postanak."],["Bergelmir","Gylfaginning 7","Bergelmir i njegova žena preživljavaju poplavu krvi. Zajednički su motivi divovi i preživjeli par."]]],"links":[[0,3],[1,3],[1,4],[2,4],[3,5],[4,5],[4,6]],"summary":"Tri predaje povezuju nadljudska bića s velikom vodom. Anunaki su u epu bogovi, Stražari u Enoku anđeli, a Bergelmir u Eddi div.","source":"ORACC, Anunna · Gilgameš XI · Post 6,1–4 · 1 Enok 6–16 · Gylfaginning 7","near":[2,6,0],"legend":"Motiv je prisutan u tekstu","uncertain":"Predložena veza","color":5,"routes":["anun gil nef enok ymir","nef peter"],"edgeDetails":[{"a":"anun","b":"gil","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Anunaki, Stražari i divovi”."},{"a":"gil","b":"nef","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Anunaki, Stražari i divovi”."},{"a":"nef","b":"enok","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Anunaki, Stražari i divovi”."},{"a":"enok","b":"ymir","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Anunaki, Stražari i divovi”."},{"a":"nef","b":"peter","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Anunaki, Stražari i divovi”."}]},{"title":"Atlantida, Dvaraka i Sodoma","short":"Nestanak gradova","period":"Tri književne priče · različito vrijeme radnje","dates":[-500,-360,1,85,622,1220],"rows":[[["Atlantida","Platon · oko 360. pr. Kr.","Nakon rata dolazi do potresa i poplava. U Platonovoj pripovijesti otok nestaje tijekom jednoga strašnog dana i noći."],["Dvaraka","Mahabharata XVI","Arđuna odvodi stanovnike. More prekriva grad koji su upravo napustili."],["Sodoma i Gomora","Postanak 19","Lot bježi prije uništenja gradova ognjem i sumporom. Ne postoji potvrđena identifikacija tih gradova s pojedinim nalazištem."]],[["More guta kopno","Grad ili otok","Platon pripovijeda o čitavu otoku, a indijski ep o obalnom gradu. Veza je u slici nestanka pod morem."],["Bijeg iz grada","Odlazak prije propasti","Lot napušta grad nakon upozorenja, a Arđuna izvodi preživjele iz Dvarake. Sudbine zajednica razlikuju se."]],[["Ragnarök","Gylfaginning 51–53","U nordijskoj predaji u more tone čitava zemlja, a zatim izranja i obnavlja se."],["Lot i Lut","Luka 17 · Kur’an 11","Luka spominje izlazak iz Sodome. U suri Hud glasnici upućuju Luta da noću povede svoju obitelj."]]],"links":[[0,3],[1,3],[1,4],[2,4],[3,5],[4,6]],"summary":"Dvaraka povezuje dva motiva. Kao u priči o Atlantidi, more prekriva kopno. Kao u priči o Lotu, ljudi izlaze prije uništenja.","source":"Timej 25d · Mahabharata XVI · Post 19 · Lk 17 · Hud 11 · Prozna Edda","near":[5,10,2],"legend":"Motiv je prisutan u tekstu","uncertain":"Predložena veza","color":4,"routes":["atl dva lot","dva rag","lot lk lut"],"edgeDetails":[{"a":"atl","b":"dva","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Atlantida, Dvaraka i Sodoma”."},{"a":"dva","b":"lot","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Atlantida, Dvaraka i Sodoma”."},{"a":"dva","b":"rag","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Atlantida, Dvaraka i Sodoma”."},{"a":"lot","b":"lk","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Atlantida, Dvaraka i Sodoma”."},{"a":"lk","b":"lut","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Atlantida, Dvaraka i Sodoma”."}]},{"title":"Propast i novi početak","short":"Obnova svijeta","period":"Usporedba zapisa od Novoga kraljevstva u Egiptu do 16. stoljeća","dates":[-1330,-500,1220,1556,1558],"rows":[[["Egipat","Ra i Hator","Nakon pobune ljudi Ra šalje Hator. Pivo crveno poput krvi zaustavlja pokolj. Razlivena tekućina u ovoj priči spašava ljude."],["Maje K’iche’","Popol Vuh","Tvorci uništavaju nezadovoljavajuće stvorenje, drvene ljude. Poslije ih zamjenjuju ljudi stvoreni od kukuruza."],["Nahua","Četvrto sunce","Prema Legendi o suncima potop završava jedno doba. Ljudi se pretvaraju u ribe, a Tata i Nene nalaze zaklon u deblu."]],[["Pošteđeni ljudi","Dio svijeta opstaje","U Egiptu božanstvo zaustavlja razaranje. U priči o Noi i u predaji Nahua pojedinci se sklanjaju od vode."],["Novi svijet","Novo doba ili ljudi","U Popol Vuhu mijenja se način stvaranja ljudi. U predaji o suncima svijet prelazi u novo doba."]],[["Noa","Postanak 9","Poslije potopa slijedi savez sa živim bićima. Duga je njegov znak."],["Nordijska predaja","Ragnarök","U proročanstvu život se ponovno rađa na zelenoj zemlji koja izranja iz mora."]]],"links":[[0,3],[1,4],[2,3],[2,4],[3,5],[4,6]],"summary":"Usporedba prikazuje različite odgovore na isto pitanje. Tko ostaje živ i kako poslije nastaje novi svijet?","source":"Knjiga nebeske krave · Popol Vuh · Leyenda de los Soles · Post 9 · Gylfaginning 53","near":[3,6,11],"legend":"Motiv je prisutan u tekstu","uncertain":"Predložena veza","color":3,"routes":["ra noa rag maya azt"],"edgeDetails":[{"a":"ra","b":"noa","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Propast i novi početak”."},{"a":"noa","b":"rag","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Propast i novi početak”."},{"a":"rag","b":"maya","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Propast i novi početak”."},{"a":"maya","b":"azt","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Propast i novi početak”."}]},{"title":"Izgubljene civilizacije","short":"Atlantida","period":"Geologija, filozofska pripovijest i moderna tumačenja","dates":null,"rows":[[["Doggerland","Sjeverno more","Sedimenti i drugi nalazi potvrđuju nekadašnji kopneni krajolik. Velik dio površine danas je pod morem."],["Perzijski zaljev","Potopljena nizina","Ovdje je postojalo kopno. Arheolog Jeffrey Rose predlaže da su ljudi ondje nalazili utočište u sušnim razdobljima."],["Platon","Timej i Kritija","Priča o ratu Atene i Atlantide smještena je devet tisuća godina prije Solona, približno 9600. pr. Kr. To nije geološki datum."]],[["Nekadašnje kopno","Geološki tragovi","Postojanje danas potopljenih krajolika može se istraživati putem sedimenata, reljefa i arheoloških nalaza."],["Atlantida","Književna predaja","Nijedan od ovih potopljenih krajolika nije identificiran kao Platonov otok."]],[["Zaljevska oaza","Rose · 2010.","Hipoteza o nastanjivoj nizini istražuje moguću ljudsku prisutnost. Ne dokazuje postojanje jedinstvene napredne civilizacije."],["Zajedničko podrijetlo","Donnelly · 1882.","Donnelly pretpostavlja da sve civilizacije potječu s Atlantide. Za tu tvrdnju nema arheološke potvrde."]]],"links":[[0,3],[1,3],[2,4],[3,5,1],[4,6,1]],"summary":"Potopljeno kopno i nekadašnja naselja mogu se zasebno istraživati. Za poistovjećivanje tih mjesta s Atlantidom nedostaje dokaz.","source":"Lambeck 1996. · J. Rose 2010. · Platon · Harvard CSWR, Imagining Atlantis in the Americas","near":[1,8,11],"legend":"Nalaz ili sadržaj izvora","uncertain":"Kasnija pretpostavka","color":6,"routes":["dog gulf","?gulf rose","?atl donn"],"edgeDetails":[{"a":"dog","b":"gulf","uncertain":false,"type":"geologija","rationale":"Povezani fizički procesi ili zajednička istraživanja prirodnih slojeva."},{"a":"gulf","b":"rose","uncertain":true,"type":"nesigurno","rationale":"Predložena ili osporavana poveznica bez potvrđenog izravnog slijeda."},{"a":"atl","b":"donn","uncertain":true,"type":"nesigurno","rationale":"Predložena ili osporavana poveznica bez potvrđenog izravnog slijeda."}]},{"title":"Velike riječne poplave","short":"Riječne poplave","period":"Mezopotamija i Kina · nalazi i predaje","dates":null,"rows":[[["Kiš","oko 2900. pr. Kr.","Na nalazištu postoje nanosi različitih poplava. Materijalni tragovi sami ne govore koja je poplava postala predmetom priče."],["Klanac Jishi","oko 1920. pr. Kr.?","Istraživači su predložili poplavu nastalu probojem prirodne brane u gornjem toku Žute rijeke. O datumu i tumačenju raspravlja se."]],[["Mezopotamija","Predaje o potopu","Veza određene poplave u Kišu s pričama o Ziusudri ili Atrahasisu ostaje hipoteza."],["Kina","Predaje o Yuu","Nije dokazano da Mencije opisuje baš poplavu u klancu Jishi. Priča prikazuje uređivanje vodotokova na širokom području."]],[["Atrahasis","Spašavanje brodom","Enki junaku otkriva opasnost. Rješenje je skloniti se od vode."],["Yu","Kanali i korita","U predaji Yu je junak zato što otvara riječne tokove kako bi voda otjecala u more."]]],"links":[[0,2,1],[1,3,1],[2,4],[3,5]],"summary":"U Mezopotamiji se junak ukrcava na brod. U Kini Yu mijenja tok vode. Povezivanje s pojedinim poplavnim nanosima ostaje nesigurno.","source":"Raikes 1966. · Science 2016. i 2017. · Journal of Chinese Humanities 2017. · Mencije 3A.4 i 3B.9","near":[1,3,9],"legend":"Uloga u predaji","uncertain":"Sporna identifikacija","color":6,"routes":["?kish atra","?jishi yu","atra yu"],"edgeDetails":[{"a":"kish","b":"atra","uncertain":true,"type":"nesigurno","rationale":"Predložena ili osporavana poveznica bez potvrđenog izravnog slijeda."},{"a":"jishi","b":"yu","uncertain":true,"type":"nesigurno","rationale":"Predložena ili osporavana poveznica bez potvrđenog izravnog slijeda."},{"a":"atra","b":"yu","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Velike riječne poplave”."}]},{"title":"Sodoma i božanska oružja","short":"Vatra i oružje","period":"Usporedba prizora · različiti uzroci i ishodi u pričama","dates":[-500,1,1220],"rows":[[["Sodoma","Postanak 19","Oganj i sumpor padaju na gradove nakon Lotova bijega. Spis prikazuje božanski sud nad gradovima."],["Mahabharata X","Arđuna i Ašvataman","Dva ratnika posežu za moćnim oružjima. Između njih staju mudraci Vjasa i Narada. Arđuna svoje oružje uspijeva povući."],["Ragnarök","Prozna Edda","Surt podiže oganj, svijet strada i zemlja tone u more. U priči je riječ o kozmičkom kraju jednog poretka."]],[["Vatra","Slika razaranja","U sva tri teksta pojavljuje se oganj ili plamen. Uloge su različite, od kazne do ratnog oružja i kraja svijeta."],["Intervencija","Netko pokušava spasiti","U Postanku anđeli izvode Lota. U epu mudraci staju između pogubnih oružja."]],[["Književna usporedba","Bez potvrde istog događaja","Slike iz ovih djela nisu mjerenja. Ne utvrđuju jedan zajednički povijesni uzrok, vrstu oružja ili datum."]]],"links":[[0,3],[1,3],[2,3],[0,4],[1,4],[3,5],[4,5]],"summary":"U Postanku glasnici spašavaju obitelj prije uništenja. U Mahabharati mudraci pokušavaju zaustaviti oružja dok još plamte.","source":"Post 19,15–25 · Lk 17,29 · Mahabharata X, 14–15 · Gylfaginning 51","near":[5,2,6],"legend":"Motiv u prizoru","uncertain":"Predložena veza","color":4,"routes":["lot arms rag"],"edgeDetails":[{"a":"lot","b":"arms","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Sodoma i božanska oružja”."},{"a":"arms","b":"rag","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Sodoma i božanska oružja”."}]},{"title":"Kako su ljudi dobili vatru","short":"Kako su ljudi dobili vatru","summary":"Prometej donosi vatru koju je Zeus sakrio. Suiren otkriva način da se vatra dobije iz drveta. U jednoj priči presudna je krađa, u drugoj vještina.","source":"Heziod, Poslovi i dani 42–58 · Han Feizi 49","rows":[],"color":2,"routes":["fire sui"],"edgeDetails":[{"a":"fire","b":"sui","uncertain":false,"type":"suprotnost","rationale":"Usporedba sličnog motiva s različitim ishodom ili funkcijom u temi „Kako su ljudi dobili vatru”."}],"derivedCards":[["Prometej","oko 700. pr. Kr.","Zeus uskraćuje ljudima vatru. Prometej je krade u šupljoj stabljici i vraća ljudima. Zeus ga kažnjava okovima i orlom koji mu izjeda jetru. U drugoj priči Prometej savjetuje sina kako preživjeti potop."],["Suiren","3. st. pr. Kr.","Mudrac bušenjem drveta dobiva vatru i omogućuje kuhanje. Usporedi to s Prometejem koji vatru odnosi od bogova. Različiti odgovori na pitanje kako je čovjek ovladao vatrom."]]},{"title":"Pandora i početak nevolja","short":"Pandora i početak nevolja","summary":"Kod Hezioda Zeus na Prometejevu krađu vatre odgovara slanjem Pandore. U Postanku se život ljudi mijenja nakon jedenja ploda. Ta usporedba ne podrazumijeva da je Pandora isto što i Eva.","source":"Poslovi i dani 42–105 · Post 2–3","rows":[],"color":2,"routes":["fire pan eden"],"edgeDetails":[{"a":"fire","b":"pan","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Pandora i početak nevolja”."},{"a":"pan","b":"eden","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Pandora i početak nevolja”."}],"derivedCards":[["Prometej","oko 700. pr. Kr.","Zeus uskraćuje ljudima vatru. Prometej je krade u šupljoj stabljici i vraća ljudima. Zeus ga kažnjava okovima i orlom koji mu izjeda jetru. U drugoj priči Prometej savjetuje sina kako preživjeti potop."],["Pandora","oko 700. pr. Kr.","Kao odgovor na krađu vatre Zeus šalje Pandoru Epimeteju. Iz velike posude izlaze ljudske nevolje. Nada ostaje unutra. Poznata „Pandorina kutija” u Heziodovu je grčkom tekstu pithos, velika posuda."],["Eden","važne obrade u 6.–5. st. pr. Kr.","Adam i Eva jedu plod sa stabla spoznaje i napuštaju vrt. S Pandorom ih povezuje pitanje kako ljudski život postaje težak. Radnja pripada početku svijeta u priči."]]},{"title":"Od Prometeja i Pandore do potopa","short":"Od Prometeja i Pandore do potopa","summary":"Prometej i Epimetej braća su. Deukalion je Prometejev sin, a Pira kći Epimeteja i Pandore. Upravo taj par preživi grčki potop.","source":"Pseudo-Apolodor, Biblioteka 1.7.1–2 · Heziod, Poslovi i dani","rows":[],"color":2,"routes":["pan deu fire"],"edgeDetails":[{"a":"pan","b":"deu","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Od Prometeja i Pandore do potopa”."},{"a":"deu","b":"fire","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Od Prometeja i Pandore do potopa”."}],"derivedCards":[["Pandora","oko 700. pr. Kr.","Kao odgovor na krađu vatre Zeus šalje Pandoru Epimeteju. Iz velike posude izlaze ljudske nevolje. Nada ostaje unutra. Poznata „Pandorina kutija” u Heziodovu je grčkom tekstu pithos, velika posuda."],["Deukalion i Pira","približno 1.–2. st. po. Kr.","Prometej je Deukalionov otac. Pandora i Epimetej Pirini su roditelji. Po Prometejevu savjetu par se spašava od potopa u drvenoj škrinji i pristaje na Parnasu. Od bačenog kamenja nastaju ljudi."],["Prometej","oko 700. pr. Kr.","Zeus uskraćuje ljudima vatru. Prometej je krade u šupljoj stabljici i vraća ljudima. Zeus ga kažnjava okovima i orlom koji mu izjeda jetru. U drugoj priči Prometej savjetuje sina kako preživjeti potop."]]},{"title":"Cijena znanja","short":"Cijena znanja","summary":"Odin se izlaže patnji za rune. U Postanku spoznaja je povezana s gubitkom vrta, a u Enoku anđeli prenose opasne vještine. Prometej trpi kaznu zbog vatre.","source":"Hávamál 138–141 · Post 3 · 1 Enok 8 · Teogonija 521–616","rows":[],"color":2,"routes":["fire eden enok odin fire"],"edgeDetails":[{"a":"fire","b":"eden","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Cijena znanja”."},{"a":"eden","b":"enok","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Cijena znanja”."},{"a":"enok","b":"odin","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Cijena znanja”."},{"a":"odin","b":"fire","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Cijena znanja”."}],"derivedCards":[["Prometej","oko 700. pr. Kr.","Zeus uskraćuje ljudima vatru. Prometej je krade u šupljoj stabljici i vraća ljudima. Zeus ga kažnjava okovima i orlom koji mu izjeda jetru. U drugoj priči Prometej savjetuje sina kako preživjeti potop."],["Eden","važne obrade u 6.–5. st. pr. Kr.","Adam i Eva jedu plod sa stabla spoznaje i napuštaju vrt. S Pandorom ih povezuje pitanje kako ljudski život postaje težak. Radnja pripada početku svijeta u priči."],["Enok","oko 3. st. pr. Kr.","Radnja prethodi Noinu potopu. Stražari silaze među ljude, prenose im opasna znanja i postaju očevi divova. Rukopis 4Q201 iz Kumrana mlađi je od nastanka ovoga dijela knjige."],["Odin i rune","rukopis oko 1270.","Odin visi devet noći na stablu, ranjen kopljem, i stječe rune. U drugoj pjesmi spominje se njegovo oko ostavljeno u Mimirovu zdencu. Datum pripada sačuvanom rukopisu."]]},{"title":"Ptice kao glasnici","short":"Ptice kao glasnici","summary":"Utnapištim i Noa šalju ptice da provjere stanje nakon potopa. Odinovi gavrani svakodnevno donose vijesti o svijetu. Uspoređuje se uloga ptica, a ne vrsta katastrofe.","source":"Gilgameš XI · Post 8 · Gylfaginning 38","rows":[],"color":1,"routes":["gil birds","noa birds"],"edgeDetails":[{"a":"gil","b":"birds","uncertain":false,"type":"suprotnost","rationale":"Usporedba sličnog motiva s različitim ishodom ili funkcijom u temi „Ptice kao glasnici”."},{"a":"noa","b":"birds","uncertain":false,"type":"suprotnost","rationale":"Usporedba sličnog motiva s različitim ishodom ili funkcijom u temi „Ptice kao glasnici”."}],"derivedCards":[["Gilgameš","ninivska pločica iz 7. st. pr. Kr.","Utnapištim pripovijeda Gilgamešu kako je preživio potop. Anunaki podižu baklje, brod staje na planini, a junak pušta golubicu, lastavicu i gavrana. Sam ep ima starije obrade."],["Odinovi gavrani","oko 1220.","Huginn i Muninn svakog jutra obilaze svijet i Odinu donose vijesti. Kao u pričama o potopu ptice izviđaju prostor. Ovdje ih Odin šalje svakodnevno, bez poplave."],["Noa","važne obrade u 6.–5. st. pr. Kr.","Arka pristaje na gorju Ararat. Noa pušta gavrana, potom u tri navrata golubicu. Ona drugi put donosi list masline. Nakon izlaska iz arke duga postaje znak saveza."]]},{"title":"Svijet iz tijela diva","short":"Svijet iz tijela diva","summary":"U kineskoj predaji dijelovi Panguova tijela postaju dijelovi krajolika. U nordijskoj predaji Odin i braća od Ymirova tijela oblikuju svijet.","source":"Predaje pripisane Xu Zhengu · Gylfaginning 7–8","rows":[],"color":3,"routes":["pangu ymir"],"edgeDetails":[{"a":"pangu","b":"ymir","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Svijet iz tijela diva”."}],"derivedCards":[["Pangu","3. st. po. Kr.","U početnom kaosu nalik jajetu Pangu razdvaja nebo i zemlju. U drugoj verziji dijelovi njegova tijela postaju krajolik. Sličan motiv ima nordijski Ymir."],["Ymir i Odin","oko 1220.","Odin, Vili i Ve ubijaju Ymira. Od njegova tijela grade svijet. U poplavi krvi preživljavaju div Bergelmir i njegova žena. Poslije bogovi stvaraju prvi ljudski par, Aska i Emblu."]]},{"title":"Kina · spašavanje svijeta","short":"Kina · spašavanje svijeta","summary":"Yu otvara riječne tokove, Nüwa zatvara pukotine na nebu, a Hou Yi obuzdava paklenu žegu. Posebne priče povezuje obnova uvjeta za život.","source":"Mencije 3A.4 i 3B.9 · Huainanzi 6 i 8","rows":[],"color":3,"routes":["yu nuwa yi"],"edgeDetails":[{"a":"yu","b":"nuwa","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Kina · spašavanje svijeta”."},{"a":"nuwa","b":"yi","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Kina · spašavanje svijeta”."}],"derivedCards":[["Veliki Yu","4. st. pr. Kr.","Prema kineskoj priči Yu spašava ljude otvarajući riječna korita i vodeći vodu prema moru. Njegova je zadaća obuzdati vodu kako bi se zemlja mogla obrađivati."],["Nüwa","139. pr. Kr.","Nakon sloma nebeskih oslonaca i poplava Nüwa topi kamenje pet boja da popravi nebo. Nogama goleme kornjače učvršćuje svijet i zaustavlja vode."],["Hou Yi","139. pr. Kr.","Deset sunaca prži zemlju. Junak Yi gađa sunca da spasi život. U poznatoj verziji obara devet i jedno ostavlja na nebu."]]},{"title":"Odin, Thor, Loki i sudbina bogova","short":"Odin, Thor, Loki i sudbina bogova","summary":"Ymirova smrt prethodi uređenju svijeta. Odin traga za znanjem, a Thor i Loki nadmudruju diva. Nakon Baldrove smrti slijedi proročanstvo o Ragnaröku. Godine na crti označavaju zapise tih predaja.","source":"Prozna Edda, Gylfaginning · Pjesnička Edda, Völuspá, Hávamál i Þrymskviða","rows":[],"color":5,"routes":["ymir odin birds","odin thor loki rag","thor rag"],"edgeDetails":[{"a":"ymir","b":"odin","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Odin, Thor, Loki i sudbina bogova”."},{"a":"odin","b":"birds","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Odin, Thor, Loki i sudbina bogova”."},{"a":"odin","b":"thor","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Odin, Thor, Loki i sudbina bogova”."},{"a":"thor","b":"loki","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Odin, Thor, Loki i sudbina bogova”."},{"a":"loki","b":"rag","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Odin, Thor, Loki i sudbina bogova”."},{"a":"thor","b":"rag","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Odin, Thor, Loki i sudbina bogova”."}],"derivedCards":[["Ymir i Odin","oko 1220.","Odin, Vili i Ve ubijaju Ymira. Od njegova tijela grade svijet. U poplavi krvi preživljavaju div Bergelmir i njegova žena. Poslije bogovi stvaraju prvi ljudski par, Aska i Emblu."],["Odin i rune","rukopis oko 1270.","Odin visi devet noći na stablu, ranjen kopljem, i stječe rune. U drugoj pjesmi spominje se njegovo oko ostavljeno u Mimirovu zdencu. Datum pripada sačuvanom rukopisu."],["Odinovi gavrani","oko 1220.","Huginn i Muninn svakog jutra obilaze svijet i Odinu donose vijesti. Kao u pričama o potopu ptice izviđaju prostor. Ovdje ih Odin šalje svakodnevno, bez poplave."],["Thor i Freyja","rukopis oko 1270.","Div Thrym ukrade čekić Mjölnir i traži Freyju za ženu. Thor prerušen u mladenku s Lokijem odlazi na svadbu i vraća čekić."],["Loki i Baldr","oko 1220.","Frigg traži obećanje da ništa neće nauditi Baldru, no izuzima imelu. Loki vodi ruku slijepog Höda. Hitac imelom ubija Baldra. Bogovi zatim kažnjavaju Lokija."],["Ragnarök","oko 1220.","U proročanstvu Fenrir proždire Odina. Thor ubija svjetsku zmiju Jörmunganda, a zatim umire od otrova. Nakon Surtova ognja i potonuća zemlja ponovno izranja iz mora."]]},{"title":"Sumer prije potopa","short":"Sumer prije potopa","summary":"Pet gradova povezuje kraljevski popis i priču o potopu. U Poukama Šurupaka Ziusudra je učenik svojega oca. U drugoj pjesmi spašava život pred olujom.","source":"ETCSL 2.1.1, 5.6.1 i 1.7.4 · Ashmolean WB 444 · Penn CBS 10673","rows":[],"color":1,"routes":["abu teach king post","teach ziu","king cities wall ziu","king turin","?shur king","wall reed gil","teach reed"],"edgeDetails":[{"a":"abu","b":"teach","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Sumer prije potopa”."},{"a":"teach","b":"king","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Sumer prije potopa”."},{"a":"king","b":"post","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Sumer prije potopa”."},{"a":"teach","b":"ziu","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Sumer prije potopa”."},{"a":"king","b":"cities","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Sumer prije potopa”."},{"a":"cities","b":"wall","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Sumer prije potopa”."},{"a":"wall","b":"ziu","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Sumer prije potopa”."},{"a":"king","b":"turin","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Sumer prije potopa”."},{"a":"shur","b":"king","uncertain":true,"type":"nesigurno","rationale":"Predložena ili osporavana poveznica bez potvrđenog izravnog slijeda."},{"a":"wall","b":"reed","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Sumer prije potopa”."},{"a":"reed","b":"gil","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Sumer prije potopa”."},{"a":"teach","b":"reed","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Sumer prije potopa”."}],"derivedCards":[["Abu Salabih","26. st. pr. Kr.","U Abu Salabihu sačuvana je vrlo rana verzija očevih uputa sinu. Kasniji prijepisi proširuju tekst. Neke pojedinosti iz tih prijepisa teško je razabrati u najstarijoj verziji."],["Pouke Šurupaka","19.–18. st. pr. Kr.","Mudri Šurupak, sin Ubara-Tutua, savjetuje svojega sina Ziusudru. Upozorava ga na svađe, hvalisanje i dijeljenje ukradene hrane. U drugom spisu Ziusudra preživljava potop."],["Popis kraljeva","prizma oko 1800. pr. Kr.","Kraljevska vlast silazi s neba u Eridu. Osam kraljeva vlada u pet gradova ukupno 241 200 godina prema ovoj verziji teksta. Nakon potopa vlast se ponovno spušta s neba, ovaj put u Kiš."],["Kiš nakon potopa","prizma oko 1800. pr. Kr.","Nakon potopa vlast ponovno stiže s neba. U Kišu prvi vlada Gušur, kojemu tekst pripisuje 1200 godina vladavine. Time počinje drugi dio popisa."],["Ziusudra","pločica oko 1650. pr. Kr.","Sedam dana i noći vjetar i valovi ljuljaju veliki brod. Kad zasja Utu, Ziusudra otvara prozor i prinosi žrtvu. An i Enlil daju mu život poput božanskoga i nastanjuju ga u Dilmunu."],["Pet gradova","pločica oko 1650. pr. Kr.","Ljudi polažu opeke i uređuju kanale. Eridu, Bad-tibira, Larak, Sipar i Šurupak dodjeljuju se božanstvima. Istim se redom gradovi pojavljuju u Popisu kraljeva."],["Glas uz zid","pločica oko 1650. pr. Kr.","Ziusudra stoji uz zid i čuje upozorenje da je donesena odluka o potopu. Prema tumačenju muzeja Penn, upozorava ga bog Enki. Dio pločice nedostaje, a u nastavku je veliki brod već na vodi."],["Torinski popis","13. st. pr. Kr., doba Ramzesa II.","Na početku oštećenog papirusa ispred ljudskih dinastija nalaze se božanski i drugi prastari vladari. Usporedi to sa sumerskim slijedom kraljeva. Papirus je mnogo mlađi od natpisa u Unasovoj piramidi."],["Šurupak · nanos","oko 2850. pr. Kr. prema jednoj procjeni","U Šurupaku je zabilježen nanos gline i pijeska između slojeva naselja. Grad je ujedno posljednje sjedište pretpotopnih kraljeva na prizmi. Nanos ne određuje godinu potopa iz priče."],["Utnapištim i zid","ninivska pločica, 7. st. pr. Kr.","Bog Ea obraća se zidu od trske i nalaže čovjeku iz Šurupaka da sagradi brod. Utnapištima naziva sinom Ubara-Tutua. U sumerskim Poukama Ubara-Tutu je Ziusudrin djed. Dvije verzije tako čuvaju različita rodoslovlja."],["Gilgameš","ninivska pločica iz 7. st. pr. Kr.","Utnapištim pripovijeda Gilgamešu kako je preživio potop. Anunaki podižu baklje, brod staje na planini, a junak pušta golubicu, lastavicu i gavrana. Sam ep ima starije obrade."]]},{"title":"Piramide i božanski preci","short":"Piramide i božanski preci","summary":"Unas nakon smrti stupa među bogove. U mlađim piramidama obred povezuje Atumovo stvaranje s kraljevom zaštitom. Torinski papirus stavlja božanske vladare na početak kraljevskoga slijeda.","source":"PT 213, 269 i 600 · Torino Cat. 1874 · Papirus Westcar","rows":[],"color":3,"routes":["unas star atum turin west","atum ra","atum pangu"],"edgeDetails":[{"a":"unas","b":"star","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Piramide i božanski preci”."},{"a":"star","b":"atum","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Piramide i božanski preci”."},{"a":"atum","b":"turin","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Piramide i božanski preci”."},{"a":"turin","b":"west","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Piramide i božanski preci”."},{"a":"atum","b":"ra","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Piramide i božanski preci”."},{"a":"atum","b":"pangu","uncertain":false,"type":"suprotnost","rationale":"Usporedba sličnog motiva s različitim ishodom ili funkcijom u temi „Piramide i božanski preci”."}],"derivedCards":[["Unas i Oziris","Unasova piramida, oko 2375.–2345. pr. Kr.","Svećenik se obraća umrlom Unasu kao živom kralju. Poziva ga da sjedne na Ozirisovo prijestolje i preuzme vlast. Na zidovima Unasove grobne odaje nalaze se najstariji zasad poznati Tekstovi piramida."],["Unas i zvijezde","Unasova piramida, oko 2375.–2345. pr. Kr.","U obrednom govoru kralj opisuje kako ga otac Atum prima za ruku i uvodi među mudra božanstva, neprolazne zvijezde. Kraljevo podrijetlo tako se povezuje s nebom i božanskim precima."],["Atum i praiskon","6. dinastija, približno 23.–22. st. pr. Kr.","Atum se uzdiže na prvotnom brežuljku i iz njega nastaju Šu i Tefnut. Zaziv spominje devet heliopolskih božanstava, među kojima su Geb, Nut, Oziris i Izida. Od njih se traži zaštita kralja i piramide."],["Torinski popis","13. st. pr. Kr., doba Ramzesa II.","Na početku oštećenog papirusa ispred ljudskih dinastija nalaze se božanski i drugi prastari vladari. Usporedi to sa sumerskim slijedom kraljeva. Papirus je mnogo mlađi od natpisa u Unasovoj piramidi."],["Keops i čarobnjaci","papirus iz 18.–16. st. pr. Kr.","Keopsovi sinovi pripovijedaju o čudima s dvora svojih prethodnika. U jednoj priči pod Snefruom čarobnjak preklapa vodu jezera kako bi pronašao izgubljeni privjesak u obliku ribe. Zatim vodu vraća na mjesto."],["Ra i Hator","primjerak iz 14. st. pr. Kr.","Ra šalje božicu protiv ljudi, zatim zaustavlja pokolj pivom obojenim crveno. Tekućina ovdje spašava ljude."],["Pangu","3. st. po. Kr.","U početnom kaosu nalik jajetu Pangu razdvaja nebo i zemlju. U drugoj verziji dijelovi njegova tijela postaju krajolik. Sličan motiv ima nordijski Ymir."]]},{"title":"Rijeke i tragovi gladi","short":"Rijeke i tragovi gladi","summary":"Slaba poplava Nila može izazvati glad. U Mezopotamiji previše vode prekriva naselje. Natpisi i nanosi promatraju se odvojeno.","source":"Stela sa Sehela · Raikes 1966. · Quaternary International 2014.","rows":[],"color":6,"routes":["kish shur kish2","?famine nile","famine west","?shur ziu","store dog"],"edgeDetails":[{"a":"kish","b":"shur","uncertain":false,"type":"geologija","rationale":"Povezani fizički procesi ili zajednička istraživanja prirodnih slojeva."},{"a":"shur","b":"kish2","uncertain":false,"type":"geologija","rationale":"Povezani fizički procesi ili zajednička istraživanja prirodnih slojeva."},{"a":"famine","b":"nile","uncertain":true,"type":"nesigurno","rationale":"Predložena ili osporavana poveznica bez potvrđenog izravnog slijeda."},{"a":"famine","b":"west","uncertain":false,"type":"motiv","rationale":"Zajednički pripovjedni motiv unutar teme „Rijeke i tragovi gladi”."},{"a":"shur","b":"ziu","uncertain":true,"type":"nesigurno","rationale":"Predložena ili osporavana poveznica bez potvrđenog izravnog slijeda."},{"a":"store","b":"dog","uncertain":false,"type":"geologija","rationale":"Povezani fizički procesi ili zajednička istraživanja prirodnih slojeva."}],"derivedCards":[["Poplave u Kišu","oko 2900. pr. Kr.","Arheolozi su našli nanose nekoliko različitih poplava. Ni za jednu se ne može utvrditi da je baš ona opisana u mezopotamskim epovima."],["Šurupak · nanos","oko 2850. pr. Kr. prema jednoj procjeni","U Šurupaku je zabilježen nanos gline i pijeska između slojeva naselja. Grad je ujedno posljednje sjedište pretpotopnih kraljeva na prizmi. Nanos ne određuje godinu potopa iz priče."],["Kiš · kasniji sloj","oko 2600. pr. Kr.","U Kišu je opisan i mlađi, osobito izražen nanos vode u ulicama. Različiti slojevi u istom gradu pokazuju koliko je teško odabrati jednu poplavu za cijelu predaju."],["Džoser i glad","ptolemejsko doba, 4.–1. st. pr. Kr.","Stela pripisuje Džoseru priču o sedam godina oskudnih poplava Nila i gladi. Bog Hnum u snu obećava da će voda ponovno dolaziti. Tekst je uklesan više od dva tisućljeća nakon Džosera."],["Slabije poplave Nila","oko 2200. pr. Kr.","U Egiptu se vide tragovi sušnih uvjeta i slabijih poplava Nila krajem Staroga kraljevstva. Polja su ovisila o redovitim poplavama. Taj je klimatski problem stoljećima mlađi od Džoserove vladavine."],["Keops i čarobnjaci","papirus iz 18.–16. st. pr. Kr.","Keopsovi sinovi pripovijedaju o čudima s dvora svojih prethodnika. U jednoj priči pod Snefruom čarobnjak preklapa vodu jezera kako bi pronašao izgubljeni privjesak u obliku ribe. Zatim vodu vraća na mjesto."],["Ziusudra","pločica oko 1650. pr. Kr.","Sedam dana i noći vjetar i valovi ljuljaju veliki brod. Kad zasja Utu, Ziusudra otvara prozor i prinosi žrtvu. An i Enlil daju mu život poput božanskoga i nastanjuju ga u Dilmunu."],["Cunami Storegga","oko 6200. pr. Kr.","Odron pod morem uz norvešku obalu pokrenuo je veliki cunami. Na obalama Škotske ostali su prepoznatljivi nanosi pijeska. More je u tom razdoblju već dugo prekrivalo dijelove Doggerlanda."],["Doggerland","oko 6200.–5000. pr. Kr.","Cunami Storegga pogađa obale Sjevernog mora. Dio kopna između Britanije i kontinenta ostaje vidljiv još stoljećima unatoč dugotrajnom porastu mora."]]},{"title":"Erupcije i svjedoci","short":"Erupcije i svjedoci","summary":"Plinije i Prokopije opisuju opažene pojave. Veza Eldgjá s pjesmom Völuspá samo je prijedlog. Sličnost između Tere i grčke predaje također ostaje otvorena.","source":"Pisma VI.16 · Ratovi IV.14 · Manning 2022. · Oppenheimer i sur. 2018.","rows":[],"color":4,"routes":["ves plin","dust proc","?eld rag","?thera paros","paros deu"],"edgeDetails":[{"a":"ves","b":"plin","uncertain":false,"type":"nalaz","rationale":"Usporedba materijalnog traga ili prirodne pojave s tekstualnim svjedočanstvom."},{"a":"dust","b":"proc","uncertain":false,"type":"nalaz","rationale":"Usporedba materijalnog traga ili prirodne pojave s tekstualnim svjedočanstvom."},{"a":"eld","b":"rag","uncertain":true,"type":"nesigurno","rationale":"Predložena ili osporavana poveznica bez potvrđenog izravnog slijeda."},{"a":"thera","b":"paros","uncertain":true,"type":"nesigurno","rationale":"Predložena ili osporavana poveznica bez potvrđenog izravnog slijeda."},{"a":"paros","b":"deu","uncertain":false,"type":"prijenos","rationale":"Izravni tekstualni nastavak, citat ili unutartekstni slijed unutar teme „Erupcije i svjedoci”."}],"derivedCards":[["Erupcija Vezuva","79. po. Kr.","Erupcija je zatrpala Pompeje i Herkulanej pepelom i drugim vulkanskim materijalom. Plinije Mlađi promatrao je događaj iz Mizena i preživio. Njegov je ujak poginuo."],["Plinije Mlađi","oko 106./107. po. Kr.","Na Tacitovu molbu Plinije opisuje neobičan oblak poput krošnje bora i posljednji put svojega ujaka. Između erupcije Vezuva i pisma prošlo je oko 27 godina."],["Zamračenje 536.","536. po. Kr.","Vulkanske čestice smanjile su količinu Sunčeva zračenja koja je stizala do tla. Promjene bilježe godovi drveća, a tragovi vulkanskih erupcija sačuvani su i u ledu."],["Prokopije","oko 550./551. po. Kr.","Prokopije piše da je Sunce velik dio godine sjalo poput Mjeseca, s malo pravoga sjaja. Opis se vremenski podudara s prirodnim pokazateljima zamračenja u 536. godini."],["Eldgjá","939.–940. po. Kr.","Na Islandu se otvorila golema vulkanska pukotina. Led s Grenlanda i godovi drveća pomažu datirati posljedice erupcije. Predloženo je da je prizor utjecao na pjesmu Völuspá. To nije datum Ragnaröka."],["Ragnarök","oko 1220.","U proročanstvu Fenrir proždire Odina. Thor ubija svjetsku zmiju Jörmunganda, a zatim umire od otrova. Nakon Surtova ognja i potonuća zemlja ponovno izranja iz mora."],["Tera i cunami","1609.–1560. pr. Kr. prema jednom modelu","Erupcija Tere na Santoriniju pokrenula je valove koji su ostavili nanose na Kreti. Datacija je predmet rasprave. Čak i najmlađi rub prikazanog modela prethodi godini Deukalionova potopa s Parosa."],["Paroski mramor","oko 264./263. pr. Kr.","Kronika na mramoru smješta Deukalionov potop u vrijeme atenskoga kralja Kranaosa. Njezin se račun prevodi u 1528./1527. pr. Kr. Potpuniju priču o paru i škrinji čuva kasnija Biblioteka."],["Deukalion i Pira","približno 1.–2. st. po. Kr.","Prometej je Deukalionov otac. Pandora i Epimetej Pirini su roditelji. Po Prometejevu savjetu par se spašava od potopa u drvenoj škrinji i pristaje na Parnasu. Od bačenog kamenja nastaju ljudi."]]}],"kronologija":{"timelines":[{"label":"Rat s Atlantidom","lo":-9600,"hi":-9600,"when":"oko 9600. pr. Kr.","note":"Platon računa devet tisuća godina prije Solona za rat. Nestanak otoka slijedi poslije, bez zasebne godine.","kind":"frame","events":["atl"]},{"label":"Eden","lo":-4004,"hi":-4004,"when":"4004. pr. Kr.","note":"Godina stvaranja prema Jamesu Ussheru, Annales, 1650. Postanak nema taj kalendarski datum.","kind":"frame","events":["eden"]},{"label":"Enokov život","lo":-3382,"hi":-3017,"when":"3382.–3017. pr. Kr.","note":"Život biblijskog Enoka prema Ussherovu računu iz Postanka 5. Silazak Stražara nema neovisnu godinu.","kind":"frame","events":["enok"]},{"label":"Kurukšetra","lo":-3138,"hi":-3138,"when":"3138. pr. Kr.","note":"Jedan tradicionalni račun stavlja rat 36 godina prije početka Kali juge. Postoje i drugi računi, bez potvrđene godine bitke.","kind":"frame","events":["war","arms"]},{"label":"Dvaraka","lo":-3102,"hi":-3102,"when":"oko 3102. pr. Kr.","note":"U kasnijem računu početak Kali juge veže se uz Krišnin odlazak. Priča o moru slijedi nakon njega. Godina je okvir tog računa, bez arheološke potvrde.","kind":"myth","events":["dva"]},{"label":"Džoserova glad","lo":-2667,"hi":-2648,"when":"Džoserovo doba, oko 2667.–2648. pr. Kr.","note":"Prikazan je okvir vladavine prema egipatskom Ministarstvu starina. Stela spominje 18. godinu vladanja i sedam godina gladi.","kind":"myth","events":["famine"]},{"label":"Keopsov dvor","lo":-2600,"hi":-2501,"when":"26. st. pr. Kr.","note":"Okvir je Keopsov dvor, gdje sinovi prepričavaju čuda svojih prethodnika. Epizoda s jezerom u samoj je priči još starija.","kind":"frame","events":["west"]},{"label":"Noin potop","lo":-2348,"hi":-2348,"when":"2348. pr. Kr.","note":"Ussherov izračun iz biblijskih rodoslovlja, objavljen 1650. Druga rodoslovlja daju druge godine.","kind":"myth","events":["noa"]},{"label":"Yu i poplava","lo":-2300,"hi":-2300,"when":"oko 2300. pr. Kr.","note":"Jedna kineska predaja prema J. Suzukiju, Mathematics in Historical Context, poglavlje 3. Mencije ne navodi tu kalendarsku godinu.","kind":"myth","events":["yu"]},{"label":"Sodoma","lo":-1897,"hi":-1897,"when":"1897. pr. Kr.","note":"Ussher, Annales, godina 2107. od stvaranja, odlomci 81–82. Nema sigurne arheološke identifikacije grada.","kind":"myth","events":["lot"]},{"label":"Deukalion i Pira","lo":-1528,"hi":-1527,"when":"1528./1527. pr. Kr.","note":"Kronologija s Paroskoga mramora, zapis 4. Između te godine i sačuvanog natpisa prošlo je više od 1200 godina.","kind":"myth","events":["paros","deu"]},{"label":"Vezuv","lo":79,"hi":79,"when":"79. po. Kr.","note":"Plinije Mlađi bio je svjedok erupcije. Odgovor Tacitu piše oko 27 godina kasnije.","kind":"history","events":["plin"]},{"label":"Slabo Sunce","lo":536,"hi":536,"when":"536. po. Kr.","note":"Prokopijev opis dolazi iz istog stoljeća. Neovisni tragovi dolaze iz leda i godova.","kind":"history","events":["proc"]}],"undated":{"anun":"Božanska vremena. U Gilgamešu se javljaju u času oluje.","king":"Osam kraljeva prije potopa i novi slijed poslije njega.","abu":"Davna vremena, prije potopa u kasnijoj predaji.","teach":"Ziusudrina mladost u obiteljskoj predaji.","cities":"Prva naselja i kanali prije potopa.","wall":"Neposredno prije potopa.","ziu":"Potop i život nakon oluje.","post":"Nakon potopa, prva dinastija Kiša.","atra":"Nakon stvaranja ljudi i prije obnove čovječanstva.","gil":"Utnapištim se prisjeća potopa davno prije Gilgamešova putovanja.","beros":"U doba posljednjeg pretpotopnog kralja.","ra":"U mitsko doba kad Ra vlada ljudima.","unas":"Obred nakon kraljeve smrti, prijelaz na Ozirisovo prijestolje.","star":"Posmrtni prijelaz među neprolazne zvijezde.","atum":"Prvo doba stvaranja, prije ljudskih dinastija.","turin":"Božanske vladavine prije ljudskih kraljeva.","manu":"Prije ponovnog nastanka ljudi.","fish":"Davni potop o kojemu se pripovijeda prije rata Pandava.","matsya":"Na prijelazu kozmičkih razdoblja.","zeus":"Prije uspostave Zeusove vlasti.","fire":"Prije Pandore i potopa Deukaliona.","pan":"Nakon krađe vatre, prije Pirina rođenja.","nef":"Prije Noinog potopa.","sui":"U doba prvih ljudskih vještina.","nuwa":"Nakon loma nebeskih stupova.","yi":"U mitsko doba vladara Yaoa.","pangu":"Prije razdvajanja neba i zemlje.","lk":"Usporedba davnih dana Noe i Lota.","joseph":"Po završetku Noinog potopa u Flavijevoj verziji.","peter":"Slijed anđeli, potop i propast Sodome.","nuh":"U Nuhovo doba. Kur’an ne daje kalendarsku godinu.","lut":"U Lutovo doba. Kur’an ne daje kalendarsku godinu.","ymir":"Prije stvaranja ljudi.","birds":"Svakodnevni let u svijetu bogova.","loki":"Baldrova smrt prethodi Ragnaröku.","rag":"Budući kraj i obnova svijeta u proročanstvu.","odin":"U doba bogova, potraga za runama traje devet noći.","thor":"U doba bogova, prije Ragnaröka.","maya":"Doba drvenih ljudi prije ljudi od kukuruza.","azt":"Završetak četvrtog doba svijeta.","donn":"Novo tumačenje Platonove priče.","rose":"Hipoteza o boravku ljudi na kopnu prije plavljenja Zaljeva.","reed":"Prije nego što Utnapištim počne graditi brod."},"hazards":["store","kish","shur","kish2","nile","jishi","thera","ves","dust","eld"],"geology":["ice","gulf","black","dog","store","kish","shur","kish2","nile","jishi","thera","ves","dust","eld"],"flagNames":{"ice":"Otapanje leda","gulf":"Perzijski zaljev","black":"Crno more","dog":"Doggerland","store":"Storegga","kish":"Kiš I","shur":"Šurupak","kish2":"Kiš II","nile":"Nil · suša","jishi":"Žuta rijeka ?","thera":"Tera","ves":"Vezuv","dust":"Zamračenje","eld":"Eldgjá"},"sources":[{"events":["west"],"label":"Westcar"},{"events":["noa","eden","lot"],"label":"Postanak"},{"events":["atl"],"label":"Platon"},{"events":["yu"],"label":"Mencije"},{"events":["paros"],"label":"Paroski mramor"},{"events":["enok"],"label":"1 Enok"},{"events":["famine"],"label":"Stela gladi"},{"events":["war","arms","dva"],"label":"Mahabharata"},{"events":["plin"],"label":"Plinije"},{"events":["deu"],"label":"Biblioteka"},{"events":["proc"],"label":"Prokopije"}],"sameArea":[["thera","paros"],["jishi","yu"],["nile","famine"]],"witnesses":[["ves","plin"],["dust","proc"]],"pairNotes":{"thera|paros":"Šire područje Egeja, različita mjesta. Cunami je zabilježen na Kreti, dok grčka priča spominje Parnas.","jishi|yu":"Ista zemlja i poplavni motiv. Datacija i povezivanje klanca Jishi s pričom o Yuu ostaju sporni.","nile|famine":"Ista rijeka i vrsta oskudice, uz razmak od više stoljeća.","nile|noa":"Priča opisuje veliku poplavu, dok je u Egiptu problem bilo premalo vode.","nile|yu":"Priča opisuje veliku poplavu, dok je u Egiptu problem bilo premalo vode.","jishi|lot":"Kina i Levant. Različiti su i kraj i vrsta katastrofe."},"noToleranceHazards":["dust","ves"]},"sumer":{"kings":[{"name":"Alulim","city":"Eridu","years":28800,"note":"Prvi vladar nakon što se kraljevska vlast spušta s neba u Eridu. Popis za njega daje ime i trajanje vladanja."},{"name":"Alalgar","city":"Eridu","years":36000,"note":"Drugi i posljednji kralj Eridua u ovom dijelu popisa. Vlast zatim prelazi u Bad-tibiru."},{"name":"En-men-lu-ana","city":"Bad-tibira","years":43200,"note":"Prvi vladar Bad-tibire ima najdulju vladavinu među osam kraljeva. Tekst ne objašnjava kako je taj broj dobiven."},{"name":"En-men-gal-ana","city":"Bad-tibira","years":28800,"note":"Drugi vladar Bad-tibire. Pripisano mu je jednako godina kao Alulimu u Eriduu i En-sipad-zid-ani u Laraku."},{"name":"Dumuzi","city":"Bad-tibira","years":36000,"note":"Popis ga naziva pastirom. Poslije njega završava niz od tri kralja Bad-tibire i kraljevska vlast prelazi u Larak."},{"name":"En-sipad-zid-ana","city":"Larak","years":28800,"note":"Jedini vladar Laraka u pretpotopnom nizu. U zasebnoj pjesmi o potopu Larak je treći među gradovima dodijeljenima bogovima."},{"name":"En-men-dur-ana","city":"Sipar","years":21000,"note":"Sedmi vladar i jedini kralj Sipara u ovom nizu. U sumerskoj pjesmi o potopu isti grad pripada Utuu, bogu Sunca."},{"name":"Ubara-Tutu","city":"Šurupak","years":18600,"note":"Posljednji kralj prije potopa na ovoj prizmi. U Poukama Šurupaka isto se ime javlja kao ime Šurupakova oca i Ziusudrina djeda."}],"stories":[{"event":"cities","label":"Gradovi i kanali"},{"event":"teach","label":"Očeve pouke"},{"event":"wall","label":"Upozorenje"},{"event":"ziu","label":"Sedam noći"},{"event":"post","label":"Nakon potopa"},{"event":"reed","label":"Usporedba s Gilgamešom"},{"event":"shur","label":"Nanos u Šurupaku"},{"event":"abu","label":"Najstarije pouke"},{"event":"king","label":"Prizma WB 444"}]},"postavke":{"colors":["Potopi i ptice","Vatra i darovi","Postanak i obnova","Propast","Bogovi i divovi","Krajolici"],"groups":["Sumer prije potopa","Egipat i piramide","Grčka","Nordijske predaje","Kina","Ostale mezopotamske predaje","Postanak i židovski spisi","Indija","Kršćanstvo i islam","Srednja Amerika","Povijesni zapisi","Prirodne pojave","Naknadne hipoteze"],"sumFocus":[{"events":["abu"],"label":"Rane pouke"},{"events":["king","post"],"label":"Popis kraljeva"},{"events":["teach"],"label":"Pouke Šurupaka"},{"events":["ziu","cities","wall"],"label":"Nipurska pločica"},{"events":["reed"],"label":"Gilgameš XI"}],"egyptFocus":[{"events":["unas","star"],"label":"Unasova piramida"},{"events":["atum"],"label":"Atum · PT 600"},{"events":["turin"],"label":"Torinski popis"}]},"mapGeometry":["M 0.0,191.3 L 24.0,234.3 L 48.0,258.3 L 76.0,272.6 L 100.0,282.2 L 116.0,301.3 L 136.0,306.1 L 144.0,296.5 L 116.0,272.6 L 100.0,243.9 L 84.0,243.9 L 60.0,239.1 L 60.0,220.0 L 88.0,205.7 L 120.0,224.8 L 128.0,196.1 L 148.0,172.2 L 168.0,143.5 L 196.0,124.3 L 228.0,100.4 L 188.0,62.2 L 120.0,38.3 L 68.0,19.1 L 0.0,19.1 Z","M 136.0,301.3 L 160.0,287.0 L 200.0,296.5 L 248.0,339.6 L 308.0,373.0 L 288.0,440.0 L 164.0,440.0 L 124.0,368.3 Z","M 240.0,57.4 L 276.0,57.4 L 316.0,19.1 L 360.0,0.0 L 240.0,0.0 Z","M 352.0,33.5 L 368.0,28.7 L 392.0,28.7 L 392.0,41.1 L 360.0,39.2 Z","M 424.0,105.2 L 428.0,81.3 L 424.0,64.6 L 440.0,67.0 L 454.8,93.3 L 452.8,100.4 Z","M 407.2,97.6 L 408.8,84.7 L 423.2,80.8 L 423.2,95.7 Z","M 410.4,167.4 L 412.0,138.7 L 440.0,136.8 L 430.0,113.3 L 456.0,100.4 L 482.0,86.1 L 482.0,71.7 L 498.0,76.5 L 490.0,59.8 L 468.0,55.0 L 480.0,33.5 L 520.0,12.0 L 568.0,7.2 L 624.0,21.5 L 720.0,9.6 L 868.0,0.0 L 1000.0,19.1 L 1000.0,95.7 L 972.0,138.7 L 954.0,174.6 L 936.0,165.0 L 934.0,196.1 L 926.0,222.4 L 888.0,248.7 L 880.0,267.8 L 868.0,301.3 L 850.0,279.8 L 862.0,337.2 L 844.0,306.1 L 832.0,265.4 L 814.0,239.1 L 792.0,251.1 L 768.0,282.2 L 758.0,305.6 L 740.0,253.5 L 724.0,236.7 L 714.0,224.8 L 678.0,222.4 L 673.2,214.7 L 648.8,201.8 L 642.0,201.3 L 654.0,223.3 L 686.0,236.7 L 664.0,263.0 L 624.0,284.1 L 618.0,265.4 L 603.2,241.5 L 587.2,203.3 L 578.0,200.9 L 588.8,187.5 L 592.0,168.3 L 556.0,165.0 L 552.8,152.1 L 564.0,147.3 L 559.2,138.7 L 568.0,124.3 L 584.0,131.5 L 604.0,119.6 L 614.0,145.4 L 592.0,144.4 L 564.0,148.3 L 542.0,162.6 L 538.0,168.3 L 528.0,155.4 L 502.0,126.7 L 498.0,133.9 L 512.0,147.3 L 521.6,152.6 L 510.4,162.6 L 498.0,144.4 L 483.6,132.0 L 466.0,136.8 L 460.8,142.0 L 446.0,162.6 L 426.0,172.2 Z","M 498.0,162.6 L 510.4,161.7 L 508.4,168.8 Z","M 542.4,174.6 L 552.8,176.0 L 548.0,177.0 Z","M 577.2,177.0 L 586.0,174.1 L 583.2,178.4 Z","M 424.8,173.1 L 490.0,166.4 L 494.0,185.6 L 528.0,188.9 L 548.0,193.7 L 578.0,195.1 L 584.0,212.8 L 608.0,258.3 L 621.6,284.6 L 652.8,287.9 L 628.0,334.8 L 608.0,392.2 L 588.0,440.0 L 496.0,440.0 L 500.0,382.6 L 486.0,325.2 L 456.0,314.2 L 416.0,322.8 L 378.4,274.0 L 384.0,239.1 L 408.0,200.9 Z","M 767.2,298.4 L 775.2,307.5 L 770.0,315.7 L 766.8,308.5 Z","M 928.8,239.1 L 935.6,224.8 L 929.2,232.0 Z","M 968.0,193.7 L 992.0,181.7 L 1000.0,172.2 L 976.0,179.3 Z"],"mapRivers":[{"name":"Nil","d":"M 578.4,229.6 L 572.8,214.3 L 572.8,200.9 L 572.0,194.2"},{"name":"Eufrat","d":"M 602.0,165.0 L 610.0,176.0 L 625.6,188.9 L 632.0,197.0 L 642.0,200.9"},{"name":"Tigris","d":"M 610.0,163.6 L 620.4,170.7 L 626.0,185.1 L 634.0,193.7 L 642.0,200.9"},{"name":"Ind","d":"M 752.0,179.3 L 736.0,196.1 L 724.0,217.6 L 718.0,229.6"},{"name":"Ganges","d":"M 762.0,200.9 L 776.0,220.0 L 798.0,227.2 L 808.0,236.7"},{"name":"Žuta rijeka","d":"M 840.0,177.0 L 858.8,173.1 L 874.0,157.8 L 892.0,150.7 L 892.0,177.0 L 914.0,174.6 L 926.0,165.0"}]}</script>
+<script>
+(() => {
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('atlas-data').textContent);
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const norm = s => String(s || '').toLocaleLowerCase('hr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll('đ', 'd');
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const fmtYear = y => Math.abs(y) + '. ' + (y < 0 ? 'pr. Kr.' : 'po. Kr.');
+  const fmtSpan = (a, b) => a === b ? fmtYear(a) : (a < 0 && b < 0 ? (-a) + '.–' + (-b) + '. pr. Kr.' : a > 0 ? a + '.–' + b + '. po. Kr.' : fmtYear(a) + ' – ' + fmtYear(b));
+  const fmtNum = n => Number(n).toLocaleString('fr-FR').replaceAll('\u202f', ' ');
+  const col = i => `var(--s-${i})`;
+  const sv = (par, tag, attrs = {}, txt) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) if (v !== undefined) el.setAttribute(k, v);
+    if (txt !== undefined) el.textContent = txt;
+    par.append(el);
+    return el;
+  };
+  const el = (par, tag, cls = '', txt) => {
+    const x = document.createElement(tag);
+    if (cls) x.className = cls;
+    if (txt !== undefined) x.textContent = txt;
+    par.append(x);
+    return x;
+  };
+
+  // Indeksiraj model
+  const nodes = DATA.dogadaji.map(d => ({ ...d, themes: new Set(), edges: [] }));
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  const timelines = DATA.kronologija.timelines;
+  const timelineByNode = new Map();
+  for (const tl of timelines) for (const id of tl.events) timelineByNode.set(id, tl);
+  for (const n of nodes) n.story = timelineByNode.get(n.id) || null;
+
+  const allEdges = [];
+  DATA.teme.forEach((t, ti) => {
+    t.index = ti;
+    t.nodeSet = new Set();
+    for (const ed of t.edgeDetails) {
+      const a = byId.get(ed.a), b = byId.get(ed.b);
+      a.themes.add(ti); b.themes.add(ti);
+      t.nodeSet.add(a); t.nodeSet.add(b);
+      const edgeObj = { ...ed, aNode: a, bNode: b, theme: t, color: t.color };
+      allEdges.push(edgeObj);
+      a.edges.push({ other: b, edge: edgeObj });
+      b.edges.push({ other: a, edge: edgeObj });
+    }
+  });
+
+  const hazards = DATA.kronologija.hazards.map(id => byId.get(id));
+  const geology = DATA.kronologija.geology.map(id => byId.get(id));
+  const myths = timelines.filter(t => t.kind === 'myth');
+  const serialYear = y => y > 0 ? y - 1 : y;
+  const gapYears = (geoNode, tl) => {
+    const [lo, hi] = geoNode.range || [geoNode.year, geoNode.year];
+    return Math.max(0, serialYear(tl.lo) - serialYear(hi), serialYear(lo) - serialYear(tl.hi));
+  };
+  const sameArea = (geoId, tlId) => DATA.kronologija.sameArea.some(([a, b]) => a === geoId && b === tlId);
+  const pairNote = (geoId, tlId) => DATA.kronologija.pairNotes[`${geoId}|${tlId}`] || 'Vremenska blizina bez potvrđenog zajedničkog uzroka ili lokacije.';
+
+  // Dinamički brojevi u metodologiji i podnožju (bez tvrdo kodiranih brojki!)
+  $('method-dynamic').textContent = `Usporedba katastrofa uključuje ${myths.length} datiranih predaja i ${hazards.length} geoloških pojava te ${DATA.kronologija.sameArea.length} ručno provjerena regionalna para. Vremenska blizina ne potvrđuje isti događaj.`;
+  $('foot-stats').textContent = `Atlas predaja · ${nodes.length} čvorova · ${DATA.teme.length} tema · ${allEdges.length} objašnjenih veza · ${timelines.length} datiranih radnji · ${Object.keys(DATA.kronologija.undated).length} zapisa samo sa slijedom`;
+
+  // Stanje aplikacije + URL hash
+  const state = {
+    tab: 'timeline',
+    tlMode: 'dual',
+    netMode: 'ego',
+    selectedId: 'ziu',
+    selectedEdge: null,
+    tlGroup: '',
+    tlEps: 150,
+    tlSame: false,
+    tlShowUndated: false,
+    netHops: 1,
+    netTheme: 0,
+    mapRegion: 'world',
+    mapHighlight: null,
+    sumerKing: 7,
+  };
+
+  function syncHash() {
+    const parts = [state.tab];
+    if (state.selectedId) parts.push(state.selectedId);
+    const next = '#' + parts.join('/');
+    if (location.hash !== next) history.replaceState(null, '', next);
+  }
+  function loadFromHash() {
+    const raw = location.hash.replace(/^#/, '');
+    if (!raw) return;
+    const [tab, id] = raw.split('/');
+    if (['timeline', 'network', 'map', 'catalog'].includes(tab)) state.tab = tab;
+    if (id && byId.has(id)) state.selectedId = id;
+  }
+
+  // Tema (svijetla / tamna)
+  const applyNight = on => {
+    document.documentElement.toggleAttribute('data-night', on);
+    $('btn-theme').textContent = on ? 'Svijetla tema' : 'Tamna tema';
+  };
+  applyNight(matchMedia('(prefers-color-scheme: dark)').matches);
+  $('btn-theme').onclick = () => applyNight(!document.documentElement.hasAttribute('data-night'));
+  $('btn-method').onclick = () => {
+    const box = $('method-box');
+    box.hidden = !box.hidden;
+    $('btn-method').setAttribute('aria-expanded', !box.hidden);
+  };
+
+  // Tooltip
+  const tip = $('tip');
+  const showTip = (e, title, body) => {
+    tip.replaceChildren();
+    el(tip, 'strong', '', title);
+    if (body) el(tip, 'div', '', body);
+    tip.hidden = false;
+    tip.style.left = clamp(e.clientX + 12, 8, innerWidth - tip.offsetWidth - 10) + 'px';
+    tip.style.top = (e.clientY + tip.offsetHeight + 18 > innerHeight ? Math.max(8, e.clientY - tip.offsetHeight - 12) : e.clientY + 14) + 'px';
+  };
+  const hideTip = () => { tip.hidden = true; };
+  document.addEventListener('pointerdown', hideTip);
+
+  // Navigacija tabovima
+  function openTab(tabName) {
+    state.tab = tabName;
+    for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-pressed', b.dataset.tab === tabName);
+    for (const v of document.querySelectorAll('[data-view]')) v.hidden = v.dataset.view !== tabName;
+    $('workbench').classList.toggle('no-drawer', false);
+    hideTip();
+    syncHash();
+    renderActiveTab();
+  }
+  for (const b of document.querySelectorAll('[data-tab]')) b.onclick = () => openTab(b.dataset.tab);
+
+  // Odabir čvora i osvježavanje Arhivskog dosjea
+  function selectNode(id, { focusTab } = {}) {
+    state.selectedId = id;
+    state.selectedEdge = null;
+    if (id) $('net-node-sel').value = id;
+    syncHash();
+    renderDossier();
+    if (focusTab && focusTab !== state.tab) openTab(focusTab);
+    else renderActiveTab();
+  }
+  function selectEdge(edgeObj) {
+    state.selectedEdge = edgeObj;
+    renderDossier();
+  }
+  $('dos-clear').onclick = () => { state.selectedId = null; state.selectedEdge = null; syncHash(); renderDossier(); renderActiveTab(); };
+
+  function renderDossier() {
+    const body = $('dos-body');
+    body.replaceChildren();
+
+    if (state.selectedEdge) {
+      const ed = state.selectedEdge;
+      $('dos-kicker').textContent = `Veza · ${ed.theme.title}`;
+      $('dos-title').textContent = `${ed.aNode.label} ↔ ${ed.bNode.label}`;
+      $('dos-clear').hidden = false;
+      const badges = el(body, 'div', 'badge-row');
+      el(badges, 'span', 'badge', `Tip: ${ed.type}`);
+      el(badges, 'span', 'badge', ed.uncertain ? 'Nesigurna poveznica' : 'Potvrđeni motiv / trag');
+      el(body, 'p', '', ed.rationale);
+      const srcSec = el(body, 'div', 'dossier-sec');
+      el(srcSec, 'h3', '', 'Izvor teme');
+      el(srcSec, 'p', 'chrono-note', ed.theme.source);
+      const actSec = el(body, 'div', 'dossier-sec');
+      el(actSec, 'h3', '', 'Otvori čvorove');
+      const grp = el(actSec, 'div', 'btn-group');
+      for (const n of [ed.aNode, ed.bNode]) {
+        const b = el(grp, 'button', '', n.label);
+        b.onclick = () => selectNode(n.id);
+      }
+      return;
+    }
+
+    const n = state.selectedId ? byId.get(state.selectedId) : null;
+    if (!n) {
+      $('dos-kicker').textContent = 'Arhivski dosje';
+      $('dos-title').textContent = 'Odaberi čvor ili vezu';
+      $('dos-clear').hidden = true;
+      el(body, 'p', 'chrono-note', 'Klikni na bilo koju oznaku na vremenskoj crti, čvor ili brid u ego-mreži, oznaku na karti ili kralja iz popisa WB 444.');
+      const quick = el(body, 'div', 'dossier-sec');
+      el(quick, 'h3', '', 'Brzi primjeri');
+      const grp = el(quick, 'div', 'btn-group');
+      for (const pid of ['ziu', 'gil', 'noa', 'deu', 'famine', 'thera']) {
+        const b = el(grp, 'button', '', byId.get(pid).label);
+        b.onclick = () => selectNode(pid);
+      }
+      return;
+    }
+
+    $('dos-clear').hidden = false;
+    $('dos-kicker').textContent = `${n.section} · #${n.id}`;
+    $('dos-title').textContent = n.label;
+
+    const kindMap = { text: 'Tekstualni zapis', geo: 'Prirodna pojava', idea: 'Naknadna hipoteza' };
+    const badges = el(body, 'div', 'badge-row');
+    const b1 = el(badges, 'span', 'badge');
+    el(b1, 'i').style.background = col(n.group);
+    b1.append(document.createTextNode(DATA.postavke.colors[n.group - 1]));
+    el(badges, 'span', 'badge', kindMap[n.kind]);
+
+    // Troslojna kronološka kartica
+    const cStack = el(body, 'div', 'chrono-stack');
+    if (n.kind === 'geo') {
+      const tGeo = el(cStack, 'div', 'chrono-tier t-geo');
+      el(tGeo, 'span', 'chrono-label', 'Vrijeme geološke pojave');
+      el(tGeo, 'span', 'chrono-val', n.when);
+    } else {
+      const tAct = el(cStack, 'div', 'chrono-tier t-act');
+      el(tAct, 'span', 'chrono-label', n.story ? '1 · Vrijeme radnje (' + n.story.kind + ')' : '1 · Relativni slijed bez godine');
+      el(tAct, 'span', 'chrono-val', n.story ? n.story.when : (DATA.kronologija.undated[n.id] || 'Bez kalendarske godine'));
+      if (n.story) el(tAct, 'span', 'chrono-note', n.story.note);
+
+      const tTxt = el(cStack, 'div', 'chrono-tier t-txt');
+      el(tTxt, 'span', 'chrono-label', n.kind === 'idea' ? '2 · Godina objave hipoteze' : '2 · Oblikovanje / zapis teksta');
+      el(tTxt, 'span', 'chrono-val', n.when);
+
+      if (n.witness) {
+        const tWit = el(cStack, 'div', 'chrono-tier t-wit');
+        el(tWit, 'span', 'chrono-label', '3 · Najstariji sačuvani primjerak');
+        el(tWit, 'span', 'chrono-val', n.witness.when);
+        el(tWit, 'span', 'chrono-note', n.witness.note);
+      }
+    }
+
+    el(body, 'p', '', n.description);
+
+    // Izvori i vanjski linkovi
+    const srcSec = el(body, 'div', 'dossier-sec');
+    el(srcSec, 'h3', '', 'Izvor i inventar');
+    el(srcSec, 'p', 'chrono-note', n.source);
+    if (n.urls && n.urls.length) {
+      const ugrp = el(srcSec, 'div', 'btn-group');
+      ugrp.style.marginTop = '7px';
+      for (const u of n.urls) {
+        const a = el(ugrp, 'a', 'url-link', u.label + ' ↗');
+        a.href = u.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      }
+    }
+
+    // Brze akcije po pogledima
+    const actSec = el(body, 'div', 'dossier-sec');
+    el(actSec, 'h3', '', 'Istraži u atlasu');
+    const agrp = el(actSec, 'div', 'btn-group');
+    const b1btn = el(agrp, 'button', '', 'Vremenski presjek');
+    b1btn.onclick = () => { state.tlMode = 'dual'; selectNode(n.id, { focusTab: 'timeline' }); };
+    const b2btn = el(agrp, 'button', '', 'Ego-mreža');
+    b2btn.onclick = () => { state.netMode = 'ego'; selectNode(n.id, { focusTab: 'network' }); };
+    if (n.geoLocations) {
+      const b3btn = el(agrp, 'button', '', 'Na karti');
+      b3btn.onclick = () => {
+        state.mapHighlight = n.id;
+        selectNode(n.id, { focusTab: 'map' });
+      };
+    }
+    if (n.cluster === 'sumer') {
+      const b4btn = el(agrp, 'button', '', 'Sumer WB 444');
+      b4btn.onclick = () => { state.tlMode = 'sumer'; openTab('timeline'); };
+    }
+
+    // Poveznice
+    const eSec = el(body, 'div', 'dossier-sec');
+    el(eSec, 'h3', '', `Poveznice (${n.edges.length})`);
+    const list = el(eSec, 'div', 'edge-list');
+    for (const { other, edge } of n.edges) {
+      const btn = el(list, 'button', 'edge-item');
+      const top = el(btn, 'div', 'edge-top');
+      el(top, 'span', '', other.label);
+      el(top, 'span', 'edge-type' + (edge.uncertain ? ' t-nesigurno' : ''), edge.type);
+      el(btn, 'div', 'edge-why', edge.rationale);
+      btn.onclick = () => selectNode(other.id);
+    }
+
+    // Kros-reference: istodobno drugdje na planetu & u blizini iste lokacije
+    const refYear = n.story ? Math.round((n.story.lo + n.story.hi) / 2) : n.year;
+    const sameEra = nodes.filter(o => o !== n && Math.abs((o.story ? Math.round((o.story.lo + o.story.hi) / 2) : o.year) - refYear) <= 300)
+      .sort((a, b) => Math.abs(a.year - n.year) - Math.abs(b.year - n.year)).slice(0, 5);
+    if (sameEra.length) {
+      const xTime = el(body, 'div', 'dossier-sec');
+      el(xTime, 'h3', '', 'Istodobno drugdje (±300 god.)');
+      const gTime = el(xTime, 'div', 'btn-group');
+      for (const o of sameEra) {
+        const b = el(gTime, 'button', '', `${o.shortLabel || o.label} · ${o.section.split(' ')[0]}`);
+        b.onclick = () => selectNode(o.id);
+      }
+    }
+    const myLoc = n.geoLocations && (n.geoLocations.story || n.geoLocations.find || n.geoLocations.geo);
+    if (myLoc) {
+      const nearNodes = nodes.filter(o => {
+        if (o === n || !o.geoLocations) return false;
+        const oLoc = o.geoLocations.story || o.geoLocations.find || o.geoLocations.geo;
+        return oLoc && Math.hypot(oLoc[0] - myLoc[0], oLoc[1] - myLoc[1]) < 6.5;
+      }).slice(0, 6);
+      if (nearNodes.length) {
+        const xLoc = el(body, 'div', 'dossier-sec');
+        el(xLoc, 'h3', '', 'U blizini iste lokacije');
+        const gLoc = el(xLoc, 'div', 'btn-group');
+        for (const o of nearNodes) {
+          const b = el(gLoc, 'button', '', `${o.shortLabel || o.label} (${o.when})`);
+          b.onclick = () => selectNode(o.id);
+        }
+      }
+    }
+  }
+
+  // ==========================================================
+  // TAB 1: TROSLOJNA VREMENSKA CRTA & SUMER WB 444
+  // ==========================================================
+  const tlGroupSel = $('tl-group');
+  tlGroupSel.add(new Option('Sve skupine (' + nodes.length + ' čvorova)', ''));
+  for (const g of DATA.postavke.groups) tlGroupSel.add(new Option(g, g));
+
+  const TL_CUT = -4000, TL_RATIO = 8;
+  const tlTime = y => y < TL_CUT ? TL_CUT + (y - TL_CUT) / TL_RATIO : y > 0 ? y - 1 : y;
+  const tlYear = u => Math.round(u < TL_CUT ? TL_CUT + (u - TL_CUT) * TL_RATIO : u >= 0 ? u + 1 : u) || -1;
+  const allYears = nodes.flatMap(n => [n.year, ...(n.range || []), ...(n.witness ? [n.witness.year] : [])]).concat(timelines.flatMap(s => [s.lo, s.hi]));
+  const tlBegin = tlTime(Math.min(...allYears)), tlEnd = tlTime(Math.max(...allYears)), tlFull = tlEnd - tlBegin;
+  let tlStart = tlBegin, tlSpan = tlFull;
+
+  function tlRanking() {
+    return hazards.map(h => ({
+      h,
+      matches: myths.filter(m => (!state.tlSame || sameArea(h.id, m.events[0])) && gapYears(h, m) <= state.tlEps)
+        .sort((a, b) => gapYears(h, a) - gapYears(h, b))
+    })).sort((a, b) => b.matches.length - a.matches.length || a.h.year - b.h.year);
+  }
+
+  function renderTimeline() {
+    $('tl-mode-dual').setAttribute('aria-pressed', state.tlMode === 'dual');
+    $('tl-mode-sumer').setAttribute('aria-pressed', state.tlMode === 'sumer');
+    $('tl-dual-pane').hidden = state.tlMode !== 'dual';
+    $('tl-sumer-pane').hidden = state.tlMode !== 'sumer';
+
+    if (state.tlMode === 'sumer') {
+      renderSumer();
+      return;
+    }
+
+    const svg = $('tl-svg');
+    const W = Math.max(300, Math.floor($('tl-frame').getBoundingClientRect().width) || 800);
+    const L = 24, R = W - 24;
+    const xOf = u => L + (u - tlStart) * (R - L) / tlSpan;
+
+    // Filtriraj čvorove prema skupini
+    const inGroup = n => !state.tlGroup || n.section === state.tlGroup || n.kind === 'geo';
+    const physItems = geology.filter(inGroup).map(n => ({ n, label: DATA.kronologija.flagNames[n.id] || n.label, year: n.year, range: n.range, band: 0 }));
+    const actItems = timelines.filter(t => !state.tlGroup || t.events.some(id => byId.get(id).section === state.tlGroup))
+      .map(t => ({ n: byId.get(t.events[0]), tl: t, label: t.label, year: Math.round((t.lo + t.hi) / 2), range: [t.lo, t.hi], band: 1 }));
+
+    // Tekstovi i sačuvani primjerci (uključi bez-godinske ako je odabrana skupina ili uključen prekidač)
+    const showUndated = Boolean(state.tlGroup) || state.tlShowUndated;
+    const textNodes = nodes.filter(n => n.kind !== 'geo' && (!state.tlGroup || n.section === state.tlGroup) && (n.story || showUndated || n.id === state.selectedId));
+    const txtItems = textNodes.map(n => ({
+      n,
+      label: n.shortLabel || n.label,
+      year: n.year,
+      range: n.range,
+      witness: n.witness,
+      band: 2,
+      undatedAct: !n.story
+    }));
+
+    const bands = [
+      { title: '1 · Prirodne pojave i nalazi', items: physItems },
+      { title: '2 · Vrijeme radnje (predaja / proračun / povijest)', items: actItems },
+      { title: '3 · Oblikovanje teksta & sačuvani primjerak', items: txtItems },
+    ];
+
+    const step = W < 540 ? 34 : 28;
+    let yCur = 30;
+    const bandMeta = [];
+    for (const b of bands) {
+      const topY = yCur;
+      yCur += 24;
+      const rows = [];
+      for (const item of b.items) {
+        const xx = xOf(tlTime(item.year));
+        item.x = xx;
+        item.vis = xx >= L - 40 && xx <= R + 40;
+        const wEst = Math.min(130, item.label.length * 6.5 + 20);
+        let r = 0;
+        for (; r < 14; r++) {
+          const used = rows[r] || [];
+          if (!used.some(([a, z]) => !(xx + wEst < a || xx - 16 > z))) break;
+        }
+        if (!rows[r]) rows[r] = [];
+        rows[r].push([xx - 16, xx + wEst]);
+        item.y = yCur + r * step + step / 2;
+      }
+      const rowCount = Math.max(1, rows.length);
+      yCur += rowCount * step + 12;
+      bandMeta.push({ title: b.title, topY, bottomY: yCur, items: b.items });
+    }
+    const H = yCur + 34;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.replaceChildren();
+
+    // Pozadinska os i godine
+    const leftY = tlYear(tlStart), rightY = tlYear(tlStart + tlSpan);
+    const ticks = tlSpan > tlFull * 0.96 ? [-10000, -4000, -3000, -2000, -1000, 1, 1000, 2000] : (() => {
+      const arr = [];
+      const spanY = Math.max(50, rightY - leftY);
+      const stepY = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000].find(s => spanY / s <= (W < 550 ? 5 : 9)) || 5000;
+      for (let yr = Math.ceil(leftY / stepY) * stepY; yr <= rightY; yr += stepY) if (yr !== 0) arr.push(yr);
+      return arr;
+    })();
+    for (const yr of ticks) {
+      const xx = xOf(tlTime(yr));
+      if (xx < L || xx > R) continue;
+      sv(svg, 'line', { x1: xx, y1: 24, x2: xx, y2: yCur, stroke: 'var(--rule)', 'stroke-width': 1 });
+      sv(svg, 'text', { x: xx, y: 14, 'text-anchor': 'middle', fill: 'var(--ink-muted)' }, yr < 0 ? '−' + (-yr) : '+' + yr);
+    }
+
+    // Skraćeni rez kod 4000. pr. Kr.
+    const cutX = xOf(TL_CUT);
+    if (cutX > L && cutX < R) {
+      sv(svg, 'line', { x1: cutX, y1: 24, x2: cutX, y2: yCur, stroke: 'var(--ink-muted)', 'stroke-dasharray': '4 3', opacity: 0.55 });
+    }
+
+    // Pojasevi tolerancije za top hazarde ili odabrani hazard
+    const rank = tlRanking();
+    const sel = state.selectedId ? byId.get(state.selectedId) : null;
+    const focusHazards = sel && sel.kind === 'geo' ? [sel] : rank.filter(r => r.matches.length > 0).slice(0, 2).map(r => r.h);
+    for (const fh of focusHazards) {
+      const [r0, r1] = fh.range || [fh.year, fh.year];
+      const delta = DATA.kronologija.noToleranceHazards.includes(fh.id) ? 0 : state.tlEps;
+      const xa = clamp(xOf(tlTime(r0 - delta)), L, R), xb = clamp(xOf(tlTime(r1 + delta)), L, R);
+      if (xb > xa) sv(svg, 'rect', { x: xa, y: 26, width: xb - xa, height: bandMeta[1].bottomY - 26, fill: 'var(--s-6)', opacity: 0.09 });
+    }
+
+    // Poveznice: (1) geologija -> radnja, (2) radnja -> tekst
+    const linkLayer = sv(svg, 'g');
+    for (const r of rank) {
+      const pItem = physItems.find(i => i.n === r.h);
+      if (!pItem) continue;
+      for (const m of r.matches) {
+        const aItem = actItems.find(i => i.tl === m);
+        if (!aItem) continue;
+        const strong = sel && (sel === r.h || sel.story === m);
+        const midY = (pItem.y + aItem.y) / 2;
+        sv(linkLayer, 'path', {
+          d: `M ${pItem.x} ${pItem.y} C ${pItem.x} ${midY} ${aItem.x} ${midY} ${aItem.x} ${aItem.y}`,
+          fill: 'none', stroke: 'var(--s-6)', 'stroke-width': strong ? 2.4 : 1.3,
+          'stroke-dasharray': '4 3', opacity: strong ? 0.95 : (sel ? 0.14 : 0.55)
+        });
+      }
+    }
+    for (const aItem of actItems) {
+      for (const tItem of txtItems) {
+        if (tItem.n.story !== aItem.tl) continue;
+        const strong = sel && (sel === tItem.n || sel.story === aItem.tl);
+        const midY = (aItem.y + tItem.y) / 2;
+        sv(linkLayer, 'path', {
+          d: `M ${aItem.x} ${aItem.y} C ${aItem.x} ${midY} ${tItem.x} ${midY} ${tItem.x} ${tItem.y}`,
+          fill: 'none', stroke: aItem.tl.kind === 'history' ? 'var(--s-3)' : 'var(--s-1)',
+          'stroke-width': strong ? 2.4 : 1.2, opacity: strong ? 0.95 : (sel ? 0.14 : 0.48)
+        });
+      }
+    }
+
+    // Naslovi traka
+    for (const bm of bandMeta) {
+      sv(svg, 'line', { x1: 0, y1: bm.topY, x2: W, y2: bm.topY, stroke: 'var(--rule)' });
+      sv(svg, 'text', { x: 8, y: bm.topY + 14, class: 'lbl-bold lbl-halo', fill: 'var(--ink-muted)' }, bm.title);
+    }
+
+    // Oznake
+    for (const bm of bandMeta) {
+      for (const it of bm.items) {
+        if (it.x < L - 10 || it.x > R + 10) continue;
+        const isSel = sel && (it.n === sel || (it.tl && sel.story === it.tl));
+        const op = sel ? (isSel ? 1 : 0.35) : 0.96;
+        const g = sv(svg, 'g', { class: 'hit', opacity: op });
+        if (it.range && it.range[1] !== it.range[0]) {
+          sv(g, 'line', {
+            x1: clamp(xOf(tlTime(it.range[0])), L, R), y1: it.y + 8,
+            x2: clamp(xOf(tlTime(it.range[1])), L, R), y2: it.y + 8,
+            stroke: it.band === 0 ? 'var(--s-6)' : 'var(--s-2)', 'stroke-width': 2.5, opacity: 0.65
+          });
+        }
+        // Treći sloj: najstariji sačuvani nalaz / prijepis (povezan s vremenom nastanka teksta!)
+        if (it.band === 2 && it.witness && it.witness.year !== it.year) {
+          const wx = clamp(xOf(tlTime(it.witness.year)), L, R);
+          sv(g, 'line', { x1: it.x, y1: it.y, x2: wx, y2: it.y, stroke: 'var(--s-3)', 'stroke-width': 2, 'stroke-dasharray': '2 2' });
+          sv(g, 'rect', { x: wx - 4.5, y: it.y - 4.5, width: 9, height: 9, rx: 1.5, fill: 'var(--bg-elevated)', stroke: 'var(--s-3)', 'stroke-width': 2 });
+        }
+
+        if (isSel) sv(g, 'circle', { cx: it.x, cy: it.y, r: 11, fill: 'var(--accent)', opacity: 0.2 });
+
+        if (it.band === 0) {
+          sv(g, 'rect', { x: it.x - 5.5, y: it.y - 5.5, width: 11, height: 11, rx: 1.5, fill: 'var(--s-6)', transform: `rotate(45 ${it.x} ${it.y})` });
+        } else if (it.band === 1) {
+          const isHist = it.tl.kind === 'history', isFrame = it.tl.kind === 'frame';
+          sv(g, 'circle', {
+            cx: it.x, cy: it.y, r: 5.5,
+            fill: isFrame ? 'var(--bg-elevated)' : (isHist ? 'var(--s-3)' : 'var(--s-2)'),
+            stroke: isHist ? 'var(--s-3)' : 'var(--s-2)', 'stroke-width': 2
+          });
+        } else {
+          sv(g, 'rect', {
+            x: it.x - 5, y: it.y - 5, width: 10, height: 10, rx: 1.5,
+            fill: it.undatedAct ? 'var(--bg-elevated)' : col(it.n.group),
+            stroke: col(it.n.group), 'stroke-width': 1.8
+          });
+        }
+
+        const anchor = it.x > W * 0.72 ? 'end' : 'start';
+        const tx = it.x + (anchor === 'end' ? -10 : 10);
+        sv(g, 'text', { x: tx, y: it.y + 4, 'text-anchor': anchor, class: 'lbl-halo' + (isSel ? ' lbl-bold' : '') }, it.label);
+        g.onpointerenter = e => showTip(e, it.label, it.band === 1 ? it.tl.when : (it.witness ? `${it.n.when} · prijepis: ${it.witness.when}` : it.n.when));
+        g.onpointerleave = hideTip;
+        g.onclick = () => selectNode(it.n.id);
+      }
+    }
+
+    sv(svg, 'text', { x: W / 2, y: H - 10, 'text-anchor': 'middle', fill: 'var(--ink-muted)' },
+      `Raspon: ${fmtSpan(leftY, rightY)} · Prije 4000. pr. Kr. os je sažeta 8× radi preglednosti`);
+
+    $('tl-zoom-lbl').textContent = (tlFull / tlSpan).toFixed(1).replace('.0', '') + '×';
+    $('tl-summary').textContent = state.tlGroup
+      ? `Skupina „${state.tlGroup}”: prikazani su svi zapisi (${txtItems.length}) uključujući one bez kalendarske godine radnje.`
+      : `Prag ${state.tlEps} god. · ${rank[0].matches.length ? `Najviše podudarnosti (${rank[0].matches.length}): ${rank[0].h.label}` : 'Nema podudarnosti u odabranom pragu'}.`;
+
+    // Tablica podudarnosti ispod crte
+    const mDiv = $('tl-matches');
+    mDiv.replaceChildren();
+    const tbl = el(mDiv, 'table', 'data-table');
+    const th = el(el(tbl, 'thead'), 'tr');
+    for (const h of ['Prirodna pojava', 'Predaja (radnja)', 'Razmak', 'Napomena']) el(th, 'th', '', h);
+    const tb = el(tbl, 'tbody');
+    let rowsCount = 0;
+    for (const r of rank) {
+      for (const m of r.matches) {
+        rowsCount++;
+        const tr = el(tb, 'tr');
+        const td1 = el(tr, 'td');
+        const b1 = el(td1, 'button', '', DATA.kronologija.flagNames[r.h.id] || r.h.label);
+        b1.onclick = () => selectNode(r.h.id);
+        const td2 = el(tr, 'td');
+        const b2 = el(td2, 'button', '', m.label + ' (' + m.when + ')');
+        b2.onclick = () => selectNode(m.events[0]);
+        const gap = gapYears(r.h, m);
+        el(tr, 'td', 'num-col', gap === 0 ? 'preklapanje' : fmtNum(gap) + ' god.');
+        el(tr, 'td', 'chrono-note', pairNote(r.h.id, m.events[0]));
+      }
+    }
+    if (!rowsCount) el(mDiv, 'p', 'lead', 'Nijedan par ne zadovoljava zadani prag i regionalni filtar.');
+  }
+
+  // Sumer WB 444
+  function renderSumer() {
+    const bar = $('sum-bar'), tbody = $('sum-rows'), st = $('sum-stories');
+    bar.replaceChildren(); tbody.replaceChildren(); st.replaceChildren();
+    let acc = 0;
+    const cols = [1, 1, 2, 2, 2, 3, 5, 6];
+    DATA.sumer.kings.forEach((k, idx) => {
+      const seg = el(bar, 'div');
+      seg.style.flex = String(k.years);
+      seg.style.background = col(cols[idx]);
+      seg.style.opacity = state.sumerKing === idx ? '1' : '0.45';
+      seg.title = `${k.name} (${k.city}) · ${fmtNum(k.years)} god.`;
+      seg.onclick = () => { state.sumerKing = idx; renderSumer(); selectNode('king'); };
+
+      const tr = el(tbody, 'tr');
+      el(tr, 'td', 'num-col', String(idx + 1));
+      const b = el(el(tr, 'td'), 'button', '', k.name);
+      b.onclick = () => { state.sumerKing = idx; renderSumer(); selectNode('king'); };
+      el(tr, 'td', '', k.city);
+      el(tr, 'td', 'num-col', fmtNum(k.years));
+      el(tr, 'td', 'num-col', `${fmtNum(acc)} – ${fmtNum(acc + k.years)}`);
+      acc += k.years;
+    });
+    for (const s of DATA.sumer.stories) {
+      const b = el(st, 'button', '', s.label);
+      b.onclick = () => selectNode(s.event);
+    }
+  }
+
+  // Kontrole vremenske crte (zoom, pan, filteri)
+  const setTlView = (s, r) => {
+    tlSpan = clamp(r, tlFull / 80, tlFull);
+    tlStart = clamp(s, tlBegin, tlEnd - tlSpan);
+    renderTimeline();
+  };
+  $('tl-eps').oninput = e => { state.tlEps = Number(e.target.value); $('tl-eps-lbl').textContent = state.tlEps ? state.tlEps + ' god.' : 'preklapanje'; renderTimeline(); };
+  $('tl-same').onchange = e => { state.tlSame = e.target.checked; renderTimeline(); };
+  $('tl-show-undated').onchange = e => { state.tlShowUndated = e.target.checked; renderTimeline(); };
+  tlGroupSel.onchange = e => { state.tlGroup = e.target.value; renderTimeline(); };
+  $('tl-mode-dual').onclick = () => { state.tlMode = 'dual'; renderTimeline(); };
+  $('tl-mode-sumer').onclick = () => { state.tlMode = 'sumer'; renderTimeline(); };
+  $('tl-in').onclick = () => setTlView(tlStart + tlSpan * 0.2, tlSpan * 0.6);
+  $('tl-out').onclick = () => setTlView(tlStart - tlSpan * 0.3, tlSpan * 1.6);
+  $('tl-left').onclick = () => setTlView(tlStart - tlSpan * 0.3, tlSpan);
+  $('tl-right').onclick = () => setTlView(tlStart + tlSpan * 0.3, tlSpan);
+  $('tl-reset').onclick = () => setTlView(tlBegin, tlFull);
+  $('tl-peak').onclick = () => {
+    const top = tlRanking()[0];
+    if (!top || !top.matches.length) return;
+    selectNode(top.h.id);
+    const ys = [top.h.year, ...top.matches.flatMap(m => [m.lo, m.hi])].map(tlTime);
+    const lo = Math.min(...ys), hi = Math.max(...ys), pad = Math.max(400, (hi - lo) * 0.6);
+    setTlView(lo - pad, (hi - lo) + 2 * pad);
+  };
+  $('tl-surupak').onclick = () => {
+    selectNode('shur');
+    setTlView(tlTime(-3100), tlTime(-500) - tlTime(-3100));
+  };
+  $('tl-frame').addEventListener('wheel', e => {
+    e.preventDefault();
+    const factor = e.deltaY > 0 ? 1.25 : 0.8;
+    const rect = $('tl-frame').getBoundingClientRect();
+    const frac = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    const nr = clamp(tlSpan * factor, tlFull / 80, tlFull);
+    setTlView(tlStart + (tlSpan - nr) * frac, nr);
+  }, { passive: false });
+
+  // Povlačenje mišem / prstom za pomicanje crte (bez ometanja klikova)
+  function attachDrag(frame, getState, onMove) {
+    let drag = null;
+    frame.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, moved: false, ...getState() };
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.hypot(dx, e.clientY - drag.y) > 5) {
+        drag.moved = true;
+        frame.classList.add('moving');
+      }
+      if (drag.moved) {
+        const w = Math.max(200, frame.getBoundingClientRect().width - 48);
+        onMove(drag.start - dx * drag.span / w, drag.span);
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      if (drag) {
+        drag = null;
+        frame.classList.remove('moving');
+      }
+    });
+  }
+  attachDrag($('tl-frame'), () => ({ start: tlStart, span: tlSpan }), setTlView);
+
+  // ==========================================================
+  // TAB 2: EGO-MREŽA & CIJELI GRAF
+  // ==========================================================
+  const netNodeSel = $('net-node-sel');
+  for (const n of [...nodes].sort((a, b) => a.label.localeCompare(b.label, 'hr'))) {
+    netNodeSel.add(new Option(`${n.label} (${n.edges.length} veza)`, n.id));
+  }
+  const netThemeSel = $('net-theme-sel');
+  DATA.teme.forEach((t, i) => netThemeSel.add(new Option(`${i + 1}. ${t.title} (${t.nodeSet.size} čv.)`, String(i))));
+
+  let netStart = tlTime(-15000), netSpan = tlTime(2050) - tlTime(-15000);
+  const netFullStart = netStart, netFullSpan = netSpan;
+
+  function renderNetwork() {
+    const isEgo = state.netMode === 'ego';
+    $('net-mode-ego').setAttribute('aria-pressed', isEgo);
+    $('net-mode-full').setAttribute('aria-pressed', !isEgo);
+    $('net-node-wrap').hidden = !isEgo;
+    $('net-hops-wrap').hidden = !isEgo;
+    $('net-theme-wrap').hidden = isEgo;
+    $('net-full-zoom').hidden = isEgo;
+
+    const svg = $('net-svg');
+    const W = Math.max(300, Math.floor($('net-frame').getBoundingClientRect().width) || 800);
+    svg.replaceChildren();
+
+    if (isEgo) {
+      const center = byId.get(state.selectedId || 'gil') || nodes[0];
+      netNodeSel.value = center.id;
+
+      // BFS na 1 ili 2 koraka
+      const hop1 = new Set(), hop2 = new Set();
+      for (const { other } of center.edges) if (other !== center) hop1.add(other);
+      if (state.netHops === 2) {
+        for (const h1 of hop1) for (const { other } of h1.edges) {
+          if (other !== center && !hop1.has(other)) hop2.add(other);
+        }
+      }
+      const subNodes = [center, ...hop1, ...hop2];
+      const subSet = new Set(subNodes);
+      const subEdges = allEdges.filter(e => subSet.has(e.aNode) && subSet.has(e.bNode));
+
+      const H = W < 540 ? (hop2.size ? 500 : 420) : (hop2.size ? 540 : 460);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.setAttribute('width', W); svg.setAttribute('height', H);
+      const cx = W / 2, cy = H / 2;
+      const r1 = Math.min(W, H) * (hop2.size ? 0.27 : 0.35);
+      const r2 = Math.min(W, H) * 0.43;
+
+      const pos = new Map([[center.id, [cx, cy]]]);
+      const h1Arr = [...hop1].sort((a, b) => a.year - b.year);
+      h1Arr.forEach((n, i) => {
+        const ang = -Math.PI / 2 + (2 * Math.PI * i) / Math.max(1, h1Arr.length);
+        pos.set(n.id, [cx + r1 * Math.cos(ang), cy + r1 * Math.sin(ang)]);
+      });
+      const h2Arr = [...hop2].sort((a, b) => a.year - b.year);
+      h2Arr.forEach((n, i) => {
+        const ang = -Math.PI / 2 + (2 * Math.PI * i) / Math.max(1, h2Arr.length) + 0.14;
+        pos.set(n.id, [cx + r2 * Math.cos(ang), cy + r2 * Math.sin(ang)]);
+      });
+
+      // Prstenovi konteksta
+      sv(svg, 'circle', { cx, cy, r: r1, fill: 'none', stroke: 'var(--rule)', 'stroke-dasharray': '3 4' });
+      if (hop2.size) sv(svg, 'circle', { cx, cy, r: r2, fill: 'none', stroke: 'var(--rule)', 'stroke-dasharray': '2 5' });
+
+      // Bridovi (klikabilni za objašnjenje!)
+      const eBuckets = new Map();
+      for (const ed of subEdges) {
+        const k = [ed.a, ed.b].sort().join('|');
+        if (!eBuckets.has(k)) eBuckets.set(k, []);
+        eBuckets.get(k).push(ed);
+      }
+      for (const group of eBuckets.values()) {
+        group.forEach((ed, gi) => {
+          const [x1, y1] = pos.get(ed.a), [x2, y2] = pos.get(ed.b);
+          const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+          const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+          const offset = (gi - (group.length - 1) / 2) * 26;
+          const qx = mx - (dy / len) * offset, qy = my + (dx / len) * offset;
+          const path = `M ${x1} ${y1} Q ${qx} ${qy} ${x2} ${y2}`;
+          const isSel = state.selectedEdge === ed;
+          const p = sv(svg, 'path', {
+            d: path, fill: 'none', stroke: col(ed.color),
+            'stroke-width': isSel ? 3.5 : 2,
+            'stroke-dasharray': ed.uncertain ? '5 4' : undefined,
+            opacity: isSel ? 1 : 0.72, class: 'hit'
+          });
+          p.onpointerenter = e => showTip(e, `${ed.aNode.label} ↔ ${ed.bNode.label} (${ed.type})`, ed.rationale);
+          p.onpointerleave = hideTip;
+          p.onclick = () => selectEdge(ed);
+        });
+      }
+
+      // Čvorovi
+      for (const n of subNodes) {
+        const [nx, ny] = pos.get(n.id);
+        const isCenter = n === center;
+        const g = sv(svg, 'g', { class: 'hit' });
+        const rad = isCenter ? 15 : (hop1.has(n) ? 10 : 7.5);
+        sv(g, 'circle', { cx: nx, cy: ny, r: rad + 3, fill: 'var(--bg-elevated)' });
+        if (n.kind === 'geo') {
+          const s = rad * 1.45;
+          sv(g, 'rect', { x: nx - s / 2, y: ny - s / 2, width: s, height: s, rx: 2, fill: col(n.group), transform: `rotate(45 ${nx} ${ny})` });
+        } else {
+          sv(g, 'circle', { cx: nx, cy: ny, r: rad, fill: isCenter ? 'var(--accent)' : col(n.group) });
+        }
+        const anchor = nx < cx - 22 ? 'end' : nx > cx + 22 ? 'start' : 'middle';
+        const ly = ny + (anchor === 'middle' ? (ny < cy ? -rad - 8 : rad + 13) : 4);
+        const lx = nx + (anchor === 'end' ? -rad - 7 : anchor === 'start' ? rad + 7 : 0);
+        sv(g, 'text', { x: lx, y: ly, 'text-anchor': anchor, class: 'lbl-halo' + (isCenter ? ' lbl-bold' : '') }, n.shortLabel || n.label);
+        g.onpointerenter = e => showTip(e, n.label, `${n.when} · ${n.edges.length} veza`);
+        g.onpointerleave = hideTip;
+        g.onclick = () => selectNode(n.id);
+      }
+
+      $('net-summary').textContent = `Ego-mreža za „${center.label}”: ${hop1.size} izravnih susjeda${hop2.size ? ` + ${hop2.size} u 2. koraku` : ''}. Klikni na liniju za tip i razlog veze, ili na susjeda za proširenje fokusa.`;
+      $('net-legend').innerHTML = '<span>Klik na liniju = obrazloženje veze</span><span>Isprekidano = nesigurna veza</span><span>Klik na susjedni čvor = prebaci fokus</span>';
+
+      // Ispod grafa: kartice izravnih veza za ugodno čitanje na mobitelu
+      const det = $('net-details');
+      det.replaceChildren();
+      const grid = el(det, 'div', 'cards-grid');
+      for (const { other, edge } of center.edges) {
+        const c = el(grid, 'div', 'mini-card');
+        el(c, 'span', 'meta', `${edge.type.toUpperCase()} · ${edge.theme.title}`);
+        const b = el(c, 'button', '', `${other.label} (${other.when})`);
+        b.style.textAlign = 'left';
+        b.onclick = () => selectNode(other.id);
+        el(c, 'p', '', edge.rationale);
+      }
+      return;
+    }
+
+    // Cijeli tematski graf (s 25 tema)
+    const t = DATA.teme[state.netTheme];
+    const L = 24, R = W - 24, H = 430;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    const xOf = u => L + (u - netStart) * (R - L) / netSpan;
+
+    // Os
+    for (const yr of [-10000, -4000, -2000, -1000, 1, 1000, 1900]) {
+      const xx = xOf(tlTime(yr));
+      if (xx < L || xx > R) continue;
+      sv(svg, 'line', { x1: xx, y1: 24, x2: xx, y2: H - 24, stroke: 'var(--rule)' });
+      sv(svg, 'text', { x: xx, y: 14, 'text-anchor': 'middle', fill: 'var(--ink-muted)' }, yr < 0 ? '−' + (-yr) : '+' + yr);
+    }
+
+    // Pozicije svih čvorova (stabilni redoslijed po 'row')
+    const nPos = new Map();
+    for (const n of nodes) {
+      const xx = xOf(tlTime(n.year));
+      const yy = 42 + ((n.row % 11) * 32);
+      nPos.set(n.id, [xx, yy]);
+    }
+
+    for (const ed of allEdges) {
+      const active = ed.theme === t;
+      const [x1, y1] = nPos.get(ed.a), [x2, y2] = nPos.get(ed.b);
+      if (Math.max(x1, x2) < 0 || Math.min(x1, x2) > W) continue;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - (active ? 24 : 10);
+      const p = sv(svg, 'path', {
+        d: `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`,
+        fill: 'none', stroke: col(ed.color),
+        'stroke-width': active ? 2.4 : 1,
+        'stroke-dasharray': ed.uncertain ? '5 4' : undefined,
+        opacity: active ? 0.92 : 0.10,
+        class: active ? 'hit' : undefined
+      });
+      if (active) p.onclick = () => selectEdge({ ...ed, aNode: byId.get(ed.a), bNode: byId.get(ed.b) });
+    }
+
+    for (const n of nodes) {
+      const [nx, ny] = nPos.get(n.id);
+      if (nx < L - 15 || nx > R + 15) continue;
+      const inT = t.nodeSet.has(n);
+      const g = sv(svg, 'g', { class: 'hit', opacity: inT ? 1 : 0.28 });
+      sv(g, 'circle', { cx: nx, cy: ny, r: inT ? 7.5 : 4.5, fill: col(n.group), stroke: 'var(--bg-elevated)', 'stroke-width': 1.5 });
+      if (inT) sv(g, 'text', { x: nx, y: ny - 10, 'text-anchor': 'middle', class: 'lbl-halo lbl-bold' }, n.shortLabel || n.label);
+      g.onpointerenter = e => showTip(e, n.label, n.when);
+      g.onpointerleave = hideTip;
+      g.onclick = () => selectNode(n.id);
+    }
+
+    $('net-zoom-lbl').textContent = (netFullSpan / netSpan).toFixed(1).replace('.0', '') + '×';
+    $('net-summary').textContent = `Tema ${t.index + 1}/${DATA.teme.length}: „${t.title}” — ${t.summary}`;
+    $('net-legend').innerHTML = `<span>Izvor teme: ${t.source}</span>`;
+
+    const det = $('net-details');
+    det.replaceChildren();
+    const cards = t.rows && t.rows.length ? t.rows.flat() : (t.derivedCards || []);
+    const grid = el(det, 'div', 'cards-grid');
+    for (const [title, sub, txt] of cards) {
+      const c = el(grid, 'div', 'mini-card');
+      el(c, 'span', 'meta', sub);
+      el(c, 'strong', '', title);
+      el(c, 'p', '', txt);
+    }
+  }
+
+  $('net-mode-ego').onclick = () => { state.netMode = 'ego'; renderNetwork(); };
+  $('net-mode-full').onclick = () => { state.netMode = 'full'; renderNetwork(); };
+  netNodeSel.onchange = e => selectNode(e.target.value);
+  $('net-hops').onchange = e => { state.netHops = Number(e.target.value); renderNetwork(); };
+  netThemeSel.onchange = e => { state.netTheme = Number(e.target.value); renderNetwork(); };
+  const setNetView = (s, r) => {
+    netSpan = clamp(r, netFullSpan / 60, netFullSpan);
+    netStart = clamp(s, netFullStart, netFullStart + netFullSpan - netSpan);
+    renderNetwork();
+  };
+  $('net-in').onclick = () => setNetView(netStart + netSpan * 0.2, netSpan * 0.6);
+  $('net-out').onclick = () => setNetView(netStart - netSpan * 0.3, netSpan * 1.6);
+  $('net-left').onclick = () => setNetView(netStart - netSpan * 0.3, netSpan);
+  $('net-right').onclick = () => setNetView(netStart + netSpan * 0.3, netSpan);
+  $('net-reset').onclick = () => setNetView(netFullStart, netFullSpan);
+  attachDrag($('net-frame'), () => ({ start: netStart, span: netSpan }), (s, r) => {
+    if (state.netMode === 'full') setNetView(s, r);
+  });
+
+  // ==========================================================
+  // TAB 3: INTERAKTIVNI PLANETARNI ATLAS (VRIJEME × LOKACIJA × LJUDI)
+  // ==========================================================
+  const MAP_REGIONS = {
+    world: { x: 0, y: 0, w: 1000, h: 440 },
+    near:  { x: 465, y: 110, w: 265, h: 155 },   // Mediteran, Egipat, Mezopotamija, Levant
+    north: { x: 345, y: 15, w: 245, h: 130 },    // Island, Britanija, Skandinavija
+    east:  { x: 675, y: 115, w: 280, h: 185 },   // Indija i Kina
+  };
+  let mapVB = { ...MAP_REGIONS.world };
+  let mapAnimTimer = null;
+  const projPt = (lon, lat) => [(lon + 112) / 250 * 1000, (72 - lat) / 92 * 440];
+
+  const mapThemeSel = $('map-theme');
+  DATA.teme.forEach((t, i) => mapThemeSel.add(new Option(`${i + 1}. ${t.title}`, String(i))));
+
+  // Nelinearna os za klizač vremena na karti (0..100 -> -14550..2010)
+  const sliderToYear = v => {
+    const p = v / 100;
+    if (p < 0.25) return Math.round(-14550 + (p / 0.25) * 10550); // -14550 .. -4000
+    return Math.round(-4000 + ((p - 0.25) / 0.75) * 6010) || 1;   // -4000 .. +2010
+  };
+
+  function mapNodeTimeRange(n) {
+    if ($('map-time-basis').value === 'story' && n.story) return [n.story.lo, n.story.hi];
+    return n.range || [n.year, n.year];
+  }
+
+  function mapNodeVisibleInTime(n) {
+    const mode = $('map-era').value;
+    if (mode === 'all') return true;
+    if ($('map-time-basis').value === 'story' && n.kind === 'text' && !n.story) return false;
+    const [a, b] = mapNodeTimeRange(n);
+    if (mode === 'window') {
+      const target = sliderToYear(Number($('map-slider').value));
+      return b >= target - 400 && a <= target + 400;
+    }
+    const [lo, hi] = mode.split(',').map(Number);
+    return b >= lo && a <= hi;
+  }
+
+  function setMapVB(next) {
+    const w = clamp(next.w, 65, 1000);
+    const h = w * 0.44;
+    const x = clamp(next.x, 0, 1000 - w);
+    const y = clamp(next.y, 0, 440 - h);
+    mapVB = { x, y, w, h };
+    renderMap();
+  }
+
+  const MAP_LABELS = [
+    [-95, 20, 'Srednja Amerika'], [-35, 36, 'Atlantik'], [2, 56, 'Sjeverno more'],
+    [-18, 65.8, 'Island'], [16, 35.8, 'Sredozemlje'], [30, 26.5, 'Egipat'],
+    [44.5, 34.2, 'Mezopotamija'], [77, 21.5, 'Indija'], [111, 31.5, 'Kina']
+  ];
+
+  function renderMap() {
+    const svg = $('map-svg');
+    svg.setAttribute('viewBox', `${mapVB.x.toFixed(1)} ${mapVB.y.toFixed(1)} ${mapVB.w.toFixed(1)} ${mapVB.h.toFixed(1)}`);
+    svg.replaceChildren();
+
+    const showStory = $('map-l-story').checked;
+    const showFind = $('map-l-find').checked;
+    const showGeo = $('map-l-geo').checked;
+    const zoomScale = mapVB.w / 1000;
+    $('map-zoom-lbl').textContent = (1000 / mapVB.w).toFixed(1).replace('.0', '') + '×';
+
+    // Mreža paralela i meridijana
+    for (let lon = -90; lon <= 120; lon += 30) {
+      const [x] = projPt(lon, 0);
+      sv(svg, 'line', { x1: x, y1: 0, x2: x, y2: 440, stroke: 'var(--rule)', 'stroke-width': 0.8 * zoomScale, opacity: 0.55 });
+    }
+    for (let lat = 0; lat <= 60; lat += 20) {
+      const [, y] = projPt(0, lat);
+      sv(svg, 'line', { x1: 0, y1: y, x2: 1000, y2: y, stroke: 'var(--rule)', 'stroke-width': 0.8 * zoomScale, opacity: 0.55 });
+    }
+
+    // Kontinenti iz ugrađene geometrije
+    for (const d of DATA.mapGeometry) {
+      sv(svg, 'path', { d, fill: 'var(--bg-soft)', stroke: 'var(--rule-strong)', 'stroke-width': 1.1 * zoomScale });
+    }
+
+    // Glavne rijeke
+    for (const rv of DATA.mapRivers) {
+      sv(svg, 'path', { d: rv.d, fill: 'none', stroke: 'var(--s-1)', 'stroke-width': 1.3 * zoomScale, opacity: 0.38 });
+    }
+
+    // Regionalni natpisi
+    for (const [lon, lat, name] of MAP_LABELS) {
+      const [lx, ly] = projPt(lon, lat);
+      const t = sv(svg, 'text', { x: lx, y: ly, 'text-anchor': 'middle', fill: 'var(--ink-muted)', opacity: 0.65 }, name);
+      t.style.fontSize = (10 * zoomScale) + 'px';
+      t.style.letterSpacing = (0.8 * zoomScale) + 'px';
+    }
+
+    const sel = state.selectedId ? byId.get(state.selectedId) : null;
+    const hlList = state.mapHighlight ? (Array.isArray(state.mapHighlight) ? state.mapHighlight : [state.mapHighlight]) : null;
+    const activeThemeIdx = mapThemeSel.value === '' ? -1 : Number(mapThemeSel.value);
+    const activeTheme = activeThemeIdx >= 0 ? DATA.teme[activeThemeIdx] : null;
+
+    // Tematske rute preko planeta (ako je odabrana tema)
+    if (activeTheme) {
+      for (const ed of activeTheme.edgeDetails) {
+        const na = byId.get(ed.a), nb = byId.get(ed.b);
+        const ga = na.geoLocations && (na.geoLocations.story || na.geoLocations.geo || na.geoLocations.find);
+        const gb = nb.geoLocations && (nb.geoLocations.story || nb.geoLocations.geo || nb.geoLocations.find);
+        if (!ga || !gb) continue;
+        const [x1, y1] = projPt(ga[0], ga[1]), [x2, y2] = projPt(gb[0], gb[1]);
+        const dist = Math.hypot(x2 - x1, y2 - y1);
+        if (dist < 1) continue;
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.min(45, dist * 0.18);
+        const p = sv(svg, 'path', {
+          d: `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`,
+          fill: 'none', stroke: col(activeTheme.color),
+          'stroke-width': 2.1 * zoomScale,
+          'stroke-dasharray': ed.uncertain ? `${4 * zoomScale} ${3 * zoomScale}` : undefined,
+          opacity: 0.85, class: 'hit'
+        });
+        p.onpointerenter = e => showTip(e, `${na.label} ↔ ${nb.label}`, `${ed.type} · ${ed.rationale}`);
+        p.onpointerleave = hideTip;
+        p.onclick = () => selectEdge({ ...ed, aNode: na, bNode: nb, theme: activeTheme, color: activeTheme.color });
+      }
+    }
+
+    // Lukovi između pronalaska zapisa i mjesta radnje
+    for (const n of nodes) {
+      const g = n.geoLocations;
+      if (!g || !g.find || !g.story || !showFind || !showStory) continue;
+      if (!mapNodeVisibleInTime(n)) continue;
+      const [x1, y1] = projPt(g.find[0], g.find[1]);
+      const [x2, y2] = projPt(g.story[0], g.story[1]);
+      if (Math.hypot(x2 - x1, y2 - y1) < 2) continue;
+      const active = (sel === n) || (hlList && hlList.includes(n.id));
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 12 * zoomScale;
+      sv(svg, 'path', {
+        d: `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`,
+        fill: 'none', stroke: 'var(--accent)',
+        'stroke-width': (active ? 2 : 0.9) * zoomScale,
+        'stroke-dasharray': `${3 * zoomScale} ${3 * zoomScale}`,
+        opacity: active ? 0.95 : 0.25
+      });
+    }
+
+    let visibleCount = 0;
+    const drawPin = (n, kindLayer, info) => {
+      const [lon, lat, place, uncertain] = info;
+      const [x, y] = projPt(lon, lat);
+      const inTheme = !activeTheme || activeTheme.nodeSet.has(n);
+      const active = (sel === n) || (hlList && hlList.includes(n.id));
+      const dim = ((sel || hlList) && !active) || !inTheme;
+      const grp = sv(svg, 'g', { class: 'hit', opacity: dim ? 0.24 : 1 });
+      const r = (active ? 6.5 : 4.2) * zoomScale;
+
+      if (uncertain) {
+        sv(grp, 'circle', {
+          cx: x, cy: y, r: r * 2.1, fill: 'none',
+          stroke: kindLayer === 'geo' ? 'var(--s-6)' : kindLayer === 'find' ? 'var(--s-1)' : 'var(--s-2)',
+          'stroke-width': 1.1 * zoomScale, 'stroke-dasharray': `${2.5 * zoomScale} ${2 * zoomScale}`
+        });
+      }
+      if (kindLayer === 'geo') {
+        sv(grp, 'rect', {
+          x: x - r, y: y - r, width: r * 2, height: r * 2, rx: 1 * zoomScale,
+          fill: 'var(--s-6)', stroke: 'var(--bg-elevated)', 'stroke-width': 1 * zoomScale,
+          transform: `rotate(45 ${x} ${y})`
+        });
+      } else if (kindLayer === 'find') {
+        sv(grp, 'rect', {
+          x: x - r, y: y - r, width: r * 2, height: r * 2, rx: 1 * zoomScale,
+          fill: 'var(--s-1)', stroke: 'var(--bg-elevated)', 'stroke-width': 1 * zoomScale
+        });
+      } else {
+        sv(grp, 'circle', { cx: x, cy: y, r, fill: 'var(--s-2)', stroke: 'var(--bg-elevated)', 'stroke-width': 1 * zoomScale });
+      }
+      if (active || (activeTheme && inTheme)) {
+        const fs = 10.5 * zoomScale;
+        const t = sv(grp, 'text', { x, y: y - r * 1.8, 'text-anchor': 'middle', class: 'lbl-halo' + (active ? ' lbl-bold' : '') }, n.shortLabel || n.label);
+        t.style.fontSize = fs + 'px';
+      }
+      const layerTitle = kindLayer === 'geo' ? 'Prirodna pojava' : kindLayer === 'find' ? 'Pronalazak zapisa' : 'Mjesto radnje';
+      grp.onpointerenter = e => showTip(e, `${n.label} · ${layerTitle}`, `${place} · ${n.when}${uncertain ? ' (okvirno)' : ''}`);
+      grp.onpointerleave = hideTip;
+      grp.onclick = () => { state.mapHighlight = null; selectNode(n.id); };
+    };
+
+    for (const n of nodes) {
+      const g = n.geoLocations;
+      if (!g || !mapNodeVisibleInTime(n)) continue;
+      visibleCount++;
+      if (showGeo && g.geo) drawPin(n, 'geo', g.geo);
+      if (showStory && g.story) drawPin(n, 'story', g.story);
+      if (showFind && g.find) drawPin(n, 'find', g.find);
+    }
+
+    const eraMode = $('map-era').value;
+    const winTxt = eraMode === 'window' ? `Prozor oko ${fmtYear(sliderToYear(Number($('map-slider').value)))} (±400 god.)` : $('map-era').selectedOptions[0].textContent;
+    $('map-status').innerHTML = `<span><strong>${winTxt}</strong> · Prikazano čvorova: ${visibleCount}/${nodes.length}</span><span>● Radnja/ljudi</span><span>■ Nalaz zapisa</span><span>◆ Prirodna pojava</span>`;
+  }
+
+  for (const b of document.querySelectorAll('.map-reg')) {
+    b.onclick = () => {
+      state.mapRegion = b.dataset.reg;
+      for (const x of document.querySelectorAll('.map-reg')) x.classList.toggle('active', x === b);
+      setMapVB(MAP_REGIONS[state.mapRegion]);
+    };
+  }
+  for (const id of ['map-l-story', 'map-l-find', 'map-l-geo', 'map-time-basis', 'map-theme']) $(id).onchange = renderMap;
+  $('map-era').onchange = () => {
+    const isWin = $('map-era').value === 'window';
+    $('map-time-wrap').hidden = !isWin;
+    $('map-play').hidden = !isWin;
+    if (!isWin && mapAnimTimer) { clearInterval(mapAnimTimer); mapAnimTimer = null; $('map-play').textContent = '▶ Animiraj epohe'; }
+    renderMap();
+  };
+  $('map-slider').oninput = () => {
+    $('map-year-lbl').textContent = fmtYear(sliderToYear(Number($('map-slider').value)));
+    renderMap();
+  };
+  $('map-play').onclick = () => {
+    if (mapAnimTimer) {
+      clearInterval(mapAnimTimer); mapAnimTimer = null;
+      $('map-play').textContent = '▶ Animiraj epohe';
+      return;
+    }
+    $('map-play').textContent = '⏸ Zaustavi';
+    mapAnimTimer = setInterval(() => {
+      const sl = $('map-slider');
+      sl.value = String((Number(sl.value) + 1) % 101);
+      $('map-year-lbl').textContent = fmtYear(sliderToYear(Number(sl.value)));
+      renderMap();
+    }, 180);
+  };
+
+  $('map-in').onclick = () => setMapVB({ x: mapVB.x + mapVB.w * 0.175, y: mapVB.y + mapVB.h * 0.175, w: mapVB.w * 0.65, h: mapVB.h * 0.65 });
+  $('map-out').onclick = () => setMapVB({ x: mapVB.x - mapVB.w * 0.25, y: mapVB.y - mapVB.h * 0.25, w: mapVB.w * 1.5, h: mapVB.h * 1.5 });
+  $('map-frame').addEventListener('wheel', e => {
+    e.preventDefault();
+    const factor = e.deltaY > 0 ? 1.22 : 0.82;
+    const rect = $('map-frame').getBoundingClientRect();
+    const fx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    const fy = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+    const nw = clamp(mapVB.w * factor, 65, 1000), nh = nw * 0.44;
+    setMapVB({ x: mapVB.x + (mapVB.w - nw) * fx, y: mapVB.y + (mapVB.h - nh) * fy, w: nw, h: nh });
+  }, { passive: false });
+
+  (() => {
+    let drag = null;
+    const frame = $('map-frame');
+    frame.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      drag = { cx: e.clientX, cy: e.clientY, moved: false, vb: { ...mapVB } };
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.cx, dy = e.clientY - drag.cy;
+      if (!drag.moved && Math.hypot(dx, dy) > 5) { drag.moved = true; frame.classList.add('moving'); }
+      if (drag.moved) {
+        const rect = frame.getBoundingClientRect();
+        setMapVB({
+          x: drag.vb.x - dx * drag.vb.w / Math.max(1, rect.width),
+          y: drag.vb.y - dy * drag.vb.h / Math.max(1, rect.height),
+          w: drag.vb.w, h: drag.vb.h
+        });
+      }
+    });
+    window.addEventListener('pointerup', () => { if (drag) { drag = null; frame.classList.remove('moving'); } });
+  })();
+
+  const setMapCase = (reg, ids, focusId) => {
+    state.mapRegion = reg;
+    state.mapHighlight = ids;
+    mapVB = { ...MAP_REGIONS[reg] };
+    for (const x of document.querySelectorAll('.map-reg')) x.classList.toggle('active', x.dataset.reg === reg);
+    selectNode(focusId);
+  };
+  $('map-case-surupak').onclick = () => setMapCase('near', ['shur', 'ziu', 'king', 'wall'], 'ziu');
+  $('map-case-thera').onclick = () => setMapCase('near', ['thera', 'paros', 'deu'], 'thera');
+  $('map-case-jishi').onclick = () => setMapCase('east', ['jishi', 'yu'], 'jishi');
+
+  // ==========================================================
+  // TAB 4: KATALOG & IZVORI
+  // ==========================================================
+  for (const g of DATA.postavke.groups) $('cat-section').add(new Option(g, g));
+  DATA.teme.forEach((t, i) => $('cat-theme').add(new Option(`${i + 1}. ${t.title}`, String(i))));
+
+  const catIndexed = nodes.map(n => {
+    const themeNames = [...n.themes].map(i => DATA.teme[i].title);
+    const searchStr = norm([n.id, n.label, n.description, n.source, n.more, n.section, n.when, n.story?.note, DATA.kronologija.undated[n.id], ...themeNames].join(' '));
+    return { n, searchStr, themeNames };
+  }).sort((a, b) => a.n.year - b.n.year);
+
+  function renderCatalog() {
+    const q = norm($('cat-q').value.trim());
+    const kind = $('cat-kind').value;
+    const sec = $('cat-section').value;
+    const th = $('cat-theme').value;
+    const chr = $('cat-chrono').value;
+    const list = $('cat-list');
+    list.replaceChildren();
+    let count = 0;
+
+    for (const { n, searchStr, themeNames } of catIndexed) {
+      if (q && !searchStr.includes(q)) continue;
+      if (kind && n.kind !== kind) continue;
+      if (sec && n.section !== sec) continue;
+      if (th !== '' && !n.themes.has(Number(th))) continue;
+      if (chr === 'dated' && !n.story) continue;
+      if (chr === 'undated' && (n.story || n.kind === 'geo')) continue;
+      count++;
+
+      const row = el(list, 'article', 'cat-item');
+      const left = el(row, 'div');
+      const btn = el(left, 'button', 'cat-title', n.label);
+      btn.onclick = () => selectNode(n.id, { focusTab: 'timeline' });
+      el(left, 'div', 'cat-meta', `${n.section} · ${n.when}`);
+      if (n.witness) el(left, 'div', 'cat-meta', `Primjerak: ${n.witness.when}`);
+
+      const right = el(row, 'div');
+      if (n.kind !== 'geo') {
+        el(right, 'p', 'chrono-note', n.story ? `Radnja: ${n.story.when}` : `Slijed: ${DATA.kronologija.undated[n.id] || 'bez godine'}`);
+      }
+      el(right, 'p', '', n.description);
+      el(right, 'p', 'cat-meta', `Izvor: ${n.source} · Teme: ${themeNames.join(' / ')}`);
+
+      const acts = el(right, 'div', 'btn-group');
+      acts.style.marginTop = '6px';
+      const bEgo = el(acts, 'button', '', 'Ego-mreža');
+      bEgo.onclick = () => { state.netMode = 'ego'; selectNode(n.id, { focusTab: 'network' }); };
+      if (n.geoLocations) {
+        const bMap = el(acts, 'button', '', 'Na karti');
+        bMap.onclick = () => { state.mapHighlight = n.id; selectNode(n.id, { focusTab: 'map' }); };
+      }
+      if (n.urls) {
+        for (const u of n.urls) {
+          const a = el(acts, 'a', 'url-link', u.label + ' ↗');
+          a.href = u.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        }
+      }
+    }
+    $('cat-status').textContent = `Prikazano ${count} od ${nodes.length} čvorova.`;
+  }
+
+  for (const id of ['cat-q', 'cat-kind', 'cat-section', 'cat-theme', 'cat-chrono']) {
+    $(id).addEventListener(id === 'cat-q' ? 'input' : 'change', renderCatalog);
+  }
+  $('btn-export-json').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(DATA, null, 2)], { type: 'application/json;charset=utf-8' }));
+    a.download = 'atlas-predaja-gemini-podaci.json';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2500);
+  };
+
+  function renderActiveTab() {
+    if (state.tab === 'timeline') renderTimeline();
+    else if (state.tab === 'network') renderNetwork();
+    else if (state.tab === 'map') renderMap();
+    else if (state.tab === 'catalog') renderCatalog();
+  }
+
+  new ResizeObserver(() => {
+    if (state.tab === 'timeline' && state.tlMode === 'dual') renderTimeline();
+    else if (state.tab === 'network') renderNetwork();
+  }).observe($('stage'));
+
+  loadFromHash();
+  renderDossier();
+  openTab(state.tab);
+})();
+</script>
+</body>
+</html>
