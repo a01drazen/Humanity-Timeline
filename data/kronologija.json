@@ -1,0 +1,334 @@
+{
+  "timelines": [
+    {
+      "label": "Rat s Atlantidom",
+      "lo": -9600,
+      "hi": -9600,
+      "when": "oko 9600. pr. Kr.",
+      "note": "Platon računa devet tisuća godina prije Solona za rat. Nestanak otoka slijedi poslije, bez zasebne godine.",
+      "kind": "frame",
+      "events": [
+        "atl"
+      ]
+    },
+    {
+      "label": "Eden",
+      "lo": -4004,
+      "hi": -4004,
+      "when": "4004. pr. Kr.",
+      "note": "Godina stvaranja prema Jamesu Ussheru, Annales, 1650. Postanak nema taj kalendarski datum.",
+      "kind": "frame",
+      "events": [
+        "eden"
+      ]
+    },
+    {
+      "label": "Enokov život",
+      "lo": -3382,
+      "hi": -3017,
+      "when": "3382.–3017. pr. Kr.",
+      "note": "Život biblijskog Enoka prema Ussherovu računu iz Postanka 5. Silazak Stražara nema neovisnu godinu.",
+      "kind": "frame",
+      "events": [
+        "enok"
+      ]
+    },
+    {
+      "label": "Kurukšetra",
+      "lo": -3138,
+      "hi": -3138,
+      "when": "3138. pr. Kr.",
+      "note": "Jedan tradicionalni račun stavlja rat 36 godina prije početka Kali juge. Postoje i drugi računi, bez potvrđene godine bitke.",
+      "kind": "frame",
+      "events": [
+        "war",
+        "arms"
+      ]
+    },
+    {
+      "label": "Dvaraka",
+      "lo": -3102,
+      "hi": -3102,
+      "when": "oko 3102. pr. Kr.",
+      "note": "U kasnijem računu početak Kali juge veže se uz Krišnin odlazak. Priča o moru slijedi nakon njega. Godina je okvir tog računa, bez arheološke potvrde.",
+      "kind": "myth",
+      "events": [
+        "dva"
+      ]
+    },
+    {
+      "label": "Džoserova glad",
+      "lo": -2667,
+      "hi": -2648,
+      "when": "Džoserovo doba, oko 2667.–2648. pr. Kr.",
+      "note": "Prikazan je okvir vladavine prema egipatskom Ministarstvu starina. Stela spominje 18. godinu vladanja i sedam godina gladi.",
+      "kind": "myth",
+      "events": [
+        "famine"
+      ]
+    },
+    {
+      "label": "Keopsov dvor",
+      "lo": -2600,
+      "hi": -2501,
+      "when": "26. st. pr. Kr.",
+      "note": "Okvir je Keopsov dvor, gdje sinovi prepričavaju čuda svojih prethodnika. Epizoda s jezerom u samoj je priči još starija.",
+      "kind": "frame",
+      "events": [
+        "west"
+      ]
+    },
+    {
+      "label": "Noin potop",
+      "lo": -2348,
+      "hi": -2348,
+      "when": "2348. pr. Kr.",
+      "note": "Ussherov izračun iz biblijskih rodoslovlja, objavljen 1650. Druga rodoslovlja daju druge godine.",
+      "kind": "myth",
+      "events": [
+        "noa"
+      ]
+    },
+    {
+      "label": "Yu i poplava",
+      "lo": -2300,
+      "hi": -2300,
+      "when": "oko 2300. pr. Kr.",
+      "note": "Jedna kineska predaja prema J. Suzukiju, Mathematics in Historical Context, poglavlje 3. Mencije ne navodi tu kalendarsku godinu.",
+      "kind": "myth",
+      "events": [
+        "yu"
+      ]
+    },
+    {
+      "label": "Sodoma",
+      "lo": -1897,
+      "hi": -1897,
+      "when": "1897. pr. Kr.",
+      "note": "Ussher, Annales, godina 2107. od stvaranja, odlomci 81–82. Nema sigurne arheološke identifikacije grada.",
+      "kind": "myth",
+      "events": [
+        "lot"
+      ]
+    },
+    {
+      "label": "Deukalion i Pira",
+      "lo": -1528,
+      "hi": -1527,
+      "when": "1528./1527. pr. Kr.",
+      "note": "Kronologija s Paroskoga mramora, zapis 4. Između te godine i sačuvanog natpisa prošlo je više od 1200 godina.",
+      "kind": "myth",
+      "events": [
+        "paros",
+        "deu"
+      ]
+    },
+    {
+      "label": "Vezuv",
+      "lo": 79,
+      "hi": 79,
+      "when": "79. po. Kr.",
+      "note": "Plinije Mlađi bio je svjedok erupcije. Odgovor Tacitu piše oko 27 godina kasnije.",
+      "kind": "history",
+      "events": [
+        "plin"
+      ]
+    },
+    {
+      "label": "Slabo Sunce",
+      "lo": 536,
+      "hi": 536,
+      "when": "536. po. Kr.",
+      "note": "Prokopijev opis dolazi iz istog stoljeća. Neovisni tragovi dolaze iz leda i godova.",
+      "kind": "history",
+      "events": [
+        "proc"
+      ]
+    }
+  ],
+  "undated": {
+    "anun": "Božanska vremena. U Gilgamešu se javljaju u času oluje.",
+    "king": "Osam kraljeva prije potopa i novi slijed poslije njega.",
+    "abu": "Davna vremena, prije potopa u kasnijoj predaji.",
+    "teach": "Ziusudrina mladost u obiteljskoj predaji.",
+    "cities": "Prva naselja i kanali prije potopa.",
+    "wall": "Neposredno prije potopa.",
+    "ziu": "Potop i život nakon oluje.",
+    "post": "Nakon potopa, prva dinastija Kiša.",
+    "atra": "Nakon stvaranja ljudi i prije obnove čovječanstva.",
+    "gil": "Utnapištim se prisjeća potopa davno prije Gilgamešova putovanja.",
+    "beros": "U doba posljednjeg pretpotopnog kralja.",
+    "ra": "U mitsko doba kad Ra vlada ljudima.",
+    "unas": "Obred nakon kraljeve smrti, prijelaz na Ozirisovo prijestolje.",
+    "star": "Posmrtni prijelaz među neprolazne zvijezde.",
+    "atum": "Prvo doba stvaranja, prije ljudskih dinastija.",
+    "turin": "Božanske vladavine prije ljudskih kraljeva.",
+    "manu": "Prije ponovnog nastanka ljudi.",
+    "fish": "Davni potop o kojemu se pripovijeda prije rata Pandava.",
+    "matsya": "Na prijelazu kozmičkih razdoblja.",
+    "zeus": "Prije uspostave Zeusove vlasti.",
+    "fire": "Prije Pandore i potopa Deukaliona.",
+    "pan": "Nakon krađe vatre, prije Pirina rođenja.",
+    "nef": "Prije Noinog potopa.",
+    "sui": "U doba prvih ljudskih vještina.",
+    "nuwa": "Nakon loma nebeskih stupova.",
+    "yi": "U mitsko doba vladara Yaoa.",
+    "pangu": "Prije razdvajanja neba i zemlje.",
+    "lk": "Usporedba davnih dana Noe i Lota.",
+    "joseph": "Po završetku Noinog potopa u Flavijevoj verziji.",
+    "peter": "Slijed anđeli, potop i propast Sodome.",
+    "nuh": "U Nuhovo doba. Kur’an ne daje kalendarsku godinu.",
+    "lut": "U Lutovo doba. Kur’an ne daje kalendarsku godinu.",
+    "ymir": "Prije stvaranja ljudi.",
+    "birds": "Svakodnevni let u svijetu bogova.",
+    "loki": "Baldrova smrt prethodi Ragnaröku.",
+    "rag": "Budući kraj i obnova svijeta u proročanstvu.",
+    "odin": "U doba bogova, potraga za runama traje devet noći.",
+    "thor": "U doba bogova, prije Ragnaröka.",
+    "maya": "Doba drvenih ljudi prije ljudi od kukuruza.",
+    "azt": "Završetak četvrtog doba svijeta.",
+    "donn": "Novo tumačenje Platonove priče.",
+    "rose": "Hipoteza o boravku ljudi na kopnu prije plavljenja Zaljeva.",
+    "reed": "Prije nego što Utnapištim počne graditi brod."
+  },
+  "hazards": [
+    "store",
+    "kish",
+    "shur",
+    "kish2",
+    "nile",
+    "jishi",
+    "thera",
+    "ves",
+    "dust",
+    "eld"
+  ],
+  "geology": [
+    "ice",
+    "gulf",
+    "black",
+    "dog",
+    "store",
+    "kish",
+    "shur",
+    "kish2",
+    "nile",
+    "jishi",
+    "thera",
+    "ves",
+    "dust",
+    "eld"
+  ],
+  "flagNames": {
+    "ice": "Otapanje leda",
+    "gulf": "Perzijski zaljev",
+    "black": "Crno more",
+    "dog": "Doggerland",
+    "store": "Storegga",
+    "kish": "Kiš I",
+    "shur": "Šurupak",
+    "kish2": "Kiš II",
+    "nile": "Nil · suša",
+    "jishi": "Žuta rijeka ?",
+    "thera": "Tera",
+    "ves": "Vezuv",
+    "dust": "Zamračenje",
+    "eld": "Eldgjá"
+  },
+  "sources": [
+    {
+      "events": [
+        "west"
+      ],
+      "label": "Westcar"
+    },
+    {
+      "events": [
+        "noa",
+        "eden",
+        "lot"
+      ],
+      "label": "Postanak"
+    },
+    {
+      "events": [
+        "atl"
+      ],
+      "label": "Platon"
+    },
+    {
+      "events": [
+        "yu"
+      ],
+      "label": "Mencije"
+    },
+    {
+      "events": [
+        "paros"
+      ],
+      "label": "Paroski mramor"
+    },
+    {
+      "events": [
+        "enok"
+      ],
+      "label": "1 Enok"
+    },
+    {
+      "events": [
+        "famine"
+      ],
+      "label": "Stela gladi"
+    },
+    {
+      "events": [
+        "war",
+        "arms",
+        "dva"
+      ],
+      "label": "Mahabharata"
+    },
+    {
+      "events": [
+        "plin"
+      ],
+      "label": "Plinije"
+    },
+    {
+      "events": [
+        "deu"
+      ],
+      "label": "Biblioteka"
+    },
+    {
+      "events": [
+        "proc"
+      ],
+      "label": "Prokopije"
+    }
+  ],
+  "sameArea": [
+    [
+      "thera",
+      "paros"
+    ],
+    [
+      "jishi",
+      "yu"
+    ],
+    [
+      "nile",
+      "famine"
+    ]
+  ],
+  "witnesses": [
+    [
+      "ves",
+      "plin"
+    ],
+    [
+      "dust",
+      "proc"
+    ]
+  ]
+}

@@ -1,0 +1,1412 @@
+[
+  {
+    "title": "Ptice nakon potopa",
+    "short": "Ptice",
+    "period": "Primjeri od 7. st. pr. Kr. do 93./94. po. Kr.",
+    "dates": [
+      -650,
+      -500,
+      -280,
+      94
+    ],
+    "rows": [
+      [
+        [
+          "Gilgameš XI",
+          "7. st. pr. Kr.",
+          "Utnapištim najprije pušta golubicu, potom lastavicu pa gavrana. Prve dvije ptice vraćaju se, gavran ostaje vani."
+        ],
+        [
+          "Postanak 8",
+          "6.–5. st. pr. Kr.",
+          "Noa pušta gavrana, zatim u tri navrata golubicu. Drugi put golubica donosi svjež maslinov list, a treći se put ne vraća."
+        ],
+        [
+          "Beros",
+          "3. st. pr. Kr.",
+          "Xisouthros šalje ptice triput. Drugi put imaju blatne noge. Treći se put više ne vraćaju. Vrsta ptice nije navedena."
+        ]
+      ],
+      [
+        [
+          "Ptice",
+          "Traže kopno",
+          "Ptice daju odgovor na isto pitanje u sva četiri teksta. Može li se već izaći iz broda?"
+        ],
+        [
+          "Maslina",
+          "List ili grančica",
+          "U Postanku je riječ o svježem listu, a kod Josipa Flavija o maslinovoj grančici."
+        ],
+        [
+          "Blato",
+          "Trag kopna",
+          "Beros opisuje blato na nogama ptica, a Josip Flavije blatnu golubicu."
+        ]
+      ],
+      [
+        [
+          "Josip Flavije",
+          "Židovske starine · 93./94.",
+          "Flavijeva golubica vraća se blatna i donosi maslinovu grančicu. Odmah potom autor imenuje Berosa kao izvor o ostacima lađe."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "summary": "Kod Josipa Flavija susreću se dva detalja iz starijih priča. Golubica nosi maslinovu grančicu i na sebi ima blato.",
+    "source": "Gilgameš XI · Post 8,6–12 · Beros, fr. 4b · Židovske starine I, 91–93",
+    "near": [
+      3,
+      2,
+      1
+    ],
+    "legend": "Motiv je prisutan u tekstu",
+    "uncertain": "Predložena veza",
+    "color": 1,
+    "routes": [
+      "gil noa joseph",
+      "gil beros joseph"
+    ]
+  },
+  {
+    "title": "Otapanje i Perzijski zaljev",
+    "short": "Led i more",
+    "period": "Prirodne promjene i mnogo kasniji zapisi · godine pr. Kr.",
+    "dates": null,
+    "rows": [
+      [
+        [
+          "Otapanje leda",
+          "14 550–6250",
+          "Glavna faza otapanja nakon posljednjeg ledenog maksimuma traje tisućljećima. Razina svjetskog mora raste promjenjivom brzinom."
+        ]
+      ],
+      [
+        [
+          "Perzijski zaljev",
+          "12 000–4000",
+          "More prolazi Hormuškim tjesnacem, ulazi u središnju pa u zapadnu udubinu. Obale se pomiču kroz mnogo naraštaja."
+        ],
+        [
+          "Doggerland",
+          "Sjeverno more",
+          "Nekadašnje kopno između Britanije i današnjeg kontinenta postupno nestaje. Neki otoci vjerojatno su preživjeli cunami Storegga."
+        ],
+        [
+          "Crno more",
+          "Rani holocen",
+          "Voda iz Sredozemlja ponovno ulazi kroz Bospor. Brzina, razmjeri i moguća uloga u predajama o potopu ostaju predmet rasprave."
+        ]
+      ],
+      [
+        [
+          "Priče o potopu",
+          "Mezopotamija · oko 1800.–1600.",
+          "Sumerski popis kraljeva, Atrahasis i Ziusudra pripadaju znatno kasnijim zapisima. Između povlačenja obale i teksta nedostaje potvrđen slijed prijenosa."
+        ],
+        [
+          "Potopljeno kopno",
+          "Arheološki tragovi",
+          "Nekadašnja kopna ostavila su tragove u morskim sedimentima. Moguće naseljavanje u Perzijskom zaljevu istražuje se zasebno."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4,
+        1
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "summary": "U Perzijskom zaljevu obala se pomicala tisućljećima. Do zapisa o Atrahasisu prošla su još približno 2400 godina od dolaska mora blizu današnje obale.",
+    "source": "Lambeck 1996. i sur. 2014. · Rose 2010. · WHOI · Sveučilište Warwick",
+    "near": [
+      8,
+      10,
+      3
+    ],
+    "legend": "Geološka veza",
+    "uncertain": "Mogući odjek u predaji",
+    "color": 6,
+    "routes": [
+      "ice gulf",
+      "ice dog",
+      "ice black",
+      "?gulf king",
+      "?black atra",
+      "king atra ziu"
+    ]
+  },
+  {
+    "title": "Sodoma, Gomora i potop",
+    "short": "Noa i Lot",
+    "period": "Od Postanka do kur’anskih objava · 6.–5. st. pr. Kr. do 7. st. po. Kr.",
+    "dates": [
+      -500,
+      85,
+      125,
+      622
+    ],
+    "rows": [
+      [
+        [
+          "Noa",
+          "Post 6–9",
+          "Noa dobiva uputu kako izbjeći potop i spašava ljude i životinje u arci."
+        ],
+        [
+          "Lot",
+          "Post 19",
+          "Lot i dio njegove obitelji izlaze iz Sodome prije nego što vatra i sumpor padaju na gradove."
+        ]
+      ],
+      [
+        [
+          "Voda",
+          "Potop",
+          "U Novom zavjetu govori se o danima prije ulaska u arku. U suri Hud lađa se zaustavlja na Džudiju."
+        ],
+        [
+          "Upozorenje",
+          "Spašena obitelj",
+          "Oba junaka dobivaju upozorenje. Sudbine članova obitelji razlikuju se među verzijama."
+        ],
+        [
+          "Razorenje",
+          "Sodoma i Gomora",
+          "Postanak govori o ognju i sumporu, Kur’an o kamenju na Lutov narod. Mjesta nisu pouzdano identificirana."
+        ]
+      ],
+      [
+        [
+          "Luka 17",
+          "oko 80.–90.",
+          "Usporedba dviju katastrofa nalazi se u samom tekstu. Luka ističe svakodnevni život ljudi prije iznenadne propasti."
+        ],
+        [
+          "2 Petrova 2",
+          "oko 100.–150.",
+          "Autor u istom odlomku navodi grijeh anđela, Noin potop te propast Sodome i Gomore, iz koje se spašava Lot."
+        ],
+        [
+          "Kur’an · Hud",
+          "7. st.",
+          "Sura Hud donosi i Nuhovu priču i priču o Lutu. Njihovi se događaji pripovijedaju odvojeno."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "summary": "Luka izravno uspoređuje Nou i Lota. Druga Petrova poslanica uz njih spominje i kažnjene anđele. U Postanku te događaje razdvajaju naraštaji.",
+    "source": "Post 6–9 i 19 · Lk 17,26–30 · 2 Pt 2,4–8 · Hud 11,36–48 i 77–83",
+    "near": [
+      12,
+      7,
+      8
+    ],
+    "legend": "Motiv je prisutan u tekstu",
+    "uncertain": "Predložena veza",
+    "color": 4,
+    "routes": [
+      "noa lk lot",
+      "noa peter lot",
+      "lk nuh lut",
+      "lot lut"
+    ]
+  },
+  {
+    "title": "Brod i planina",
+    "short": "Brod i planina",
+    "period": "Zapisi od 17. st. pr. Kr. do 7. st. po. Kr.",
+    "dates": [
+      -1635,
+      -800,
+      -650,
+      -500,
+      150,
+      622
+    ],
+    "rows": [
+      [
+        [
+          "Atrahasis",
+          "17. st. pr. Kr.",
+          "Enki upozorava junaka i navodi ga da sagradi brod. Dio babilonskog teksta sačuvan je samo u ulomcima."
+        ],
+        [
+          "Utnapištim",
+          "Gilgameš XI",
+          "Utnapištimov se brod zadržava na planini Nimuš. Tu počinje kušnja s pticama."
+        ],
+        [
+          "Noa",
+          "Post 6–8",
+          "Arka pristaje na gorju Ararat. Noa tek kasnije šalje ptice."
+        ]
+      ],
+      [
+        [
+          "Plovilo",
+          "Zaklon od vode",
+          "Usporedba obuhvaća različite oblike plovila, od velike lađe do drvene škrinje."
+        ],
+        [
+          "Visoko tlo",
+          "Gorje ili vrh",
+          "Priče dijele motiv uzvisine. Imena i područja planina razlikuju se."
+        ]
+      ],
+      [
+        [
+          "Manu",
+          "Sjeverna gora",
+          "U Šatapatha Brahmani Manu veže lađu za rog ribe, a kad stigne na planinu, veže je za stablo."
+        ],
+        [
+          "Deukalion",
+          "Parnas",
+          "U grčkoj verziji Deukalion i Pira pristaju na Parnasu. Nakon njihova bacanja kamenja nastaju ljudi."
+        ],
+        [
+          "Nuh",
+          "Džudi",
+          "U Kur’anu se Nuhova lađa zaustavlja na Džudiju. Sin koji se htio skloniti na planinu ne preživljava."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "summary": "Plovilo rješava prvi problem, kako preživjeti. Uzvisina zatim postaje mjesto povratka na kopno. Imena planina mijenjaju se od priče do priče.",
+    "source": "Atrahasis III · Gilgameš XI · Post 8,4 · Šatapatha Brahmana 1.8.1 · Biblioteka 1.7.2 · Hud 11,44",
+    "near": [
+      0,
+      4,
+      9
+    ],
+    "legend": "Motiv je prisutan u tekstu",
+    "uncertain": "Predložena veza",
+    "color": 1,
+    "routes": [
+      "atra gil noa nuh",
+      "atra ziu",
+      "manu deu nuh",
+      "noa deu"
+    ]
+  },
+  {
+    "title": "Indija · riba i Manu",
+    "short": "Manu i riba",
+    "period": "Od kasnog vedskog razdoblja do 8.–10. st. po. Kr.",
+    "dates": [
+      -800,
+      1,
+      850
+    ],
+    "rows": [
+      [
+        [
+          "Šatapatha Brahmana",
+          "Kasni vedski tekst",
+          "Manu uzgaja malu ribu. Zauzvrat ga ona upozorava na potop i odvodi do planine. U tom odlomku ne naziva se Višnuom."
+        ]
+      ],
+      [
+        [
+          "Riba",
+          "Upozorenje",
+          "Riba predviđa dolazak vode i upućuje junaka kako da preživi."
+        ],
+        [
+          "Rog i uže",
+          "Vođenje lađe",
+          "Kad se voda podigne, spas ovisi o tome da se lađa priveže za rog ribe."
+        ]
+      ],
+      [
+        [
+          "Mahabharata III",
+          "Brahma",
+          "Riba se predstavlja kao Brahma. Manu ukrcava sedam mudraca i sjemenje za novi početak."
+        ],
+        [
+          "Bhagavata Purana",
+          "Višnu kao Matsya",
+          "U 8. pjevanju riba je Višnu. Kralj Satjavrata, budući Manu, spašava se s mudracima."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "summary": "Motiv rogate ribe ostaje, a njezin se identitet mijenja. U Mahabharati to je Brahma. U Bhagavata Purani Višnu poprima lik Matsye.",
+    "source": "Šatapatha Brahmana 1.8.1 · Mahabharata III, priča o ribi · Bhagavata Purana 8.24",
+    "near": [
+      5,
+      3,
+      8
+    ],
+    "legend": "Motiv je prisutan u tekstu",
+    "uncertain": "Predložena veza",
+    "color": 1,
+    "routes": [
+      "manu fish matsya"
+    ]
+  },
+  {
+    "title": "Mahabharata · rat i more",
+    "short": "Rat i more",
+    "period": "Sanskrtski ep · okvirno 400. pr. Kr. – 400. po. Kr.",
+    "dates": null,
+    "rows": [
+      [
+        [
+          "Manu i riba",
+          "Knjiga III",
+          "U pripovijesti unutar epa mudrac Markandeja govori o davnom potopu. Braća Pandave tu priču slušaju prije svojeg rata."
+        ],
+        [
+          "Krišna i Arđuna",
+          "Knjiga VI",
+          "Prije sukoba na Kurukšetri Krišna kao Arđunin vozar s njim raspravlja o dužnosti i posljedicama borbe. Taj razgovor čini Bhagavadgitu."
+        ],
+        [
+          "Ašvataman",
+          "Knjiga X",
+          "Nakon glavne bitke Ašvataman i Arđuna koriste moćna oružja. Mudraci Vjasa i Narada interveniraju."
+        ]
+      ],
+      [
+        [
+          "Drevni potop",
+          "Priča u priči",
+          "Manu spašava sjeme života. Potop u ovoj epizodi nije posljedica rata između Pandava i Kaurava."
+        ],
+        [
+          "Kurukšetra",
+          "Rat dviju grana obitelji",
+          "Prema epu bitka traje osamnaest dana. U sukob ljudi uključuju se božanski likovi. Povijesna godina rata nije potvrđena."
+        ]
+      ],
+      [
+        [
+          "Dvaraka",
+          "Knjiga XVI · morska poplava",
+          "Poslije rata i Krišnina odlaska more guta grad. To je odvojena priča od Manuova potopa."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "summary": "Ep sadrži tri različite radnje. Manuov potop već je davna predaja kada počinje rat. Nestanak Dvarake dolazi poslije rata i Krišnina odlaska.",
+    "source": "Mahabharata III, VI, X i XVI · S. Brodbeck, Oxford Bibliographies · Oxford Centre for Hindu Studies",
+    "near": [
+      12,
+      8,
+      4
+    ],
+    "legend": "Radnja istog epa",
+    "uncertain": "Zajednički motiv vode",
+    "color": 4,
+    "routes": [
+      "fish war arms dva"
+    ]
+  },
+  {
+    "title": "Ratovi bogova i ljudi",
+    "short": "Ratovi bogova",
+    "period": "Usporedba od Hezioda do Snorrija · oko 700. pr. Kr. – 1220.",
+    "dates": [
+      -700,
+      1,
+      1220
+    ],
+    "rows": [
+      [
+        [
+          "Teogonija",
+          "Grčka · oko 700. pr. Kr.",
+          "Zeus i njegovi saveznici ratuju s Titanima. Zeus se služi munjama."
+        ],
+        [
+          "Mahabharata",
+          "Indija · 400. pr. Kr. – 400.",
+          "U ratu Pandava i Kaurava Krišna savjetuje Arđunu. U desetoj knjizi opisana je prijetnja razornim oružjem."
+        ],
+        [
+          "Prozna Edda",
+          "Island · oko 1220.",
+          "U proročanstvu o Ragnaröku božanstva i njihovi protivnici ulaze u završni sukob. Surtov oganj zahvaća svijet."
+        ]
+      ],
+      [
+        [
+          "Nadljudska sila",
+          "Moć u borbi",
+          "Munje, božanska oružja i oganj imaju sličnu ulogu u prizorima sukoba. Poetski opis ne potvrđuje postojanje određene tehnologije."
+        ],
+        [
+          "Promjena poretka",
+          "Što dolazi poslije?",
+          "Usporedba ishoda pokazuje razliku između pobjede bogova, dinastičkog raspleta i obnove cijelog svijeta."
+        ]
+      ],
+      [
+        [
+          "Zeus",
+          "Vladavina bogova",
+          "Nakon pobjede nad Titanima Zeus učvršćuje vlast."
+        ],
+        [
+          "Pandave",
+          "Kraljevstvo",
+          "Pobjeda ostavlja preživjele pred pitanjem kako pravedno vladati nakon katastrofalnih gubitaka."
+        ],
+        [
+          "Ragnarök",
+          "Zemlja iz mora",
+          "Nakon požara i potonuća Zemlja izranja zelena, a život se obnavlja."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "summary": "Heziod opisuje borbu božanskih naraštaja, indijski ep obiteljski rat uz Krišninu pomoć, a Edda buduću propast i obnovu svijeta.",
+    "source": "Heziod, Teogonija 617–735 · Mahabharata VI i X · Gylfaginning 51–53",
+    "near": [
+      5,
+      7,
+      9
+    ],
+    "legend": "Motiv je prisutan u tekstu",
+    "uncertain": "Predložena veza",
+    "color": 5,
+    "routes": [
+      "zeus war rag",
+      "war arms"
+    ]
+  },
+  {
+    "title": "Anunaki, Stražari i divovi",
+    "short": "Divovi i bogovi",
+    "period": "Mezopotamija, Judeja i Island · usporedba likova iz različitih predaja",
+    "dates": [
+      -650,
+      -500,
+      -250,
+      1220
+    ],
+    "rows": [
+      [
+        [
+          "Anunaki",
+          "Gilgameš XI",
+          "Skupina mezopotamskih bogova pojavljuje se u prizoru oluje s bakljama. Ime Anuna mnogo je starije od sačuvanog primjerka epa."
+        ],
+        [
+          "Nefili",
+          "Post 6,1–4",
+          "Postanak neposredno prije izvještaja o potopu spominje sinove Božje, ljudske kćeri i Nefile. Značenje te kratke epizode predmet je rasprave."
+        ],
+        [
+          "Ymir",
+          "Prozna Edda",
+          "U nordijskoj kozmogoniji iz ubijenoga prabića poteče krv. U toj poplavi stradavaju mrazni divovi."
+        ]
+      ],
+      [
+        [
+          "Nebeska bića",
+          "Uloge u priči",
+          "Mezopotamski bogovi i sinovi Božji pripadaju različitim religijskim sustavima. Sličnost uloga ne potvrđuje zajednički identitet."
+        ],
+        [
+          "Divovi i poplava",
+          "Blizina motiva",
+          "U jednim pričama divovi se javljaju uoči potopa. U drugoj poplava pogađa upravo njih."
+        ]
+      ],
+      [
+        [
+          "Stražari",
+          "1 Enok 6–16",
+          "Židovska predaja razvija priču o silasku anđela i njihovu divovskom potomstvu. To je zaseban tekst u odnosu na Postanak."
+        ],
+        [
+          "Bergelmir",
+          "Gylfaginning 7",
+          "Bergelmir i njegova žena preživljavaju poplavu krvi. Zajednički su motivi divovi i preživjeli par."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "summary": "Tri predaje povezuju nadljudska bića s velikom vodom. Anunaki su u epu bogovi, Stražari u Enoku anđeli, a Bergelmir u Eddi div.",
+    "source": "ORACC, Anunna · Gilgameš XI · Post 6,1–4 · 1 Enok 6–16 · Gylfaginning 7",
+    "near": [
+      2,
+      6,
+      0
+    ],
+    "legend": "Motiv je prisutan u tekstu",
+    "uncertain": "Predložena veza",
+    "color": 5,
+    "routes": [
+      "anun gil nef enok ymir",
+      "nef peter"
+    ]
+  },
+  {
+    "title": "Atlantida, Dvaraka i Sodoma",
+    "short": "Nestanak gradova",
+    "period": "Tri književne priče · različito vrijeme radnje",
+    "dates": [
+      -500,
+      -360,
+      1,
+      85,
+      622,
+      1220
+    ],
+    "rows": [
+      [
+        [
+          "Atlantida",
+          "Platon · oko 360. pr. Kr.",
+          "Nakon rata dolazi do potresa i poplava. U Platonovoj pripovijesti otok nestaje tijekom jednoga strašnog dana i noći."
+        ],
+        [
+          "Dvaraka",
+          "Mahabharata XVI",
+          "Arđuna odvodi stanovnike. More prekriva grad koji su upravo napustili."
+        ],
+        [
+          "Sodoma i Gomora",
+          "Postanak 19",
+          "Lot bježi prije uništenja gradova ognjem i sumporom. Ne postoji potvrđena identifikacija tih gradova s pojedinim nalazištem."
+        ]
+      ],
+      [
+        [
+          "More guta kopno",
+          "Grad ili otok",
+          "Platon pripovijeda o čitavu otoku, a indijski ep o obalnom gradu. Veza je u slici nestanka pod morem."
+        ],
+        [
+          "Bijeg iz grada",
+          "Odlazak prije propasti",
+          "Lot napušta grad nakon upozorenja, a Arđuna izvodi preživjele iz Dvarake. Sudbine zajednica razlikuju se."
+        ]
+      ],
+      [
+        [
+          "Ragnarök",
+          "Gylfaginning 51–53",
+          "U nordijskoj predaji u more tone čitava zemlja, a zatim izranja i obnavlja se."
+        ],
+        [
+          "Lot i Lut",
+          "Luka 17 · Kur’an 11",
+          "Luka spominje izlazak iz Sodome. U suri Hud glasnici upućuju Luta da noću povede svoju obitelj."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "summary": "Dvaraka povezuje dva motiva. Kao u priči o Atlantidi, more prekriva kopno. Kao u priči o Lotu, ljudi izlaze prije uništenja.",
+    "source": "Timej 25d · Mahabharata XVI · Post 19 · Lk 17 · Hud 11 · Prozna Edda",
+    "near": [
+      5,
+      10,
+      2
+    ],
+    "legend": "Motiv je prisutan u tekstu",
+    "uncertain": "Predložena veza",
+    "color": 4,
+    "routes": [
+      "atl dva lot",
+      "dva rag",
+      "lot lk lut"
+    ]
+  },
+  {
+    "title": "Propast i novi početak",
+    "short": "Obnova svijeta",
+    "period": "Usporedba zapisa od Novoga kraljevstva u Egiptu do 16. stoljeća",
+    "dates": [
+      -1330,
+      -500,
+      1220,
+      1556,
+      1558
+    ],
+    "rows": [
+      [
+        [
+          "Egipat",
+          "Ra i Hator",
+          "Nakon pobune ljudi Ra šalje Hator. Pivo crveno poput krvi zaustavlja pokolj. Razlivena tekućina u ovoj priči spašava ljude."
+        ],
+        [
+          "Maje K’iche’",
+          "Popol Vuh",
+          "Tvorci uništavaju nezadovoljavajuće stvorenje, drvene ljude. Poslije ih zamjenjuju ljudi stvoreni od kukuruza."
+        ],
+        [
+          "Nahua",
+          "Četvrto sunce",
+          "Prema Legendi o suncima potop završava jedno doba. Ljudi se pretvaraju u ribe, a Tata i Nene nalaze zaklon u deblu."
+        ]
+      ],
+      [
+        [
+          "Pošteđeni ljudi",
+          "Dio svijeta opstaje",
+          "U Egiptu božanstvo zaustavlja razaranje. U priči o Noi i u predaji Nahua pojedinci se sklanjaju od vode."
+        ],
+        [
+          "Novi svijet",
+          "Novo doba ili ljudi",
+          "U Popol Vuhu mijenja se način stvaranja ljudi. U predaji o suncima svijet prelazi u novo doba."
+        ]
+      ],
+      [
+        [
+          "Noa",
+          "Postanak 9",
+          "Poslije potopa slijedi savez sa živim bićima. Duga je njegov znak."
+        ],
+        [
+          "Nordijska predaja",
+          "Ragnarök",
+          "U proročanstvu život se ponovno rađa na zelenoj zemlji koja izranja iz mora."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "summary": "Usporedba prikazuje različite odgovore na isto pitanje. Tko ostaje živ i kako poslije nastaje novi svijet?",
+    "source": "Knjiga nebeske krave · Popol Vuh · Leyenda de los Soles · Post 9 · Gylfaginning 53",
+    "near": [
+      3,
+      6,
+      11
+    ],
+    "legend": "Motiv je prisutan u tekstu",
+    "uncertain": "Predložena veza",
+    "color": 3,
+    "routes": [
+      "ra noa rag maya azt"
+    ]
+  },
+  {
+    "title": "Izgubljene civilizacije",
+    "short": "Atlantida",
+    "period": "Geologija, filozofska pripovijest i moderna tumačenja",
+    "dates": null,
+    "rows": [
+      [
+        [
+          "Doggerland",
+          "Sjeverno more",
+          "Sedimenti i drugi nalazi potvrđuju nekadašnji kopneni krajolik. Velik dio površine danas je pod morem."
+        ],
+        [
+          "Perzijski zaljev",
+          "Potopljena nizina",
+          "Ovdje je postojalo kopno. Arheolog Jeffrey Rose predlaže da su ljudi ondje nalazili utočište u sušnim razdobljima."
+        ],
+        [
+          "Platon",
+          "Timej i Kritija",
+          "Priča o ratu Atene i Atlantide smještena je devet tisuća godina prije Solona, približno 9600. pr. Kr. To nije geološki datum."
+        ]
+      ],
+      [
+        [
+          "Nekadašnje kopno",
+          "Geološki tragovi",
+          "Postojanje danas potopljenih krajolika može se istraživati putem sedimenata, reljefa i arheoloških nalaza."
+        ],
+        [
+          "Atlantida",
+          "Književna predaja",
+          "Nijedan od ovih potopljenih krajolika nije identificiran kao Platonov otok."
+        ]
+      ],
+      [
+        [
+          "Zaljevska oaza",
+          "Rose · 2010.",
+          "Hipoteza o nastanjivoj nizini istražuje moguću ljudsku prisutnost. Ne dokazuje postojanje jedinstvene napredne civilizacije."
+        ],
+        [
+          "Zajedničko podrijetlo",
+          "Donnelly · 1882.",
+          "Donnelly pretpostavlja da sve civilizacije potječu s Atlantide. Za tu tvrdnju nema arheološke potvrde."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        4,
+        6,
+        1
+      ]
+    ],
+    "summary": "Potopljeno kopno i nekadašnja naselja mogu se zasebno istraživati. Za poistovjećivanje tih mjesta s Atlantidom nedostaje dokaz.",
+    "source": "Lambeck 1996. · J. Rose 2010. · Platon · Harvard CSWR, Imagining Atlantis in the Americas",
+    "near": [
+      1,
+      8,
+      11
+    ],
+    "legend": "Nalaz ili sadržaj izvora",
+    "uncertain": "Kasnija pretpostavka",
+    "color": 6,
+    "routes": [
+      "dog gulf",
+      "?gulf rose",
+      "?atl donn"
+    ]
+  },
+  {
+    "title": "Velike riječne poplave",
+    "short": "Riječne poplave",
+    "period": "Mezopotamija i Kina · nalazi i predaje",
+    "dates": null,
+    "rows": [
+      [
+        [
+          "Kiš",
+          "oko 2900. pr. Kr.",
+          "Na nalazištu postoje nanosi različitih poplava. Materijalni tragovi sami ne govore koja je poplava postala predmetom priče."
+        ],
+        [
+          "Klanac Jishi",
+          "oko 1920. pr. Kr.?",
+          "Istraživači su predložili poplavu nastalu probojem prirodne brane u gornjem toku Žute rijeke. O datumu i tumačenju raspravlja se."
+        ]
+      ],
+      [
+        [
+          "Mezopotamija",
+          "Predaje o potopu",
+          "Veza određene poplave u Kišu s pričama o Ziusudri ili Atrahasisu ostaje hipoteza."
+        ],
+        [
+          "Kina",
+          "Predaje o Yuu",
+          "Nije dokazano da Mencije opisuje baš poplavu u klancu Jishi. Priča prikazuje uređivanje vodotokova na širokom području."
+        ]
+      ],
+      [
+        [
+          "Atrahasis",
+          "Spašavanje brodom",
+          "Enki junaku otkriva opasnost. Rješenje je skloniti se od vode."
+        ],
+        [
+          "Yu",
+          "Kanali i korita",
+          "U predaji Yu je junak zato što otvara riječne tokove kako bi voda otjecala u more."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "summary": "U Mezopotamiji se junak ukrcava na brod. U Kini Yu mijenja tok vode. Povezivanje s pojedinim poplavnim nanosima ostaje nesigurno.",
+    "source": "Raikes 1966. · Science 2016. i 2017. · Journal of Chinese Humanities 2017. · Mencije 3A.4 i 3B.9",
+    "near": [
+      1,
+      3,
+      9
+    ],
+    "legend": "Uloga u predaji",
+    "uncertain": "Sporna identifikacija",
+    "color": 6,
+    "routes": [
+      "?kish atra",
+      "?jishi yu",
+      "atra yu"
+    ]
+  },
+  {
+    "title": "Sodoma i božanska oružja",
+    "short": "Vatra i oružje",
+    "period": "Usporedba prizora · različiti uzroci i ishodi u pričama",
+    "dates": [
+      -500,
+      1,
+      1220
+    ],
+    "rows": [
+      [
+        [
+          "Sodoma",
+          "Postanak 19",
+          "Oganj i sumpor padaju na gradove nakon Lotova bijega. Spis prikazuje božanski sud nad gradovima."
+        ],
+        [
+          "Mahabharata X",
+          "Arđuna i Ašvataman",
+          "Dva ratnika posežu za moćnim oružjima. Između njih staju mudraci Vjasa i Narada. Arđuna svoje oružje uspijeva povući."
+        ],
+        [
+          "Ragnarök",
+          "Prozna Edda",
+          "Surt podiže oganj, svijet strada i zemlja tone u more. U priči je riječ o kozmičkom kraju jednog poretka."
+        ]
+      ],
+      [
+        [
+          "Vatra",
+          "Slika razaranja",
+          "U sva tri teksta pojavljuje se oganj ili plamen. Uloge su različite, od kazne do ratnog oružja i kraja svijeta."
+        ],
+        [
+          "Intervencija",
+          "Netko pokušava spasiti",
+          "U Postanku anđeli izvode Lota. U epu mudraci staju između pogubnih oružja."
+        ]
+      ],
+      [
+        [
+          "Književna usporedba",
+          "Bez potvrde istog događaja",
+          "Slike iz ovih djela nisu mjerenja. Ne utvrđuju jedan zajednički povijesni uzrok, vrstu oružja ili datum."
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "summary": "U Postanku glasnici spašavaju obitelj prije uništenja. U Mahabharati mudraci pokušavaju zaustaviti oružja dok još plamte.",
+    "source": "Post 19,15–25 · Lk 17,29 · Mahabharata X, 14–15 · Gylfaginning 51",
+    "near": [
+      5,
+      2,
+      6
+    ],
+    "legend": "Motiv u prizoru",
+    "uncertain": "Predložena veza",
+    "color": 4,
+    "routes": [
+      "lot arms rag"
+    ]
+  },
+  {
+    "title": "Kako su ljudi dobili vatru",
+    "short": "Kako su ljudi dobili vatru",
+    "summary": "Prometej donosi vatru koju je Zeus sakrio. Suiren otkriva način da se vatra dobije iz drveta. U jednoj priči presudna je krađa, u drugoj vještina.",
+    "source": "Heziod, Poslovi i dani 42–58 · Han Feizi 49",
+    "rows": [],
+    "color": 2,
+    "routes": [
+      "fire sui"
+    ]
+  },
+  {
+    "title": "Pandora i početak nevolja",
+    "short": "Pandora i početak nevolja",
+    "summary": "Kod Hezioda Zeus na Prometejevu krađu vatre odgovara slanjem Pandore. U Postanku se život ljudi mijenja nakon jedenja ploda. Ta usporedba ne podrazumijeva da je Pandora isto što i Eva.",
+    "source": "Poslovi i dani 42–105 · Post 2–3",
+    "rows": [],
+    "color": 2,
+    "routes": [
+      "fire pan eden"
+    ]
+  },
+  {
+    "title": "Od Prometeja i Pandore do potopa",
+    "short": "Od Prometeja i Pandore do potopa",
+    "summary": "Prometej i Epimetej braća su. Deukalion je Prometejev sin, a Pira kći Epimeteja i Pandore. Upravo taj par preživi grčki potop.",
+    "source": "Pseudo-Apolodor, Biblioteka 1.7.1–2 · Heziod, Poslovi i dani",
+    "rows": [],
+    "color": 2,
+    "routes": [
+      "pan deu fire"
+    ]
+  },
+  {
+    "title": "Cijena znanja",
+    "short": "Cijena znanja",
+    "summary": "Odin se izlaže patnji za rune. U Postanku spoznaja je povezana s gubitkom vrta, a u Enoku anđeli prenose opasne vještine. Prometej trpi kaznu zbog vatre.",
+    "source": "Hávamál 138–141 · Post 3 · 1 Enok 8 · Teogonija 521–616",
+    "rows": [],
+    "color": 2,
+    "routes": [
+      "fire eden enok odin fire"
+    ]
+  },
+  {
+    "title": "Ptice kao glasnici",
+    "short": "Ptice kao glasnici",
+    "summary": "Utnapištim i Noa šalju ptice da provjere stanje nakon potopa. Odinovi gavrani svakodnevno donose vijesti o svijetu. Uspoređuje se uloga ptica, a ne vrsta katastrofe.",
+    "source": "Gilgameš XI · Post 8 · Gylfaginning 38",
+    "rows": [],
+    "color": 1,
+    "routes": [
+      "gil birds",
+      "noa birds"
+    ]
+  },
+  {
+    "title": "Svijet iz tijela diva",
+    "short": "Svijet iz tijela diva",
+    "summary": "U kineskoj predaji dijelovi Panguova tijela postaju dijelovi krajolika. U nordijskoj predaji Odin i braća od Ymirova tijela oblikuju svijet.",
+    "source": "Predaje pripisane Xu Zhengu · Gylfaginning 7–8",
+    "rows": [],
+    "color": 3,
+    "routes": [
+      "pangu ymir"
+    ]
+  },
+  {
+    "title": "Kina · spašavanje svijeta",
+    "short": "Kina · spašavanje svijeta",
+    "summary": "Yu otvara riječne tokove, Nüwa zatvara pukotine na nebu, a Hou Yi obuzdava paklenu žegu. Posebne priče povezuje obnova uvjeta za život.",
+    "source": "Mencije 3A.4 i 3B.9 · Huainanzi 6 i 8",
+    "rows": [],
+    "color": 3,
+    "routes": [
+      "yu nuwa yi"
+    ]
+  },
+  {
+    "title": "Odin, Thor, Loki i sudbina bogova",
+    "short": "Odin, Thor, Loki i sudbina bogova",
+    "summary": "Ymirova smrt prethodi uređenju svijeta. Odin traga za znanjem, a Thor i Loki nadmudruju diva. Nakon Baldrove smrti slijedi proročanstvo o Ragnaröku. Godine na crti označavaju zapise tih predaja.",
+    "source": "Prozna Edda, Gylfaginning · Pjesnička Edda, Völuspá, Hávamál i Þrymskviða",
+    "rows": [],
+    "color": 5,
+    "routes": [
+      "ymir odin birds",
+      "odin thor loki rag",
+      "thor rag"
+    ]
+  },
+  {
+    "title": "Sumer prije potopa",
+    "short": "Sumer prije potopa",
+    "summary": "Pet gradova povezuje kraljevski popis i priču o potopu. U Poukama Šurupaka Ziusudra je učenik svojega oca. U drugoj pjesmi spašava život pred olujom.",
+    "source": "ETCSL 2.1.1, 5.6.1 i 1.7.4 · Ashmolean WB 444 · Penn CBS 10673",
+    "rows": [],
+    "color": 1,
+    "routes": [
+      "abu teach king post",
+      "teach ziu",
+      "king cities wall ziu",
+      "king turin",
+      "?shur king",
+      "wall reed gil",
+      "teach reed"
+    ]
+  },
+  {
+    "title": "Piramide i božanski preci",
+    "short": "Piramide i božanski preci",
+    "summary": "Unas nakon smrti stupa među bogove. U mlađim piramidama obred povezuje Atumovo stvaranje s kraljevom zaštitom. Torinski papirus stavlja božanske vladare na početak kraljevskoga slijeda.",
+    "source": "PT 213, 269 i 600 · Torino Cat. 1874 · Papirus Westcar",
+    "rows": [],
+    "color": 3,
+    "routes": [
+      "unas star atum turin west",
+      "atum ra",
+      "atum pangu"
+    ]
+  },
+  {
+    "title": "Rijeke i tragovi gladi",
+    "short": "Rijeke i tragovi gladi",
+    "summary": "Slaba poplava Nila može izazvati glad. U Mezopotamiji previše vode prekriva naselje. Natpisi i nanosi promatraju se odvojeno.",
+    "source": "Stela sa Sehela · Raikes 1966. · Quaternary International 2014.",
+    "rows": [],
+    "color": 6,
+    "routes": [
+      "kish shur kish2",
+      "?famine nile",
+      "famine west",
+      "?shur ziu",
+      "store dog"
+    ]
+  },
+  {
+    "title": "Erupcije i svjedoci",
+    "short": "Erupcije i svjedoci",
+    "summary": "Plinije i Prokopije opisuju opažene pojave. Veza Eldgjá s pjesmom Völuspá samo je prijedlog. Sličnost između Tere i grčke predaje također ostaje otvorena.",
+    "source": "Pisma VI.16 · Ratovi IV.14 · Manning 2022. · Oppenheimer i sur. 2018.",
+    "rows": [],
+    "color": 4,
+    "routes": [
+      "ves plin",
+      "dust proc",
+      "?eld rag",
+      "?thera paros",
+      "paros deu"
+    ]
+  }
+]

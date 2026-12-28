@@ -1,0 +1,90 @@
+{
+  "kings": [
+    {
+      "name": "Alulim",
+      "city": "Eridu",
+      "years": 28800,
+      "note": "Prvi vladar nakon što se kraljevska vlast spušta s neba u Eridu. Popis za njega daje ime i trajanje vladanja."
+    },
+    {
+      "name": "Alalgar",
+      "city": "Eridu",
+      "years": 36000,
+      "note": "Drugi i posljednji kralj Eridua u ovom dijelu popisa. Vlast zatim prelazi u Bad-tibiru."
+    },
+    {
+      "name": "En-men-lu-ana",
+      "city": "Bad-tibira",
+      "years": 43200,
+      "note": "Prvi vladar Bad-tibire ima najdulju vladavinu među osam kraljeva. Tekst ne objašnjava kako je taj broj dobiven."
+    },
+    {
+      "name": "En-men-gal-ana",
+      "city": "Bad-tibira",
+      "years": 28800,
+      "note": "Drugi vladar Bad-tibire. Pripisano mu je jednako godina kao Alulimu u Eriduu i En-sipad-zid-ani u Laraku."
+    },
+    {
+      "name": "Dumuzi",
+      "city": "Bad-tibira",
+      "years": 36000,
+      "note": "Popis ga naziva pastirom. Poslije njega završava niz od tri kralja Bad-tibire i kraljevska vlast prelazi u Larak."
+    },
+    {
+      "name": "En-sipad-zid-ana",
+      "city": "Larak",
+      "years": 28800,
+      "note": "Jedini vladar Laraka u pretpotopnom nizu. U zasebnoj pjesmi o potopu Larak je treći među gradovima dodijeljenima bogovima."
+    },
+    {
+      "name": "En-men-dur-ana",
+      "city": "Sipar",
+      "years": 21000,
+      "note": "Sedmi vladar i jedini kralj Sipara u ovom nizu. U sumerskoj pjesmi o potopu isti grad pripada Utuu, bogu Sunca."
+    },
+    {
+      "name": "Ubara-Tutu",
+      "city": "Šurupak",
+      "years": 18600,
+      "note": "Posljednji kralj prije potopa na ovoj prizmi. U Poukama Šurupaka isto se ime javlja kao ime Šurupakova oca i Ziusudrina djeda."
+    }
+  ],
+  "stories": [
+    {
+      "event": "cities",
+      "label": "Gradovi i kanali"
+    },
+    {
+      "event": "teach",
+      "label": "Očeve pouke"
+    },
+    {
+      "event": "wall",
+      "label": "Upozorenje"
+    },
+    {
+      "event": "ziu",
+      "label": "Sedam noći"
+    },
+    {
+      "event": "post",
+      "label": "Nakon potopa"
+    },
+    {
+      "event": "reed",
+      "label": "Usporedba s Gilgamešom"
+    },
+    {
+      "event": "shur",
+      "label": "Nanos u Šurupaku"
+    },
+    {
+      "event": "abu",
+      "label": "Najstarije pouke"
+    },
+    {
+      "event": "king",
+      "label": "Prizma WB 444"
+    }
+  ]
+}

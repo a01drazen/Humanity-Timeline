@@ -1,0 +1,81 @@
+{
+  "colors": [
+    "Potopi i ptice",
+    "Vatra i darovi",
+    "Postanak i obnova",
+    "Propast",
+    "Bogovi i divovi",
+    "Krajolici"
+  ],
+  "groups": [
+    "Sumer prije potopa",
+    "Egipat i piramide",
+    "Grčka",
+    "Nordijske predaje",
+    "Kina",
+    "Ostale mezopotamske predaje",
+    "Postanak i židovski spisi",
+    "Indija",
+    "Kršćanstvo i islam",
+    "Srednja Amerika",
+    "Povijesni zapisi",
+    "Prirodne pojave",
+    "Naknadne hipoteze"
+  ],
+  "sumFocus": [
+    {
+      "events": [
+        "abu"
+      ],
+      "label": "Rane pouke"
+    },
+    {
+      "events": [
+        "king",
+        "post"
+      ],
+      "label": "Popis kraljeva"
+    },
+    {
+      "events": [
+        "teach"
+      ],
+      "label": "Pouke Šurupaka"
+    },
+    {
+      "events": [
+        "ziu",
+        "cities",
+        "wall"
+      ],
+      "label": "Nipurska pločica"
+    },
+    {
+      "events": [
+        "reed"
+      ],
+      "label": "Gilgameš XI"
+    }
+  ],
+  "egyptFocus": [
+    {
+      "events": [
+        "unas",
+        "star"
+      ],
+      "label": "Unasova piramida"
+    },
+    {
+      "events": [
+        "atum"
+      ],
+      "label": "Atum · PT 600"
+    },
+    {
+      "events": [
+        "turin"
+      ],
+      "label": "Torinski popis"
+    }
+  ]
+}
