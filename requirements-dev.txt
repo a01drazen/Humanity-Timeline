@@ -1,0 +1,2 @@
+# Samo za tests/preglednik.py. Za build.py i tests/provjeri.py dovoljan je Python.
+playwright==1.66.1

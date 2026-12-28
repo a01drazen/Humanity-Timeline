@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# CSV izlaz namjerno ima CRLF završetke. Git ih ne smije mijenjati.
+izvoz/*.csv -text linguist-generated
+atlas-predaja.html linguist-generated
+atlas-predaja-claude.html linguist-generated
+prijedlog-claude/podaci/obala.json linguist-generated
+*.otf binary

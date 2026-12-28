@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Lokalne postavke i sustav
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,49 @@
+name: Provjera
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: provjera-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  podaci:
+    name: Podaci i svježina · Python ${{ matrix.python }}
+    # Python 3.9 nije dostupan na novijim slikama sustava.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.14']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      # Prije sastavljanja, da se otkrije zastarjeli HTML ili CSV u repozitoriju.
+      - run: python tests/provjeri.py
+      - run: python build.py
+      - run: git diff --exit-code
+
+  preglednik:
+    name: Test u pregledniku
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/preglednik.py
