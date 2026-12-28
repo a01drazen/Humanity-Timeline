@@ -1,0 +1,388 @@
+{
+  "primjerci": {
+    "king": "Prizma WB 444, Ashmolean Museum AN1923.444",
+    "post": "Prizma WB 444, Ashmolean Museum AN1923.444",
+    "ziu": "Pločica CBS 10673 iz Nipura",
+    "cities": "Pločica CBS 10673 iz Nipura",
+    "wall": "Pločica CBS 10673 iz Nipura",
+    "gil": "Ninivska pločica K.3375, British Museum",
+    "reed": "Ninivska pločica K.3375, British Museum",
+    "abu": "Rana verzija iz Abu Salabiha",
+    "unas": "Natpisi u Unasovoj piramidi",
+    "star": "Natpisi u Unasovoj piramidi",
+    "atum": "Natpisi u piramidama Merenrea i Pepija II.",
+    "turin": "Kraljevski papirus, Museo Egizio Cat. 1874",
+    "west": "Papirus Westcar, Berlin P. 3033",
+    "famine": "Stela na otoku Sehelu",
+    "ra": "Tutankamonovo svetište",
+    "paros": "Mramorna kronika s Parosa",
+    "odin": "Codex Regius, oko 1270.",
+    "thor": "Codex Regius, oko 1270.",
+    "anun": "Gudeini natpisi iz Lagaša"
+  },
+  "kasnijiPrimjerci": {
+    "enok": "Rukopis 4Q201 iz Kumrana, mlađi od nastanka teksta",
+    "maya": "Ximénezov prijepis s početka 18. stoljeća",
+    "beros": "Izvornik nije sačuvan. Tekst poznajemo iz kasnijih navoda"
+  },
+  "poveznice": {
+    "king": [
+      {
+        "naziv": "Ashmolean Museum, prizma",
+        "url": "https://ashmolean.org/sumerian-king-list"
+      },
+      {
+        "naziv": "ETCSL 2.1.1",
+        "url": "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm",
+        "napomena": "Stranica pri provjeri 28. prosinca 2026. nije odgovorila."
+      }
+    ],
+    "post": [
+      {
+        "naziv": "Ashmolean Museum, prizma",
+        "url": "https://ashmolean.org/sumerian-king-list"
+      },
+      {
+        "naziv": "ETCSL 2.1.1",
+        "url": "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm",
+        "napomena": "Stranica pri provjeri 28. prosinca 2026. nije odgovorila."
+      }
+    ],
+    "ziu": [
+      {
+        "naziv": "Penn Museum, CBS 10673",
+        "url": "https://collections.penn.museum/collections/object/97591"
+      },
+      {
+        "naziv": "ETCSL 1.7.4",
+        "url": "https://etcsl.orinst.ox.ac.uk/section1/tr174.htm",
+        "napomena": "Stranica pri provjeri 28. prosinca 2026. nije odgovorila."
+      }
+    ],
+    "cities": [
+      {
+        "naziv": "Penn Museum, CBS 10673",
+        "url": "https://collections.penn.museum/collections/object/97591"
+      },
+      {
+        "naziv": "ETCSL 1.7.4",
+        "url": "https://etcsl.orinst.ox.ac.uk/section1/tr174.htm",
+        "napomena": "Stranica pri provjeri 28. prosinca 2026. nije odgovorila."
+      }
+    ],
+    "wall": [
+      {
+        "naziv": "Penn Museum, CBS 10673",
+        "url": "https://collections.penn.museum/collections/object/97591"
+      },
+      {
+        "naziv": "ETCSL 1.7.4",
+        "url": "https://etcsl.orinst.ox.ac.uk/section1/tr174.htm",
+        "napomena": "Stranica pri provjeri 28. prosinca 2026. nije odgovorila."
+      }
+    ],
+    "abu": [
+      {
+        "naziv": "W. Sallaberger, verzije Pouka",
+        "url": "https://www.assyriologie.uni-muenchen.de/personen/professoren/sallaberger/publ_sallaberger/wasa_2018_instruction_suruppak.pdf"
+      }
+    ],
+    "teach": [
+      {
+        "naziv": "W. Sallaberger, verzije Pouka",
+        "url": "https://www.assyriologie.uni-muenchen.de/personen/professoren/sallaberger/publ_sallaberger/wasa_2018_instruction_suruppak.pdf"
+      },
+      {
+        "naziv": "ETCSL 5.6.1",
+        "url": "https://etcsl.orinst.ox.ac.uk/section5/tr561.htm",
+        "napomena": "Stranica pri provjeri 28. prosinca 2026. nije odgovorila."
+      }
+    ],
+    "gil": [
+      {
+        "naziv": "ETANA, Ep o Gilgamešu",
+        "url": "https://etana.library.vanderbilt.edu/node/566",
+        "napomena": "Stranica pri provjeri 28. prosinca 2026. nije odgovorila."
+      }
+    ],
+    "reed": [
+      {
+        "naziv": "ETANA, Ep o Gilgamešu",
+        "url": "https://etana.library.vanderbilt.edu/node/566",
+        "napomena": "Stranica pri provjeri 28. prosinca 2026. nije odgovorila."
+      }
+    ],
+    "kish": [
+      {
+        "naziv": "R. L. Raikes, Iraq 28",
+        "url": "https://www.cambridge.org/core/journals/iraq/article/abs/physical-evidence-for-noahs-flood/226A2701813C09C5CD25BCA17C8E5074"
+      }
+    ],
+    "kish2": [
+      {
+        "naziv": "R. L. Raikes, Iraq 28",
+        "url": "https://www.cambridge.org/core/journals/iraq/article/abs/physical-evidence-for-noahs-flood/226A2701813C09C5CD25BCA17C8E5074"
+      }
+    ],
+    "shur": [
+      {
+        "naziv": "R. L. Raikes, Iraq 28",
+        "url": "https://www.cambridge.org/core/journals/iraq/article/abs/physical-evidence-for-noahs-flood/226A2701813C09C5CD25BCA17C8E5074"
+      }
+    ],
+    "unas": [
+      {
+        "naziv": "Unasova piramida",
+        "url": "https://egymonuments.gov.eg/en/monuments/pyramid-of-unas"
+      },
+      {
+        "naziv": "J. P. Allen, Tekstovi piramida",
+        "url": "https://www.sbl-site.org/wp-content/uploads/2024/11/AncientEgyptianPyramid_Allen_SBL.pdf"
+      }
+    ],
+    "star": [
+      {
+        "naziv": "Unasova piramida",
+        "url": "https://egymonuments.gov.eg/en/monuments/pyramid-of-unas"
+      },
+      {
+        "naziv": "J. P. Allen, Tekstovi piramida",
+        "url": "https://www.sbl-site.org/wp-content/uploads/2024/11/AncientEgyptianPyramid_Allen_SBL.pdf"
+      }
+    ],
+    "atum": [
+      {
+        "naziv": "J. P. Allen, Tekstovi piramida",
+        "url": "https://www.sbl-site.org/wp-content/uploads/2024/11/AncientEgyptianPyramid_Allen_SBL.pdf"
+      }
+    ],
+    "turin": [
+      {
+        "naziv": "Museo Egizio, Cat. 1874",
+        "url": "https://collezioni.museoegizio.it/en-GB/material/Cat_1874"
+      }
+    ],
+    "west": [
+      {
+        "naziv": "Bibliotheca Alexandrina",
+        "url": "https://inscriptionslibrary.bibalex.org/Presentation/Monument.aspx?INS_ID=13&Lang=en&MON_ID=2857"
+      }
+    ],
+    "famine": [
+      {
+        "naziv": "Prijevod stele",
+        "url": "https://www.attalus.org/egypt/famine_stele.html"
+      }
+    ],
+    "nile": [
+      {
+        "naziv": "Welc i Marks",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1040618213004345"
+      }
+    ],
+    "fire": [
+      {
+        "naziv": "Heziod, Poslovi i dani",
+        "url": "https://www.theoi.com/Text/HesiodWorksDays.html"
+      }
+    ],
+    "pan": [
+      {
+        "naziv": "Heziod, Poslovi i dani",
+        "url": "https://www.theoi.com/Text/HesiodWorksDays.html"
+      }
+    ],
+    "deu": [
+      {
+        "naziv": "Biblioteka 1.7.2",
+        "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0548.tlg001.perseus-eng2/section%3A1.7.2/"
+      }
+    ],
+    "paros": [
+      {
+        "naziv": "Pregled kronike",
+        "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/9781444338386.wbeah08107.pub2"
+      },
+      {
+        "naziv": "Zapis 4",
+        "url": "https://www.propylaeum.de/fileadmin/media/DigEdBerti.pdf#page=43"
+      }
+    ],
+    "thera": [
+      {
+        "naziv": "S. W. Manning, datiranje",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0274835"
+      },
+      {
+        "naziv": "Tragovi cunamija na Kreti",
+        "url": "https://www.nature.com/articles/s41598-021-94859-1"
+      }
+    ],
+    "yu": [
+      {
+        "naziv": "J. Suzuki, China and India",
+        "url": "https://www.cambridge.org/core/books/abs/mathematics-in-historical-context/china-and-india/FA7E210151BABA48F733D154440DF131"
+      }
+    ],
+    "jishi": [
+      {
+        "naziv": "Wu i sur., 2016.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27493183/"
+      },
+      {
+        "naziv": "Kritički komentar, 2017.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28360292/"
+      }
+    ],
+    "plin": [
+      {
+        "naziv": "Plinije, Pisma VI.16",
+        "url": "https://dcc.dickinson.edu/pliny-letters/6-16"
+      }
+    ],
+    "ves": [
+      {
+        "naziv": "Plinije, Pisma VI.16",
+        "url": "https://dcc.dickinson.edu/pliny-letters/6-16"
+      }
+    ],
+    "eld": [
+      {
+        "naziv": "Oppenheimer i sur.",
+        "url": "https://link.springer.com/article/10.1007/s10584-018-2171-9"
+      }
+    ],
+    "store": [
+      {
+        "naziv": "British Geological Survey",
+        "url": "https://www.quakes.bgs.ac.uk/research/events/tohoku/BritishTsunami.html",
+        "napomena": "Stranica pri provjeri 28. prosinca 2026. nije imala ispravan certifikat."
+      }
+    ]
+  },
+  "vrsteVeza": {
+    "motiv": "Zajednički motiv",
+    "tekst": "Ista predaja ili tekst",
+    "prijenos": "Mogući prijenos",
+    "suprotnost": "Suprotnost",
+    "nalaz": "Priroda i nalazi",
+    "tumačenje": "Naknadno tumačenje"
+  },
+  "sigurnosti": {
+    "potvrđeno": "Stoji u izvoru",
+    "usporedba": "Urednička usporedba",
+    "otvoreno": "Otvoreno pitanje"
+  },
+  "podrucja": [
+    {
+      "naziv": "Cijela Zemlja",
+      "lon": 38,
+      "lat": 28,
+      "z": 1
+    },
+    {
+      "naziv": "Mezopotamija",
+      "lon": 45,
+      "lat": 32.6,
+      "z": 17
+    },
+    {
+      "naziv": "Sredozemlje",
+      "lon": 24,
+      "lat": 35.5,
+      "z": 4.6
+    },
+    {
+      "naziv": "Egipat",
+      "lon": 32,
+      "lat": 28,
+      "z": 8
+    },
+    {
+      "naziv": "Sjever",
+      "lon": -4,
+      "lat": 61,
+      "z": 3.6
+    },
+    {
+      "naziv": "Indija i Kina",
+      "lon": 93,
+      "lat": 30,
+      "z": 2.4
+    },
+    {
+      "naziv": "Srednja Amerika",
+      "lon": -95,
+      "lat": 17,
+      "z": 6
+    }
+  ],
+  "osobe": {
+    "Ziusudra": "Junak sumerskoga potopa i sin kojemu Šurupak upućuje savjete.",
+    "Utnapištim": "Preživio je potop i o njemu pripovijeda Gilgamešu.",
+    "Gilgameš": "Junak epa koji sluša Utnapištimovu priču.",
+    "Atrahasis": "Junak babilonske priče o potopu.",
+    "Xisouthros": "Junak potopa u Berosovoj verziji.",
+    "Ubara-Tutu": "Posljednji kralj prije potopa na prizmi. U drugim tekstovima otac ili djed junaka potopa.",
+    "Mudri Šurupak": "Otac koji sinu daje savjete.",
+    "Alulim": "Prvi kralj na popisu, vladar Eridua.",
+    "Gušur": "Prvi kralj Kiša nakon potopa.",
+    "Enki, odnosno Ea": "Bog koji junaku otkriva opasnost.",
+    "Anunaki": "Skupina mezopotamskih bogova.",
+    "Noa": "Graditelj arke u Postanku.",
+    "Nuh": "Poslanik i graditelj lađe u Kur’anu.",
+    "Lot": "Izlazi iz Sodome prije propasti.",
+    "Lut": "Kur’anska predaja o istom bijegu iz grada.",
+    "Adam i Eva": "Prvi ljudi u Postanku.",
+    "Stražari": "Anđeli koji silaze među ljude.",
+    "Nefili": "Bića spomenuta neposredno prije potopa.",
+    "Zeus": "Pobjednik nad Titanima.",
+    "Prometej": "Krade vatru i savjetuje sina prije potopa.",
+    "Pandora": "Nosi posudu s nevoljama. Pirina je majka.",
+    "Epimetej": "Prometejev brat i Pirin otac.",
+    "Deukalion": "Preživljava grčki potop.",
+    "Pira": "Preživljava potop s Deukalionom.",
+    "Ra": "Vladar bogova i ljudi u egipatskoj priči.",
+    "Hator": "Božica poslana protiv ljudi.",
+    "Atum": "Uzdiže se na prvotnom brežuljku.",
+    "Oziris": "Na njegovo prijestolje sjeda umrli kralj.",
+    "Hnum": "Džoseru u snu obećava povratak vode.",
+    "Unas": "Faraon čija piramida čuva najstarije poznate Tekstove piramida.",
+    "Džoser": "Faraon kojemu stela pripisuje priču o gladi.",
+    "Keops": "Na njegovu dvoru sinovi pripovijedaju o čudima.",
+    "Snefru": "Faraon iz priče o preklopljenom jezeru.",
+    "Manu": "Spašava ga riba. U Purani se prije toga zove Satjavrata.",
+    "Brahma": "Kao Brahma se otkriva riba u epu.",
+    "Višnu": "U Purani preuzima lik ribe.",
+    "Krišna": "Arđunin vozar i savjetnik.",
+    "Arđuna": "Ratnik koji poslije rata izvodi ljude iz Dvarake.",
+    "Ašvataman": "Poseže za razornim oružjem.",
+    "Vjasa i Narada": "Mudraci koji pokušavaju zaustaviti oružja.",
+    "Yu": "Obuzdava poplavu otvaranjem riječnih korita.",
+    "Suiren": "Dobiva vatru bušenjem drveta.",
+    "Nüwa": "Popravlja nebo kamenjem pet boja.",
+    "Hou Yi": "Strijelac koji obara suvišna sunca.",
+    "Pangu": "Razdvaja nebo i zemlju.",
+    "Ymir": "Od njegova tijela nastaje svijet.",
+    "Odin": "Traga za znanjem i strada u Ragnaröku.",
+    "Huginn i Muninn": "Gavrani koji Odinu donose vijesti.",
+    "Thor": "Vraća čekić i ubija svjetsku zmiju.",
+    "Loki": "Prati Thora na prijevaru i skrivi Baldrovu smrt.",
+    "Baldr": "Njegova smrt prethodi Ragnaröku.",
+    "Freyja": "Div je traži za ženu.",
+    "Bergelmir": "Div koji preživljava poplavu krvi.",
+    "Surt": "Njegov oganj zahvaća svijet.",
+    "Tata i Nene": "Potop preživljavaju u izdubljenom deblu.",
+    "Heziod": "Grčki pjesnik.",
+    "Platon": "U dijalozima opisuje Atlantidu.",
+    "Beros": "Babilonsku povijest pisao je na grčkom.",
+    "Josip Flavije": "Autor Židovskih starina.",
+    "Plinije Mlađi": "Svjedok erupcije Vezuva.",
+    "Tacit": "Zatražio je Plinijev opis.",
+    "Prokopije": "Zabilježio je blijedo Sunce.",
+    "Snorri Sturluson": "Sastavio je Proznu Eddu.",
+    "Francisco Ximénez": "Prepisao je Popol Vuh početkom 18. stoljeća.",
+    "Ignatius Donnelly": "Zastupao je hipotezu o Atlantidi.",
+    "Jeffrey Rose": "Predložio je hipotezu o zaljevskoj oazi."
+  }
+}

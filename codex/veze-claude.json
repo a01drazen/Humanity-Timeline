@@ -1,0 +1,156 @@
+[
+ {"tema": "Ptice nakon potopa", "veze": [
+  {"par": "gil noa", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Obojica puštaju ptice da provjere povlači li se voda. Utnapištim šalje golubicu, lastavicu i gavrana, a Noa gavrana pa golubicu."},
+  {"par": "noa joseph", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Flavije prepričava Noinu priču. Golubica i kod njega donosi maslinu, ali se vraća i blatna."},
+  {"par": "gil beros", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "U obje mezopotamske verzije ptice izlijeću triput. Beros ne navodi koja je to vrsta ptice."},
+  {"par": "beros joseph", "vrsta": "prijenos", "sigurnost": "otvoreno", "opis": "Blato na pticama spominju obojica. Flavije zatim imenuje Berosa, ali samo uz ostatke lađe. Ne znamo je li i blato preuzeo od njega."}
+ ]},
+ {"tema": "Otapanje i Perzijski zaljev", "veze": [
+  {"par": "ice gulf", "vrsta": "nalaz", "sigurnost": "potvrđeno", "opis": "Otapanje leda podiže razinu mora, pa voda kroz Hormuški tjesnac puni Zaljev."},
+  {"par": "ice dog", "vrsta": "nalaz", "sigurnost": "potvrđeno", "opis": "Isti porast mora postupno potapa kopno između Britanije i kontinenta."},
+  {"par": "ice black", "vrsta": "nalaz", "sigurnost": "potvrđeno", "opis": "Kad je more poraslo, Crno se more ponovno povezalo sa Sredozemljem. O brzini te promjene još se raspravlja."},
+  {"par": "gulf king", "vrsta": "nalaz", "sigurnost": "otvoreno", "opis": "Između plavljenja Zaljeva i popisa prošla su više od dva tisućljeća. Slijed prijenosa nije potvrđen."},
+  {"par": "black atra", "vrsta": "nalaz", "sigurnost": "otvoreno", "opis": "Pretpostavlja se da je plavljenje moglo ostaviti odjek u predajama. O njegovoj brzini i razmjeru nema suglasja."},
+  {"par": "king atra", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "U popisu potop dijeli dva niza kraljeva. Atrahasis pripovijeda o samom potopu i o tome kako se junak spasio."},
+  {"par": "atra ziu", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Dvije mezopotamske priče o potopu, babilonska i sumerska. Junaci imaju različita imena."}
+ ]},
+ {"tema": "Sodoma, Gomora i potop", "veze": [
+  {"par": "noa lk", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Luka se izravno poziva na Nou i na dane prije ulaska u arku."},
+  {"par": "lk lot", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "U istom govoru Luka uz Nou navodi i Lotov odlazak iz Sodome."},
+  {"par": "noa peter", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Poslanica navodi Nou i potop kao primjer kazne i spasenja."},
+  {"par": "peter lot", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Odmah nakon potopa poslanica spominje propast Sodome i spašavanje Lota."},
+  {"par": "lk nuh", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Oba teksta ističu da potop zatječe one koji se nisu sklonili. U suri Hud to je Nuhov sin."},
+  {"par": "nuh lut", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Obje su priče u istoj suri, ali se pripovijedaju odvojeno."},
+  {"par": "lot lut", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Ista priča o glasnicima i bijegu obitelji. Postanak govori o ognju i sumporu, a Kur’an o kamenju."}
+ ]},
+ {"tema": "Brod i planina", "veze": [
+  {"par": "atra gil", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Bog mudrosti otkriva opasnost i nalaže gradnju broda. U jednoj se verziji zove Enki, u drugoj Ea."},
+  {"par": "gil noa", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Plovilo se zaustavlja na gori. U epu je to Nimuš, a u Postanku gorje Ararat."},
+  {"par": "noa nuh", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Ista predaja o potopu i lađi. Arka pristaje na gorju Ararat, a Nuhova lađa na Džudiju."},
+  {"par": "atra ziu", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Oba junaka preživljavaju na brodu i poslije potopa prinose žrtvu."},
+  {"par": "manu deu", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Lađa stiže do planine. Manu pristaje na sjevernoj gori, a Deukalion i Pira na Parnasu."},
+  {"par": "deu nuh", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Putnici se spašavaju pristankom na planini. Nuhov sin planinu traži bez lađe i strada."},
+  {"par": "noa deu", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Nekolicina preživi, Noa u arci, a Deukalion i Pira u drvenoj škrinji. U grčkoj priči novi ljudi nastaju od kamenja."}
+ ]},
+ {"tema": "Indija · riba i Manu", "veze": [
+  {"par": "manu fish", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Ista priča o Manuu i ribi. U starijem tekstu riba nema božansko ime, a u epu se otkriva kao Brahma."},
+  {"par": "fish matsya", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Riba koja je u epu Brahma u Purani postaje Višnu. Sedam mudraca ostaje u priči."}
+ ]},
+ {"tema": "Mahabharata · rat i more", "veze": [
+  {"par": "fish war", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Obje su epizode u Mahabharati. Potop je ondje davna priča ispričana prije rata."},
+  {"par": "war arms", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Isti rat u istom epu. Razorna oružja pojavljuju se nakon glavne bitke."},
+  {"par": "arms dva", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Dvije epizode istoga epa. More prekriva Dvaraku tek poslije rata i Krišnina odlaska."}
+ ]},
+ {"tema": "Ratovi bogova i ljudi", "veze": [
+  {"par": "zeus war", "vrsta": "suprotnost", "sigurnost": "usporedba", "opis": "Kod Hezioda ratuju božanski naraštaji. Na Kurukšetri ratuju ljudi, a Krišna savjetuje jednoga od njih."},
+  {"par": "war rag", "vrsta": "suprotnost", "sigurnost": "usporedba", "opis": "Kurukšetra je u epu prošlost, a Ragnarök proročanstvo o budućnosti. Nakon njega zemlja se obnavlja."},
+  {"par": "war arms", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Razgovor o dužnosti prethodi bitki, a prijetnja oružjima slijedi nakon nje."}
+ ]},
+ {"tema": "Anunaki, Stražari i divovi", "veze": [
+  {"par": "anun gil", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Anunaki u epu podižu baklje dok nadolazi oluja. Ime Anuna posvjedočeno je mnogo ranije, u natpisima iz Lagaša."},
+  {"par": "gil nef", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Uz veliku vodu pojavljuju se nadljudska bića. U epu su to bogovi, a u Postanku sinovi Božji i Nefili."},
+  {"par": "nef enok", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Knjiga Stražara kratku epizodu iz Postanka razvija u priču o palim anđelima i divovima."},
+  {"par": "enok ymir", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Divovi i poplava dolaze zajedno. Kod Enoka divovi prethode potopu, a u Eddi stradaju u poplavi Ymirove krvi."},
+  {"par": "nef peter", "vrsta": "tekst", "sigurnost": "usporedba", "opis": "Poslanica neposredno prije Noe spominje kažnjene anđele. Poveznica s Nefilima stvar je tumačenja."}
+ ]},
+ {"tema": "Atlantida, Dvaraka i Sodoma", "veze": [
+  {"par": "atl dva", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Nakon rata kopno nestaje pod morem. Kod Platona je to otok, a u epu obalni grad."},
+  {"par": "dva lot", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Ljudi odlaze prije propasti. Arđuna izvodi preživjele iz Dvarake, a glasnici Lota iz Sodome."},
+  {"par": "dva rag", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Kopno tone u more. U Eddi to snalazi cijelu zemlju, koja zatim ponovno izranja."},
+  {"par": "lot lk", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Luka podsjeća na dan kada je Lot izišao iz Sodome."},
+  {"par": "lk lut", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Odlazak iz osuđenoga grada spominju oba teksta. U Kur’anu glasnici upućuju obitelj da krene noću."}
+ ]},
+ {"tema": "Propast i novi početak", "veze": [
+  {"par": "ra noa", "vrsta": "suprotnost", "sigurnost": "usporedba", "opis": "U egipatskoj priči razlivena tekućina zaustavlja uništenje. U Postanku voda uništava, a duga označava savez."},
+  {"par": "noa rag", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Poslije propasti slijedi novi početak. Kod Noe je to savez, a nakon Ragnaröka zelena zemlja iz mora."},
+  {"par": "rag maya", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Stari svijet nestaje i život počinje iznova. U Popol Vuhu dolaze ljudi od kukuruza."},
+  {"par": "maya azt", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Potop završava jedno doba. Drvene ljude zamjenjuje novi naraštaj, a u predaji Nahua ljudi postaju ribe."}
+ ]},
+ {"tema": "Izgubljene civilizacije", "veze": [
+  {"par": "dog gulf", "vrsta": "nalaz", "sigurnost": "potvrđeno", "opis": "Oba su područja nekad bila kopno koje je more postupno potopilo."},
+  {"par": "gulf rose", "vrsta": "tumačenje", "sigurnost": "otvoreno", "opis": "Rose predlaže da su ljudi živjeli na kopnu koje je danas pod Zaljevom. Opseg naseljenosti nije poznat."},
+  {"par": "atl donn", "vrsta": "tumačenje", "sigurnost": "otvoreno", "opis": "Donnelly iz Platonove priče izvodi zajedničko podrijetlo civilizacija. Arheologija to nije potvrdila."}
+ ]},
+ {"tema": "Velike riječne poplave", "veze": [
+  {"par": "kish atra", "vrsta": "nalaz", "sigurnost": "otvoreno", "opis": "Nanosi u Kišu potvrđuju poplave. Ne pokazuju da je neka od njih ona iz epa."},
+  {"par": "jishi yu", "vrsta": "nalaz", "sigurnost": "otvoreno", "opis": "Predloženo je da poplava iz klanca Jishi stoji iza priče o Yuu. Osporavaju se i datum i veza."},
+  {"par": "atra yu", "vrsta": "suprotnost", "sigurnost": "usporedba", "opis": "Atrahasis se pred vodom sklanja na brod. Yu vodu odvodi riječnim koritima prema moru."}
+ ]},
+ {"tema": "Sodoma i božanska oružja", "veze": [
+  {"par": "lot arms", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Oganj prijeti uništenjem, a netko posreduje. Kod Lota su to glasnici, a u epu dvojica mudraca."},
+  {"par": "arms rag", "vrsta": "suprotnost", "sigurnost": "usporedba", "opis": "Arđuna svoje oružje uspijeva povući. Surtov oganj zahvaća cijeli svijet."}
+ ]},
+ {"tema": "Kako su ljudi dobili vatru", "veze": [
+  {"par": "fire sui", "vrsta": "suprotnost", "sigurnost": "usporedba", "opis": "Prometej vatru krade od bogova. Suiren je dobiva vještinom, bušenjem drveta."}
+ ]},
+ {"tema": "Pandora i početak nevolja", "veze": [
+  {"par": "fire pan", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Pandora je Zeusov odgovor na Prometejevu krađu. Heziod ih donosi u istoj priči."},
+  {"par": "pan eden", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Obje priče tumače zašto je ljudski život težak. Pandora zbog toga nije isto što i Eva."}
+ ]},
+ {"tema": "Od Prometeja i Pandore do potopa", "veze": [
+  {"par": "pan deu", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Pandora i Epimetej roditelji su Pire, koja s Deukalionom preživljava potop."},
+  {"par": "deu fire", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Prometej je Deukalionov otac i savjetuje mu kako preživjeti potop."}
+ ]},
+ {"tema": "Cijena znanja", "veze": [
+  {"par": "fire eden", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Ljudi dobivaju ono što im je uskraćeno i slijedi kazna. U jednoj je priči to vatra, a u drugoj spoznaja."},
+  {"par": "eden enok", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Znanje ima posljedice. U Edenu ga uzimaju ljudi, a kod Enoka ga prenose Stražari."},
+  {"par": "enok odin", "vrsta": "suprotnost", "sigurnost": "usporedba", "opis": "Kod Enoka je znanje opasan dar nebeskih bića. Odin ga stječe vlastitom patnjom."},
+  {"par": "odin fire", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Obojica trpe. Odin visi na stablu radi runa, a Prometej je okovan zbog vatre."}
+ ]},
+ {"tema": "Ptice kao glasnici", "veze": [
+  {"par": "gil birds", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Ptice donose obavijest. U epu traže kopno nakon potopa, a Odinovi gavrani obilaze svijet svaki dan."},
+  {"par": "noa birds", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Noa pticama provjerava povlači li se voda. Huginn i Muninn donose vijesti, bez ikakva potopa."}
+ ]},
+ {"tema": "Svijet iz tijela diva", "veze": [
+  {"par": "pangu ymir", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Dijelovi divovskoga tijela postaju svijet. Ymira ubijaju Odin i braća, a Pangu se preobražava sam."}
+ ]},
+ {"tema": "Kina · spašavanje svijeta", "veze": [
+  {"par": "yu nuwa", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Oboje obuzdavaju vodu. Yu otvara riječna korita, a Nüwa popravlja nebo i zaustavlja poplavu."},
+  {"par": "nuwa yi", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Obje su priče u Huainanziju. Nüwa popravlja nebo, a Hou Yi spašava zemlju od deset sunaca."}
+ ]},
+ {"tema": "Odin, Thor, Loki i sudbina bogova", "veze": [
+  {"par": "ymir odin", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Odin s braćom od Ymirova tijela gradi svijet. U drugoj pjesmi traga za runama."},
+  {"par": "odin birds", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Huginn i Muninn donose Odinu vijesti iz cijeloga svijeta."},
+  {"par": "odin thor", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Obje pjesme čuva isti rukopis, Codex Regius."},
+  {"par": "thor loki", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Loki prati Thora na prijevaru kod diva Thryma. U drugoj priči skrivi Baldrovu smrt."},
+  {"par": "loki rag", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Baldrova smrt prethodi Ragnaröku."},
+  {"par": "thor rag", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "U posljednjoj bitki Thor ubija Jörmunganda, a zatim umire od otrova."}
+ ]},
+ {"tema": "Sumer prije potopa", "veze": [
+  {"par": "abu teach", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Dvije verzije istih očevih pouka. Kasniji prijepisi proširuju rani tekst iz Abu Salabiha."},
+  {"par": "teach king", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Ubara-Tutu je u Poukama Šurupakov otac, a na prizmi posljednji kralj prije potopa."},
+  {"par": "king post", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Dva dijela istoga popisa. Nakon potopa kraljevska vlast ponovno silazi s neba, ovaj put u Kiš."},
+  {"par": "teach ziu", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Ziusudra je u Poukama sin koji sluša savjete, a u pjesmi junak koji preživljava potop."},
+  {"par": "king cities", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Oba teksta istim redom navode pet gradova."},
+  {"par": "cities wall", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Dva prizora iste pjesme. Nakon podjele gradova slijedi upozorenje uz zid."},
+  {"par": "wall ziu", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Ista pločica. Nakon oštećenog dijela veliki je brod već na vodi."},
+  {"par": "king turin", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Oba popisa na početak stavljaju prastare vladare. U Egiptu su među njima i božanstva."},
+  {"par": "shur king", "vrsta": "nalaz", "sigurnost": "otvoreno", "opis": "Šurupak je na prizmi posljednje sjedište prije potopa, a ondje je nađen i poplavni nanos. Nanos ne datira potop iz popisa."},
+  {"par": "wall reed", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Upozorenje dolazi uz zid. Ziusudra stoji pokraj njega, a u epu se Ea obraća samom zidu od trske."},
+  {"par": "reed gil", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Dva prizora iste pločice, upozorenje i potop."},
+  {"par": "teach reed", "vrsta": "suprotnost", "sigurnost": "potvrđeno", "opis": "Rodoslovlja se razlikuju. Ubara-Tutu je u Poukama junakov djed, a u epu njegov otac."}
+ ]},
+ {"tema": "Piramide i božanski preci", "veze": [
+  {"par": "unas star", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Dva izričaja iz iste piramide. U jednom Unas sjeda na Ozirisovo prijestolje, a u drugom odlazi među zvijezde."},
+  {"par": "star atum", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Atum prima Unasa za ruku. U mlađim piramidama isti bog stoji na početku stvaranja."},
+  {"par": "atum turin", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "I obred i popis na početak stavljaju božanstva, prije ljudskih kraljeva."},
+  {"par": "turin west", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Popis davne vladare niže, a priče s Keopsova dvora o njima pripovijedaju."},
+  {"par": "atum ra", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Svijetom upravljaju bogovi. Jedan tekst opisuje njegov početak, a drugi gotovo uništenje ljudi."},
+  {"par": "atum pangu", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Stvaranje polazi iz prvotnoga stanja. Atum se uzdiže na brežuljku, a Pangu razdvaja nebo i zemlju."}
+ ]},
+ {"tema": "Rijeke i tragovi gladi", "veze": [
+  {"par": "kish shur", "vrsta": "nalaz", "sigurnost": "potvrđeno", "opis": "Nanosi iz dvaju gradova procijenjeni su na slično doba. To ne znači da je riječ o istoj poplavi."},
+  {"par": "shur kish2", "vrsta": "nalaz", "sigurnost": "potvrđeno", "opis": "Mlađi sloj u Kišu pokazuje da je velikih poplava bilo više."},
+  {"par": "famine nile", "vrsta": "nalaz", "sigurnost": "otvoreno", "opis": "I stela i nalazi govore o slabim poplavama Nila. Nalazi su stoljećima mlađi od Džosera."},
+  {"par": "famine west", "vrsta": "motiv", "sigurnost": "usporedba", "opis": "Oba teksta radnju smještaju na dvor davnih faraona, mnogo prije vlastitoga zapisa."},
+  {"par": "shur ziu", "vrsta": "nalaz", "sigurnost": "otvoreno", "opis": "Šurupak je među gradovima iz pjesme, a ondje je nađen i nanos. Od nanosa do pločice prošlo je oko 1200 godina."},
+  {"par": "store dog", "vrsta": "nalaz", "sigurnost": "potvrđeno", "opis": "Cunami je pogodio obale Sjevernoga mora. Dio Doggerlanda ostao je iznad vode i nakon njega."}
+ ]},
+ {"tema": "Erupcije i svjedoci", "veze": [
+  {"par": "ves plin", "vrsta": "nalaz", "sigurnost": "potvrđeno", "opis": "Plinije je erupciju gledao iz Mizena i opisao je oko 27 godina poslije."},
+  {"par": "dust proc", "vrsta": "nalaz", "sigurnost": "potvrđeno", "opis": "Prokopijev opis blijedoga Sunca podudara se s tragovima u ledu i godovima."},
+  {"par": "eld rag", "vrsta": "nalaz", "sigurnost": "otvoreno", "opis": "Predloženo je da je erupcija utjecala na pjesmu Völuspá. To nije datum Ragnaröka."},
+  {"par": "thera paros", "vrsta": "nalaz", "sigurnost": "otvoreno", "opis": "Valovi s Tere stariji su od godine Deukalionova potopa na mramoru. Zajednički uzrok nije utvrđen."},
+  {"par": "paros deu", "vrsta": "tekst", "sigurnost": "potvrđeno", "opis": "Mramor daje godinu potopa, a Biblioteka potpuniju priču o istom paru."}
+ ]}
+]

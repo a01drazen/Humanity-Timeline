@@ -1,0 +1,20 @@
+{
+  "izbor": [
+    { "tema": "Ptice nakon potopa", "slika": "potop", "opis": "Od Gilgameša do Noe, ptice polijeću nad vodom u potrazi za kopnom. Što o njihovu povratku govore četiri drevna zapisa?" },
+    { "tema": "Sumer prije potopa", "slika": "k0", "opis": "Osam kraljeva, pet gradova i jedan potop. Kako se popis vladara s prizme WB 444 prepleće s pričom o Ziusudri?" },
+    { "tema": "Piramide i božanski preci", "slika": "k1", "opis": "Na zidovima Unasove piramide kralj odlazi među zvijezde. Kako su Egipćani zamišljali vezu kraljeva i bogova?" },
+    { "tema": "Cijena znanja", "slika": "k3", "opis": "Odin traži rune, a Prometej donosi ljudima vatru. Što junaci različitih predaja žrtvuju za znanje?" }
+  ],
+  "pocetni": ["gil", "noa"],
+  "kulture": ["Sumer", "Egipat", "Grčka", "Nordijske predaje"],
+  "istaknute": ["Velike riječne poplave", "Kako su ljudi dobili vatru", "Cijena znanja", "Erupcije i svjedoci", "Sumer prije potopa", "Svijet iz tijela diva"],
+  "biljeske": {
+    "gil noa": "Utnapištim najprije pušta golubicu, a Noa gavrana. Obojica po letu ptica zaključuju je li se voda povukla.",
+    "gil beros": "U oba izvještaja ptice se na kraju više ne vraćaju. Beros ne imenuje vrste ptica.",
+    "beros joseph": "Blato na pticama upućuje na kopno. Josip Flavije spominje Berosa uz ostatke lađe, ali ne kaže odakle je preuzeo pojedinost o blatu.",
+    "noa joseph": "U Postanku golubica donosi list masline, a kod Josipa Flavija nosi grančicu i na sebi ima blato.",
+    "shur king": "Šurupak je posljednji grad prije potopa na prizmi. Poplavni nanos u naselju ne određuje datum potopa iz teksta.",
+    "shur ziu": "Pločica o Ziusudri i nanos pripadaju različitim razdobljima. Ne znamo odnosi li se priča na tu poplavu.",
+    "thera paros": "Datumi su bliski u ovom izboru. Cunami je ostavio tragove na Kreti, dok grčka priča spominje Parnas."
+  }
+}
