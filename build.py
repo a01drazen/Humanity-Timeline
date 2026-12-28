@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Sastavi prijenosni atlas i CSV tablice. Zahtijeva samo Python 3.9+."""
 from pathlib import Path
+import base64
 import csv
+import io
 import json
 import re
 
@@ -89,27 +91,81 @@ def archive(name):
         part=re.sub(r'(?<![a-zA-Z0-9_-])at-', 'v3-', part)
     return part
 
-def tables(data):
-    output=BASE/'izvoz'
-    output.mkdir(exist_ok=True)
-    periods={i:r for r in data['kronologija']['timelines'] for i in r['events']}
-    with (output/'dogadaji.csv').open('w',encoding='utf-8-sig',newline='') as file:
-        w=csv.writer(file,delimiter=';')
-        w.writerow(['ID','Naziv','Skupina','Vrsta','Godina oznake','Datacija zapisa ili pojave','Radnja od','Radnja do','Radnja ili slijed','Temelj datacije','Opis','Izvor'])
-        for d in data['dogadaji']:
-            s=periods.get(d['id'],{})
-            w.writerow([d['id'],d['label'],d['section'],d['kind'],d['year'],d['when'],s.get('lo'),s.get('hi'),s.get('when',data['kronologija']['undated'].get(d['id'])),s.get('note'),d['description'],d['source']])
-    with (output/'veze.csv').open('w',encoding='utf-8-sig',newline='') as file:
-        w=csv.writer(file,delimiter=';')
-        w.writerow(['Tema','Prvi ID','Drugi ID','Nesigurna veza','Izvor teme'])
-        for t in data['teme']:
-            for path in t['routes']:
-                ids=path.removeprefix('?').split(' ')
-                for a,b in zip(ids,ids[1:]):
-                    w.writerow([t['title'],a,b,'da' if path.startswith('?') else 'ne',t['source']])
+def table(rows):
+    file=io.StringIO(newline='')
+    csv.writer(file,delimiter=';').writerows(rows)
+    return file.getvalue().encode('utf-8-sig')
 
-def build():
-    data={name:json.loads(read('data/'+name+'.json')) for name in NAMES}
+def tables(data):
+    periods={i:r for r in data['kronologija']['timelines'] for i in r['events']}
+    events=[['ID','Naziv','Skupina','Vrsta','Godina oznake','Datacija zapisa ili pojave','Radnja od','Radnja do','Radnja ili slijed','Temelj datacije','Opis','Izvor']]
+    for d in data['dogadaji']:
+        s=periods.get(d['id'],{})
+        events.append([d['id'],d['label'],d['section'],d['kind'],d['year'],d['when'],s.get('lo'),s.get('hi'),s.get('when',data['kronologija']['undated'].get(d['id'])),s.get('note'),d['description'],d['source']])
+    links=[['Tema','Prvi ID','Drugi ID','Nesigurna veza','Izvor teme']]
+    for t in data['teme']:
+        for path in t['routes']:
+            ids=path.removeprefix('?').split(' ')
+            for a,b in zip(ids,ids[1:]):
+                links.append([t['title'],a,b,'da' if path.startswith('?') else 'ne',t['source']])
+    return {'izvoz/dogadaji.csv':table(events),'izvoz/veze.csv':table(links)}
+
+def validate_claude(data,extra):
+    """Provjeri dopune iz mape prijedlog-claude prema glavnim podacima."""
+    keys={d['id'] for d in data['dogadaji']}
+    def known(group,message):
+        check(set(group)<=keys,f'{message} / nepoznate oznake {sorted(set(group)-keys)}')
+    check([t['tema'] for t in extra['veze']]==[t['title'] for t in data['teme']],'Teme u veze.json moraju pratiti teme.json')
+    for topic,links in zip(data['teme'],extra['veze']):
+        described={v['par']:v for v in links['veze']}
+        expected={}
+        for route in topic['routes']:
+            ids=route.removeprefix('?').split(' ')
+            for pair in zip(ids,ids[1:]):
+                expected[' '.join(pair)]=route.startswith('?')
+        check(len(described)==len(links['veze']) and set(described)==set(expected),f"Opisi veza ne odgovaraju temi {topic['title']} / {sorted(set(described)^set(expected))}")
+        for pair,v in described.items():
+            check(v['opis'] and v['vrsta'] in extra['vrsteVeza'] and v['sigurnost'] in extra['sigurnosti'],f'Neispravna veza {pair}')
+            check(not expected[pair] or v['sigurnost']=='otvoreno',f'Nesigurna veza {pair} mora biti otvorena')
+    for place in extra['mjesta']:
+        known(place['cvorovi'],place['naziv'])
+        check(place['uloga'] in ('radnja','zapis','pojava') and abs(place['lat'])<=90 and abs(place['lon'])<=180 and place['km']>=0,f"Provjeri mjesto {place['naziv']}")
+    for field in ('mjesta','ljudi'):
+        names=[x.get('naziv') or x.get('ime') for x in extra[field]]
+        check(len(names)==len(set(names)),f'Ponavlja se naziv u {field}.json')
+    for person in extra['ljudi']:
+        known(person['cvorovi'],person['ime'])
+        check(person['vrsta'] in ('lik','božanstvo','vladar','autor'),f"Provjeri vrstu za {person['ime']}")
+    for field in ('kratko','primjerci','kasnijiPrimjerci','poveznice','pojave'):
+        known(extra[field],field)
+    check(set(extra['pojave'])=={d['id'] for d in data['dogadaji'] if d['kind']=='geo'},'Svaka prirodna pojava treba vrstu')
+    sections=[g for c in extra['stupci'] for g in c['skupine']]
+    check(sorted(sections)==sorted(set(data['postavke']['groups'])-{'Prirodne pojave'}),'Stupci presjeka moraju obuhvatiti sve skupine')
+    for a,b,_ in extra['napomene']:
+        known([a,b],'Napomena')
+
+def claude(data):
+    """Prijedlog dizajna. Koristi iste podatke i dopune iz prijedlog-claude/podaci."""
+    folder='prijedlog-claude/'
+    extra=json.loads(read(folder+'podaci/dopune.json'))
+    for name in ('veze','mjesta','ljudi','obala'):
+        extra[name]=json.loads(read(folder+'podaci/'+name+'.json'))
+    validate_claude(data,extra)
+    fragments={
+        'STIL':read(folder+'stil.css').replace('@@FONT@@',base64.b64encode((BASE/folder/'font/URWGothic-Demi.otf').read_bytes()).decode()),
+        'LOGIKA':'\n'.join(p.read_text(encoding='utf-8') for p in sorted((BASE/folder/'js').glob('*.js'))),
+        'PODACI':json.dumps({'atlas':data,'claude':extra},ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+    }
+    page=re.sub(r'@@([A-Z]+)@@',lambda m:fragments[m.group(1)],read(folder+'stranica.inc'))
+    check('@@' not in page,'Nepopunjeno polje u prijedlogu')
+    check(not re.search(r'<(?:link|script|img)\b[^>]*\b(?:src|href)\s*=',page,re.I),'Vanjsku ovisnost treba ugraditi u prijedlog')
+    return page.encode('utf-8')
+
+def load():
+    return {name:json.loads(read('data/'+name+'.json')) for name in NAMES}
+
+def compose(data):
+    """Vrati sadržaj svih izgrađenih datoteka bez pisanja na disk."""
     validate(data)
     fragments={
         'STYLE': read('src/stranica.css')+'\n'+read('src/atlas.css'),
@@ -123,9 +179,15 @@ def build():
     page=re.sub(r'@@([A-Z]+)@@',lambda m:fragments[m.group(1)],read('src/stranica.inc'))
     check('@@' not in page, 'Nepopunjeno polje u predlošku')
     check(not re.search(r'<(?:link|script|img)\b[^>]*\b(?:src|href)\s*=', page,re.I),'Vanjsku ovisnost treba ugraditi u datoteku')
+    return {'atlas-predaja.html':page.encode('utf-8'),'atlas-predaja-claude.html':claude(data),**tables(data)}
+
+def build():
+    data=load()
+    for name,content in compose(data).items():
+        target=BASE/name
+        target.parent.mkdir(exist_ok=True)
+        target.write_bytes(content)
     output=BASE/'atlas-predaja.html'
-    output.write_bytes(page.encode('utf-8'))
-    tables(data)
     print(f"{output.name} · {len(data['dogadaji'])} čvora · {len(data['teme'])} tema")
     return output
 

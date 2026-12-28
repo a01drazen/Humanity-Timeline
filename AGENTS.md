@@ -24,6 +24,12 @@ Ovaj je projekt interaktivna usporedba mitologije, religijskih predaja, tekstual
 - `src/atlas.js` crta vremenske crte i mrežu te prikazuje kartice i usporedbe. `src/stranica.js` upravlja navigacijom, temom, katalogom i izvozom. Datoteke `.inc` su HTML predlošci. CSS je u istoimenim datotekama.
 - `arhiva/*.inc` čuva tri prethodna prikaza s njihovim izvornim podacima. Sustav ih ugrađuje i razlikuje stare identifikatore od novih. Katalog i izvoz podataka obuhvaćaju glavni atlas. Pri uobičajenoj dopuni uređuj samo glavni atlas.
 
+### Prijedlog dizajna · Claude
+
+- `prijedlog-claude/` sadrži izvore za `atlas-predaja-claude.html`. Glavni atlas ne ovisi o toj mapi. `build.py` sastavlja oba prikaza.
+- `podaci/veze.json` ima za svaku temu sve parove iz `routes`. Svaka veza ima vrstu, sigurnost i obrazloženje. `mjesta.json` i `ljudi.json` povezuju čvorove s kartom i kazalom osoba. `dopune.json` sadrži primjerke, napomene i poveznice. Kad dodaš čvor ili temu u `data/`, dopuni i ove datoteke. Sastavljanje javlja što nedostaje.
+- `obala.json` izrađuje `prijedlog-claude/obala.py` iz Codexovih datoteka `codex/kopno.json` i `codex/rijeke.json`.
+
 ## Prilikom dodavanja predaje
 
 1. Provjeri što izvor stvarno kaže. Navedi zasebno vrijeme radnje, datum teksta, datum sačuvanog primjerka ako je poznat i fizički nalaz ako postoji. Dodaj bibliografski trag u podatke. Web poveznice za provjeru mogu se dopuniti u IZVORI.md.
@@ -39,7 +45,9 @@ python3 build.py
 python3 tests/provjeri.py
 ```
 
-Dodatna provjera kroz lokalni Chromium traži Python paket Playwright i njegov preglednik ili varijablu `CHROMIUM_PATH` s putanjom do kompatibilnog preglednika.
+`provjeri.py` uspoređuje izgrađeni HTML i CSV tablice s trenutačnim izvorima. Ako javi zastarjele datoteke, pokreni `build.py`. Iste provjere pokreće `.github/workflows/provjera.yml` na GitHubu.
+
+Dodatna provjera kroz lokalni Chromium traži Python paket Playwright (`requirements-dev.txt`) i njegov preglednik ili varijablu `CHROMIUM_PATH` s putanjom do kompatibilnog preglednika.
 
 ```sh
 python3 tests/preglednik.py

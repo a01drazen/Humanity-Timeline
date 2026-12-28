@@ -6,7 +6,7 @@ Izdanje 1.0 · 28. prosinca 2026.
 
 Dvoklikom otvori **atlas-predaja.html** u pregledniku. Svi prikazi i podaci ugrađeni su u tu datoteku. Za pregled su dovoljni preglednik i uključen JavaScript. Internet i instalacija nisu potrebni.
 
-Za nastavak rada raspakiraj cijelu ZIP arhivu. U Codexu ili drugom alatu otvori mapu u kojoj su ovaj README, AGENTS.md, build.py i mape data i src. Za prijenos na drugo računalo možeš kopirati cijelu mapu.
+Za nastavak rada kloniraj repozitorij ili raspakiraj cijelu ZIP arhivu. U Codexu ili drugom alatu otvori mapu u kojoj su ovaj README, AGENTS.md, build.py i mape data i src. Za prijenos na drugo računalo možeš kopirati cijelu mapu.
 
 ## Što možeš istražiti
 
@@ -37,14 +37,19 @@ Kao prvi zahtjev možeš upotrijebiti ovaj tekst.
 | Putanja | Namjena |
 | --- | --- |
 | atlas-predaja.html | Sve u jednom, spremno za otvaranje i kopiranje |
+| atlas-predaja-claude.html | Claudeov prijedlog dizajna s kartom planeta. Otvara se dvoklikom |
 | AGENTS.md | Upute za izmjene, struktura podataka i pravila usporedbe |
 | IZVORI.md | Odabrane poveznice za nastavak provjere izvora |
+| PRIJEDLOZI.md | Prijedlozi za daljnji razvoj |
 | data/ | Pet datoteka JSON koje pokreću glavni atlas |
 | src/ | Predlošci, stilovi, interakcije i crtanje |
 | arhiva/ | Tri prethodna prikaza. Ugrađuju se pri sastavljanju |
 | izvoz/ | CSV tablice događaja i veza za čitanje ili uvoz u tablične programe |
-| build.py | Izrađuje završni HTML i obje CSV tablice |
+| prijedlog-claude/ | Izvori i dopunski podaci Claudeova prijedloga |
+| build.py | Izrađuje završni HTML, Claudeov prijedlog i obje CSV tablice |
 | tests/ | Provjera podataka i neobvezni test u pregledniku |
+| requirements-dev.txt | Ovisnost testa u pregledniku |
+| .github/workflows/ | Automatske provjere na GitHubu |
 
 ## Nakon izmjene
 
@@ -57,4 +62,19 @@ python3 tests/provjeri.py
 
 U Windowsu se umjesto `python3` može koristiti `py -3`. Zatim ponovno otvori HTML ili osvježi već otvorenu stranicu. Ručne izmjene završnog HTML-a i CSV tablica zamijenit će se pri sljedećem sastavljanju. Uređuj izvore u mapama data i src.
 
+Druga naredba javlja grešku ako HTML ili CSV ne odgovaraju izvorima. Zato izmijenjene izvore i ponovno sastavljene datoteke spremi u isti commit. GitHub pokreće iste provjere i test u pregledniku za svaki pull request i svaku promjenu na grani main.
+
+Za lokalni test u pregledniku treba Python 3.10 ili noviji.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m playwright install chromium
+.venv/bin/python tests/preglednik.py
+```
+
 U pregledniku se odabiri i zumiranje ne zapisuju na disk. Izvezeni JSON služi prijenosu podataka. Arhiva projekta sadrži i kod potreban za daljnje izmjene.
+
+## Licenca
+
+Repozitorij je objavljen pod licencom GNU AGPL 3.0. Cijeli tekst nalazi se u datoteci LICENSE. Zasebna licenca za tekstove i podatke nije određena.

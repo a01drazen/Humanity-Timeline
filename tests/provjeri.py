@@ -42,4 +42,7 @@ for file in ['dogadaji','veze']:
         assert {r['ID'] for r in rows}=={e['id'] for e in data['dogadaji']}
     else:
         assert len(rows)==sum(r.count(' ') for t in data['teme'] for r in t['routes'])
+# Izgrađene datoteke moraju odgovarati trenutačnim izvorima, uključujući src i arhivu.
+stale=[name for name,content in build.compose(build.load()).items() if (base/name).read_bytes()!=content]
+assert not stale, f"Zastarjele datoteke {stale}. Pokreni python3 build.py"
 print('Ugrađeni sadržaj, obje tablice i podaci su usklađeni.')
