@@ -1,0 +1,41 @@
+{
+  "napomena": "Claude: znakovi su dodijeljeni prema opisima u atlasu. Prvi znak je glavni.",
+  "vrste": {
+    "voda": ["Voda", [["s","M6 30q11-14 22 0t22 0 22 0 22 0",8],["s","M6 52q11-14 22 0t22 0 22 0 22 0",8],["s","M6 74q11-14 22 0t22 0 22 0 22 0",8]]],
+    "brod": ["Brod", [["f","M4 48Q24 62 50 62T96 48Q92 88 50 88T4 48Z"],["s","M50 60V10",5],["f","M55 12Q88 30 56 52Z"],["f","M45 16Q18 32 44 52Z"]]],
+    "ptica": ["Ptica", [["f","M2 44Q18 34 32 46Q40 18 80 6Q76 32 62 46Q84 44 98 60Q80 62 68 62Q54 82 24 68Q34 62 28 54Q14 50 2 44Z"],["x","M20 45h.1",6],["x","M44 44Q58 34 68 20",3.5]]],
+    "planina": ["Planina", [["f","M1 86L32 28 46 52 64 12 99 86Z"],["x","M64 14L56 40 68 54 60 72",4],["x","M32 30L26 54 36 66",4]]],
+    "vatra": ["Vatra", [["f","M52 4Q58 28 74 42Q90 60 78 80Q68 96 50 96Q30 96 20 78Q12 58 30 40Q32 54 41 56Q36 28 52 4Z"],["X","M50 92Q32 82 50 58Q68 82 50 92Z"]]],
+    "vulkan": ["Vulkan", [["f","M4 92L36 46H64L96 92Z"],["s","M50 38V6",7],["s","M40 38Q22 26 30 8",7],["s","M60 38Q78 26 70 8",7],["x","M50 48L43 64 54 74 47 92",5]]],
+    "riba": ["Riba", [["f","M2 50Q30 16 68 44L96 22Q86 50 96 78L68 56Q30 84 2 50Z"],["x","M20 46h.1",7],["x","M36 34Q46 50 36 66",4],["x","M50 42Q56 50 50 58",3.5]]],
+    "stablo": ["Biljka", [["s","M50 98V34",9],["s","M50 68L22 50M50 60L78 42M50 46L34 24M50 46L68 18",6],["f","M10 48a12 12 0 1 0 24 0a12 12 0 1 0-24 0M66 38a12 12 0 1 0 24 0a12 12 0 1 0-24 0M22 18a12 12 0 1 0 24 0a12 12 0 1 0-24 0M56 14a12 12 0 1 0 24 0a12 12 0 1 0-24 0"]]],
+    "sunce": ["Sunce", [["f","M28 50a22 22 0 1 0 44 0a22 22 0 1 0-44 0"],["s","M50 4V18M50 82V96M4 50H18M82 50H96M17 17L27 27M73 73L83 83M83 17L73 27M27 73L17 83",8]]],
+    "nebo": ["Nebo", [["f","M50 2L57 33 84 16 67 43 98 50 67 57 84 84 57 67 50 98 43 67 16 84 33 57 2 50 33 43 16 16 43 33Z"],["X","M42 50a8 8 0 1 0 16 0a8 8 0 1 0-16 0"]]],
+    "kralj": ["Vladar", [["f","M14 92V78H86V92Z"],["f","M16 70L6 26 30 46 50 10 70 46 94 26 84 70Z"]]],
+    "grad": ["Grad", [["f","M4 92V30h11v9h10v-9h11v20h28V30h11v9h10v-9h11v62H61V72a11 11 0 0 0-22 0v20Z"],["x","M14 56H28M72 56H86",4]]],
+    "piramida": ["Piramida", [["f","M50 8L98 90H2Z"],["x","M50 10L64 90",4],["x","M38 32H54M26 52H58M14 72H61",3]]],
+    "div": ["Div", [["f","M26 14a13 13 0 1 0 26 0a13 13 0 1 0-26 0"],["s","M39 36V60",22],["s","M10 62L20 36H58L68 62",8],["s","M33 66L28 96M46 66L52 96",10],["f","M78 60a6 6 0 1 0 12 0a6 6 0 1 0-12 0"],["s","M84 72V82M81 84L79 97M87 84L90 97",6]]],
+    "oruzje": ["Oružje", [["s","M30 6Q92 50 30 94",8],["s","M30 6V94",3],["s","M4 50H84",5],["f","M99 50L78 38V62Z"],["s","M4 42L12 50 4 58",4]]],
+    "opomena": ["Opomena", [["f","M26 50H76V72Q72 97 50 97Q30 97 26 74Z"],["s","M32 54V24M45 54V11M58 54V13M70 54V26",10.5],["s","M30 80L11 56",11]]],
+    "covjek": ["Stvaranje", [["f","M37 17a13 13 0 1 0 26 0a13 13 0 1 0-26 0"],["s","M50 42V62",19],["s","M46 42L16 14M54 42L84 14",9],["s","M45 66L34 96M55 66L66 96",10]]],
+    "posuda": ["Posuda", [["f","M32 6H68V16H61Q62 28 78 38Q94 54 72 82L64 96H36L28 82Q6 54 22 38Q38 28 39 16H32Z"],["x","M16 52H84M18 64H82",4],["x","M22 58L30 52 38 64 46 52 54 64 62 52 70 64 78 56",3]]],
+    "klas": ["Žito", [["s","M50 99V26",5],["f","M50 2Q62 14 50 28Q38 14 50 2Z"],["f","M54 40Q56 22 76 20Q76 38 54 40ZM46 40Q44 22 24 20Q24 38 46 40ZM54 60Q56 42 76 40Q76 58 54 60ZM46 60Q44 42 24 40Q24 58 46 60ZM54 80Q56 62 76 60Q76 78 54 80ZM46 80Q44 62 24 60Q24 78 46 80Z"]]],
+    "led": ["Led", [["f","M8 54L28 16 46 34 60 6 94 54Z"],["x","M60 10L54 34 66 54",4],["s","M1 64H99",5],["f","M18 72H82L64 96 44 90Z"]]],
+    "spis": ["Spis", [["f","M20 5H80Q90 5 90 15V85Q90 95 80 95H20Q10 95 10 85V15Q10 5 20 5Z"],["x","M24 24H52M62 24H76M24 42H36M46 42H76M24 60H60M70 60H76M24 78H44M54 78H70",7]]]
+  },
+  "cvorovi": {
+    "ice": "led voda", "gulf": "voda", "black": "voda", "store": "voda", "dog": "voda",
+    "kish": "grad voda", "shur": "grad voda", "kish2": "grad voda", "nile": "klas voda sunce", "jishi": "voda planina",
+    "abu": "opomena spis", "king": "kralj grad nebo voda", "teach": "opomena kralj", "post": "kralj nebo grad", "ziu": "brod voda sunce", "cities": "grad voda", "wall": "opomena brod voda", "atra": "brod opomena voda",
+    "gil": "ptica brod planina voda vatra", "reed": "opomena brod", "anun": "vatra nebo", "beros": "ptica",
+    "unas": "kralj piramida", "star": "nebo kralj piramida", "atum": "covjek planina piramida", "ra": "posuda sunce", "turin": "spis kralj", "west": "riba voda kralj", "famine": "klas kralj voda",
+    "eden": "stablo covjek", "nef": "div voda", "noa": "ptica brod planina voda stablo", "lot": "vatra grad opomena", "enok": "div opomena", "joseph": "ptica brod stablo",
+    "zeus": "oruzje nebo", "fire": "vatra stablo ptica", "pan": "posuda vatra", "atl": "voda oruzje", "deu": "brod covjek planina voda", "paros": "spis voda kralj",
+    "yu": "voda klas", "sui": "vatra stablo", "nuwa": "nebo voda", "yi": "sunce oruzje", "pangu": "nebo covjek",
+    "manu": "riba brod planina voda", "fish": "riba brod klas voda", "war": "oruzje opomena", "arms": "oruzje opomena", "dva": "grad voda", "matsya": "riba voda",
+    "lk": "opomena voda grad", "peter": "opomena voda grad", "nuh": "brod planina voda opomena", "lut": "opomena grad",
+    "ymir": "div covjek voda", "birds": "ptica", "loki": "oruzje stablo", "rag": "vatra voda oruzje", "odin": "stablo oruzje spis", "thor": "oruzje div",
+    "maya": "covjek voda stablo klas", "azt": "brod riba voda", "donn": "spis voda", "rose": "spis voda",
+    "thera": "vulkan voda", "ves": "vulkan grad", "plin": "spis vulkan", "dust": "sunce vulkan led", "proc": "spis sunce", "eld": "vulkan led"
+  }
+}

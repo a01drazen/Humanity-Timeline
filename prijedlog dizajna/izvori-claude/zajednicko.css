@@ -1,0 +1,16 @@
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}body{margin:0}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:3px}button,select,input{font:inherit;color:inherit}button,summary{cursor:pointer}
+small{display:block;font-size:.86em;line-height:1.35}
+h1,h2,h3{text-wrap:balance;line-height:1.08}p{text-wrap:pretty}
+.skriveno{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.vremena{display:grid;gap:.55rem}.vremena>div{display:grid;grid-template-columns:5.8rem 1fr;gap:.6rem}.vremena dt{font-weight:700}.vremena small{opacity:.78;margin-top:.1rem}
+.izvor{font-size:.92em}.izvor ul{margin-top:.3rem;display:grid;gap:.2rem}
+.kraljevi{width:100%;border-collapse:collapse}.kraljevi caption{text-align:left;padding-bottom:.5rem;font-size:.92em}.kraljevi th{text-align:left;font-weight:600;padding:.2rem .8rem .2rem 0;white-space:nowrap;width:1%}.kraljevi small{font-weight:400;opacity:.75}
+.kraljevi td{display:flex;align-items:center;gap:.5rem;padding:.35rem 4.2rem .35rem 0}.kraljevi td i{display:block;height:12px;background:currentColor;flex:none}.kraljevi td span{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.9em}
+.pretraga{width:min(720px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - 40px));margin:20px auto auto;padding:0;border:0;color:var(--p-tekst);background:var(--p-ploha);overflow:hidden}
+.pretraga[open]{display:flex;flex-direction:column}.pretraga::backdrop{background:#0008}
+.pretraga form{display:flex;gap:10px;padding:16px}.pretraga input{flex:1;min-width:0;font-size:1.2rem;padding:.5rem .7rem;border:2px solid currentColor;background:none;border-radius:0}.pretraga form button{border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+.nalazi{overflow-y:auto;padding:0 16px 20px}.nalazi h3{font-size:1rem;margin:1rem 0 .3rem}.nalazi a{display:flex;justify-content:space-between;gap:16px;padding:.38rem .5rem;margin:0 -.5rem;text-decoration:none}.nalazi a:hover,.nalazi a:focus{background:var(--p-isticanje)}.nalazi small{text-align:right;opacity:.75}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

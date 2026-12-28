@@ -1,0 +1,32 @@
+{
+  "napomena": "Claude: gradivo na kojem je tekst sačuvan ili trag koji je pojava ostavila. Upitnik znači uobičajeno gradivo kulture i razdoblja, a ne potvrđen nosač.",
+  "vrste": {
+    "led": {"naziv": "Led", "boja": "#BBDDEA", "tinta": "#0E2A3A"},
+    "voda": {"naziv": "Voda", "boja": "#2F7F96", "tinta": "#FFFFFF"},
+    "mulj": {"naziv": "Riječni mulj", "boja": "#6A5A48", "tinta": "#FFFFFF"},
+    "glina": {"naziv": "Glina", "boja": "#AC5231", "tinta": "#FFFFFF"},
+    "kamen": {"naziv": "Kamen", "boja": "#B4BABB", "tinta": "#15191B"},
+    "zlato": {"naziv": "Pozlaćeno drvo", "boja": "#DDA419", "tinta": "#241800"},
+    "pepeo": {"naziv": "Pepeo", "boja": "#3E3D42", "tinta": "#F4F1EE"},
+    "papirus": {"naziv": "Papirus", "boja": "#CFC05A", "tinta": "#25210A"},
+    "svitak": {"naziv": "Svitak", "boja": "#D99A77", "tinta": "#2B1208"},
+    "bambus": {"naziv": "Bambus i svila", "boja": "#96B765", "tinta": "#15220A"},
+    "palma": {"naziv": "Palmin list", "boja": "#56642C", "tinta": "#FFFFFF"},
+    "pergament": {"naziv": "Pergament", "boja": "#E7D5B5", "tinta": "#2A1D0E"},
+    "papir": {"naziv": "Papir", "boja": "#F1EEE8", "tinta": "#1B1B1B"},
+    "tisak": {"naziv": "Tisak", "boja": "#FFFFFF", "tinta": "#111111"}
+  },
+  "cvorovi": {
+    "ice": "led", "gulf": "voda", "black": "voda", "store": "voda", "dog": "voda",
+    "kish": "mulj", "shur": "mulj", "kish2": "mulj", "nile": "mulj", "jishi": "mulj",
+    "abu": "glina", "king": "glina", "teach": "glina", "post": "glina", "ziu": "glina", "cities": "glina", "wall": "glina", "atra": "glina", "gil": "glina", "reed": "glina",
+    "anun": "glina?", "unas": "kamen", "star": "kamen", "atum": "kamen", "famine": "kamen", "paros": "kamen",
+    "ra": "zlato", "west": "papirus", "turin": "papirus",
+    "thera": "pepeo", "ves": "pepeo", "dust": "pepeo", "eld": "pepeo",
+    "manu": "palma?", "fish": "palma?", "war": "palma?", "arms": "palma?", "dva": "palma?", "matsya": "palma?",
+    "zeus": "svitak?", "fire": "svitak?", "pan": "svitak?", "eden": "svitak?", "nef": "svitak?", "noa": "svitak?", "lot": "svitak?", "atl": "svitak?", "beros": "svitak?", "enok": "svitak?", "lk": "svitak?", "joseph": "svitak?", "plin": "svitak?", "peter": "svitak?", "deu": "svitak?",
+    "yu": "bambus?", "sui": "bambus?", "nuwa": "bambus?", "yi": "bambus?", "pangu": "bambus?",
+    "proc": "pergament?", "nuh": "pergament?", "lut": "pergament?", "ymir": "pergament?", "birds": "pergament?", "loki": "pergament?", "rag": "pergament?", "odin": "pergament", "thor": "pergament",
+    "maya": "papir", "azt": "papir?", "donn": "tisak", "rose": "tisak"
+  }
+}

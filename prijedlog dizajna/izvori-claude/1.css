@@ -1,0 +1,39 @@
+:root{--g:#BBDDEA;--t:#0E2A3A;--p-ploha:#fff;--p-tekst:#111;--p-isticanje:#e8e8e8}
+html{scroll-behavior:auto}
+body{background:var(--g);color:var(--t);font:19px/1.5 Tekst,"Century Schoolbook",Georgia,serif;transition:background-color .8s,color .5s}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2{font-family:Naslov,"Century Schoolbook",Georgia,serif;font-weight:700;letter-spacing:-.025em}b,dt,th,.ime,.gumb,summary,h3{font-family:Naslov,Georgia,serif}
+#planet{position:fixed;inset:0;width:100%;height:100%;height:100lvh;z-index:0;touch-action:pan-y}
+header{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 76px 16px 5vw;pointer-events:none}header>*{pointer-events:auto}
+.ime{text-decoration:none;font-size:1.15rem}
+.izbori{display:flex;gap:8px;font-size:.95rem}.izbori select,.izbori button{height:40px;padding:0 12px;border:2px solid currentColor;border-radius:99px;background:var(--g);color:inherit;transition:background-color .8s;max-width:250px}
+main{position:relative;z-index:1;pointer-events:none;padding-left:5vw}
+main a,main button,main summary,main p,main h1,main h2,main dl,main table,main ul{pointer-events:auto}
+#pocetak,.korak{width:min(38vw,600px);min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 0 60px}
+h1{font-size:clamp(2.7rem,5.6vw,5.4rem);margin-bottom:1.4rem}#uvod{font-size:1.25rem;margin-bottom:1rem}.poc-gumbi{margin-top:1.8rem}
+.gumb{display:inline-block;padding:.6rem 1.3rem;border-radius:99px;background:var(--t);color:var(--g);text-decoration:none;border:2px solid var(--t);transition:background-color .8s,color .8s}
+.korak h2{font-size:clamp(2.3rem,4.6vw,4.4rem);margin:.15em 0 .3em;overflow-wrap:break-word}
+.korak .kad{font-size:1.2rem;line-height:1.3}.korak .opis{font-size:1.12rem;max-width:36em}
+.gradivo{margin-top:1rem;font-size:.95rem}
+.odjeci{margin-top:1.3rem}.odjeci h3{font-size:1rem;margin-bottom:.5rem}
+.odjeci ul{display:flex;flex-wrap:wrap;gap:7px}.odjeci button{border:2px solid currentColor;background:none;border-radius:99px;padding:.2rem .8rem;font-size:.95rem;line-height:1.4}
+.odjeci button[aria-expanded=true]{background:var(--t);color:var(--g)}
+.objasnjenje{margin-top:.8rem;padding-top:.8rem;border-top:2px solid;font-size:1rem}.objasnjenje small{margin:.3rem 0 .5rem;opacity:.85}.objasnjenje a{font-family:Naslov,Georgia,serif}
+details{margin-top:1rem;font-size:.98rem}details[open]>summary{margin-bottom:.6rem}details>*+*{margin-top:.8rem}.redak-ljudi a{margin-right:.8em;display:inline-block}
+.kraljevi{margin-top:1.4rem;font-size:.95rem}.kraljevi caption{font-size:1rem}
+.blizu{margin-top:1.2rem;padding:.8rem 1rem;background:var(--t);color:var(--g);transition:background-color .8s,color .8s;font-size:1rem}
+#jezgra{position:fixed;right:0;top:0;bottom:0;width:52px;z-index:6;display:flex;flex-direction:column;border-left:2px solid var(--t);touch-action:none;cursor:ns-resize}
+#jezgra a{flex:1;min-height:0;display:block;background:var(--b);position:relative}
+#jezgra a[aria-current]::before{content:"";position:absolute;right:100%;top:50%;border:9px solid transparent;border-right-color:var(--t);transform:translateY(-50%)}
+#jezgra a[aria-current]{flex:4;box-shadow:inset 0 0 0 3px var(--t)}#jezgra a:hover{flex:2.4}
+#natpis-sloja{position:fixed;right:66px;z-index:7;background:var(--t);color:var(--g);padding:.3rem .7rem;transform:translateY(-50%);pointer-events:none;font-size:.95rem;white-space:nowrap}#natpis-sloja small{font-size:.8rem}
+#kraj{width:min(38vw,600px);min-height:70vh;padding:60px 0;display:flex;flex-direction:column;justify-content:center;gap:1rem}#kraj h2{font-size:2.4rem}#kraj li{display:inline}#kraj li+li::before{content:", "}
+@media(max-width:899px){
+  body{font-size:17px}#planet{height:46vh;height:46svh;inset:0 0 auto 0;z-index:3;border-bottom:2px solid var(--t);background:var(--g);transition:background-color .8s}
+  header{padding:10px 40px 10px 16px;flex-wrap:wrap;gap:6px;align-items:center}.izbori{gap:5px;font-size:.84rem;flex:1;justify-content:flex-end}.izbori select,.izbori button{height:34px;padding:0 8px;max-width:118px;border-width:1.5px}.ime{font-size:1rem}
+  main{padding:0 44px 0 16px}#pocetak,.korak,#kraj{width:auto;min-height:0;justify-content:flex-start;padding:26px 0 34px}
+  #pocetak{padding-top:calc(46svh + 10px)}.korak{min-height:62svh;scroll-margin-top:46svh}
+  main::before{content:none}h1{font-size:2.6rem}.korak h2{font-size:2.2rem}
+  #jezgra{width:24px}#natpis-sloja{right:36px}
+  main{clip-path:none}#koraci,#kraj,#pocetak{position:relative}
+}
